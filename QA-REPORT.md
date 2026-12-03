@@ -2,6 +2,7 @@
 
 **Build:** 2026-12-03 · Astro 5.18.2 · Node 22.16.0
 **Production preview:** `http://localhost:4322` (`npm run build && npx astro preview --port 4322`)
+**Live deployment:** https://curbcost.pages.dev
 
 ## Acceptance checklist
 

@@ -1,5 +1,8 @@
 # CurbCost — food truck cost calculator and permit index
 
+**Live:** https://curbcost.pages.dev  
+**Repository:** https://github.com/ddpicc/curbcost
+
 A 14-page static site about what it costs to start a food truck in the United States. The two core assets are a startup cost calculator on the home page and a 50-state (plus DC) permit fee table with official sources and verification dates.
 
 Built with Astro 5, hand-written CSS, and one small vanilla TypeScript module. No UI framework, no CSS framework, no web fonts, no analytics, no third-party images.
