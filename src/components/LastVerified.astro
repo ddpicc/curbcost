@@ -1,0 +1,9 @@
+---
+interface Props {
+  date: string;
+  label?: string;
+}
+const { date, label = 'Last verified' } = Astro.props;
+---
+
+<span class="last-verified">{label} {date}</span>

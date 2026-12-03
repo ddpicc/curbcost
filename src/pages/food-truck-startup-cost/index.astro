@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FAQ from '../../components/FAQ.astro';
+import SourceLink from '../../components/SourceLink.astro';
+import { articleLd, faqLd, breadcrumbLd } from '../../lib/seo';
+
+const title = 'Food Truck Startup Costs: Full Breakdown';
+const description =
+  'A complete 2026 food truck startup cost breakdown: vehicle, build-out, equipment, permits, insurance, inventory, and working capital, with low-to-high ranges.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { label: 'Startup costs' },
+];
+
+const faqs = [
+  {
+    q: 'How much cash should I have beyond the startup cost?',
+    a: 'Keep $10,000 to $35,000 in working capital after you open. That covers three months of fixed costs, a slow first month, and one repair you did not plan for. A truck that is fully built but has no cash buffer is still fragile.',
+  },
+  {
+    q: 'What is the cheapest way to start a food truck?',
+    a: 'A used trailer with a simple menu is usually the cheapest route, often $25,000 to $80,000 all-in. A used truck costs more but is faster to move between pitches. Buying a shell and building it out yourself can be cheaper on paper and more expensive after mistakes and inspection fixes.',
+  },
+  {
+    q: 'How long does it take to break even?',
+    a: 'Six to eighteen months is a common range for a truck that is already generating steady lunch traffic. Break-even depends on fixed costs, average ticket, and how many service days you actually work. Use the calculator to see the daily order count your monthly costs require.',
+  },
+  {
+    q: 'Which startup costs do first-time operators forget?',
+    a: 'Commissary deposits, fire inspection and plan review, a second city permit when you cross a boundary, generator service, commercial auto insurance, card processing fees, and the cost of a wrap or signage. None is huge alone; together they can add 10% to 20%.',
+  },
+];
+
+const jsonLd = [
+  articleLd({
+    headline: title,
+    description,
+    path: '/food-truck-startup-cost/',
+    image: '/og/startup-cost.png',
+    section: 'Food truck startup costs',
+  }),
+  faqLd(faqs),
+  breadcrumbLd(crumbs),
+];
+
+const summary = [
+  ['Vehicle or trailer', '$30,000', '$60,000', '$90,000', 'Condition, age, included kitchen'],
+  ['Build-out', '$5,000', '$17,500', '$30,000', 'Fabrication, plumbing, electrical, hood, wrap'],
+  ['Kitchen equipment', '$8,000', '$15,000', '$22,000', 'Menu, cooking line, refrigeration, POS'],
+  ['Permits & licenses', '$290', '$745', '$1,200', 'State, county, city, fire inspection'],
+  ['Insurance prepay', '$300', '$900', '$1,500', 'First three months, coverage level'],
+  ['Opening inventory', '$2,000', '$3,500', '$5,000', 'Menu breadth, packaging, smallwares'],
+  ['Deposits & site setup', '$1,000', '$2,000', '$3,000', 'Commissary, parking, utilities'],
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="startup-cost" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="Startup costs · 2026"
+    title="Food truck startup costs, line by line"
+    lede="A realistic food truck startup costs $46,000 to $153,000 for a used truck with a simple menu. A new custom build can pass $200,000. The gap is not the truck alone — it is the build-out, the equipment, the permits, and the cash you keep after opening."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Low estimate</dt><dd>$46k<small>Used truck, simple menu</small></dd></dl>
+      <dl class="fact"><dt>Typical</dt><dd>$100k<small>Used truck, full refresh</small></dd></dl>
+      <dl class="fact"><dt>High estimate</dt><dd>$153k<small>New build, higher-spec kitchen</small></dd></dl>
+      <dl class="fact"><dt>Working capital</dt><dd>$10k–$35k<small>On top of startup costs</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The full cost breakdown</p>
+      <h2 id="how-to-read" style="margin-top: 0.9rem;">How to read these numbers</h2>
+      <p>Every figure below is a planning range in 2026 US dollars, built from published builder prices, operator budgets, and official fee schedules. None is a quote. The low column assumes a used unit, a tight menu, and a jurisdiction with modest fees. The high column assumes new equipment, a more complex kitchen, and a city that charges for every layer.</p>
+      <p>The table covers the money you spend before you sell your first order. Payroll, owner pay, loan interest, and food cost after opening are handled separately, because mixing them into a startup number hides the real cash requirement.</p>
+
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 760px;">
+            <caption class="sr-only">Food truck startup cost breakdown with low, middle, and high estimates</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col" class="num">Low</th>
+                <th scope="col" class="num">Middle</th>
+                <th scope="col" class="num">High</th>
+                <th scope="col">What moves it</th>
+              </tr>
+            </thead>
+            <tbody>
+              {summary.map(([name, low, mid, high, note]) => (
+                <tr>
+                  <th scope="row" class="state-cell">{name}</th>
+                  <td data-label="Low" class="num">{low}</td>
+                  <td data-label="Middle" class="num">{mid}</td>
+                  <td data-label="High" class="num">{high}</td>
+                  <td data-label="What moves it" class="note-cell">{note}</td>
+                </tr>
+              ))}
+              <tr style="background: var(--bone-2);">
+                <th scope="row" class="state-cell">Total before working capital</th>
+                <td data-label="Low" class="num">$46,590</td>
+                <td data-label="Middle" class="num">$99,645</td>
+                <td data-label="High" class="num">$152,700</td>
+                <td data-label="What moves it" class="note-cell">Rounded in the text to $46k, $100k, and $153k</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Planning estimates, not quotes</span>
+          <span>Excludes payroll and working capital</span>
+        </div>
+      </div>
+
+      <h2 id="vehicle">1. The vehicle or trailer</h2>
+      <p><strong>Low $30,000 · Middle $60,000 · High $90,000.</strong> This is the cost to buy a used food truck that already runs and has a basic kitchen. Condition matters more than mileage: a truck with 120,000 miles and a clean, well-maintained kitchen can be a better buy than a low-mileage unit with a failing generator and a rusted frame.</p>
+      <p>A new custom truck starts around $75,000 and can pass $180,000 before equipment. A trailer runs $15,000 to $60,000. If you buy a bare shell and build it out, the shell alone is $20,000 to $60,000 — but the build-out line below becomes much larger.</p>
+      <p>Inspect the hood and fire suppression system, the generator, the plumbing, the refrigeration, the electrical panel, and the tires. If the seller will not let a mechanic inspect it, treat that as a no.</p>
+      <p><SourceLink href="https://paramountfinancial.com/how-much-does-a-food-truck-cost/" label="DoorDash / Paramount truck price guide, Sept 2026" /> · <SourceLink href="https://mobilefoodmath.com/guides/food-trailer-startup-cost" label="Mobile Food Math trailer guide, 2026" /></p>
+
+      <h2 id="buildout">2. Build-out and fabrication</h2>
+      <p><strong>Low $5,000 · Middle $17,500 · High $30,000</strong> for a used truck. Even a working truck usually needs something: a new wrap, a plumbing repair, a fire suppression recharge, additional outlets, or a layout change to fit your menu.</p>
+      <p>A new build may need little beyond the builder’s standard fit-out, but change orders are where budgets slip. A custom fabrication shop charges for design time, stainless work, ventilation, and electrical. A full shell-to-truck build can run $25,000 to $75,000 in labor and materials on top of the vehicle.</p>
+      <p>Get the build plan reviewed by the health department and fire authority before fabrication starts. Fixing a hood or sink location after the stainless is cut is far more expensive than moving it on paper.</p>
+
+      <h2 id="equipment">3. Kitchen equipment</h2>
+      <p><strong>Low $8,000 · Middle $15,000 · High $22,000</strong> for a taco or coffee menu. A burger or BBQ truck with a larger cook line, smoker, or ventilation package can run $15,000 to $50,000. Pizza adds ovens and refrigeration; ice cream adds freezers and power capacity.</p>
+      <p>The equipment cost estimate should include the unglamorous parts: three-compartment sink, hand sink, shelving, hot holding, refrigeration, POS, generator, and smallwares. Buying restaurant equipment used can save 30% to 50%, but warranty and service access disappear.</p>
+
+      <h2 id="permits">4. Permits and licenses</h2>
+      <p><strong>Low $290 · Middle $745 · High $1,200</strong> in Maricopa County, Arizona. That range covers the county mobile food permit, a city vending license, and a fire inspection. It is not a national number. Texas now charges $309 for a Type I state license and up to $1,376 for a Type III with inspection. Florida charges $347 a year plus a $50 application. New York City charges $200 for a two-year unit permit plus a $50 license.</p>
+      <p>Budget for more than one jurisdiction if you plan to cross city lines. A county health permit does not authorize you to vend anywhere in the county; city rules on parking and private property still apply.</p>
+      <p><SourceLink href="/food-truck-permit-cost/" label="Compare verified permit fees by state" /></p>
+
+      <h2 id="insurance">5. Insurance</h2>
+      <p><strong>Annual premiums $1,200 to $6,000; prepay $300 to $1,500 for three months.</strong> A business owner’s policy averages around $1,147 a year, according to Insureon. A full operating program with commercial auto, general liability, and workers’ compensation can run $3,600 to $8,400 a year.</p>
+      <p>Your lender, landlord, or commissary may require specific limits and additional-insured language. Get the certificate before you sign a commissary agreement, not after.</p>
+      <p><SourceLink href="https://www.insureon.com/food-business-insurance/food-trucks/cost" label="Insureon food truck insurance averages" /></p>
+
+      <h2 id="inventory">6. Opening inventory</h2>
+      <p><strong>$2,000 to $5,000.</strong> This is food, packaging, cleaning supplies, and the first smallwares order. A tight menu lowers this line and makes your prep more predictable. A broad menu raises it and increases waste in the first month.</p>
+      <p>Do not stock for your best week. Stock for your expected week, then restock based on actual sales. Cash tied up in inventory is cash you cannot use for a repair.</p>
+
+      <h2 id="deposits">7. Deposits and site setup</h2>
+      <p><strong>$1,000 to $3,000.</strong> Commissary deposits, parking, utility hookups, and private-property permission fees live here. Some commissaries charge first month, last month, and a deposit. Some cities require a separate site plan or zoning review for the place you intend to park.</p>
+      <p>If you already have commissary access, this line drops and your monthly commissary cost drops with it. The calculator on the home page lets you toggle that assumption.</p>
+
+      <h2 id="working-capital">8. Working capital: the line most budgets miss</h2>
+      <p><strong>$10,000 to $35,000 on top of startup costs.</strong> Working capital is not a cost you spend once; it is the cash that keeps you open while sales find their level. Three months of fixed costs is a reasonable floor. Add a repair reserve, because a generator or refrigeration failure in month two is common and not optional to fix.</p>
+      <p>If your monthly fixed costs are $2,500, three months is $7,500. Add $2,500 for a repair and $2,000 for a slow launch, and you are at $12,000 before you have paid yourself anything.</p>
+
+      <h2 id="scenarios">Three realistic budgets</h2>
+      <h3>Lean trailer launch: about $45,000</h3>
+      <p>Used trailer ($18,000), basic fit-out ($6,000), simple equipment ($8,000), permits ($600), insurance prepay ($400), inventory ($2,000), deposits ($1,000), and $9,000 working capital. This works for a coffee or prep-heavy menu with a predictable pitch.</p>
+      <h3>Used truck with a refresh: about $100,000</h3>
+      <p>Used truck ($55,000), refresh and wrap ($15,000), equipment ($14,000), permits ($900), insurance prepay ($900), inventory ($3,500), deposits ($2,000), and $10,000 working capital. This is the middle of the range and the most common profile in our calculator.</p>
+      <h3>New custom build: about $190,000</h3>
+      <p>New truck ($140,000), fit-out extras ($12,000), equipment ($28,000), permits ($1,200), insurance prepay ($1,500), inventory ($5,000), deposits ($3,000), and $22,000 working capital. The truck is the headline; the cash buffer is what keeps it on the road.</p>
+
+      <div class="note mt-3">
+        <p><strong>What is excluded:</strong> payroll, owner’s draw, loan interest, food cost after opening, card processing, event fees, and taxes. Those belong in your monthly operating budget, not the startup total.</p>
+      </div>
+
+      <h2 id="next">Turn the ranges into your range</h2>
+      <p>The numbers above describe a used truck with a taco menu in Arizona. Your state, menu, and build route will move them. The calculator applies the same model to your inputs and shows the daily order count your fixed costs require.</p>
+      <p><a class="btn mt-2" href="/#calculator">Open the startup cost calculator
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </a></p>
+      <p class="small muted">Then check the <a href="/food-truck-permit-cost/">state-by-state permit table</a> before you commit to a jurisdiction.</p>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#how-to-read"><span class="side-num">01</span>How to read the ranges</a></li>
+          <li><a href="#vehicle"><span class="side-num">02</span>Vehicle or trailer</a></li>
+          <li><a href="#buildout"><span class="side-num">03</span>Build-out</a></li>
+          <li><a href="#equipment"><span class="side-num">04</span>Kitchen equipment</a></li>
+          <li><a href="#permits"><span class="side-num">05</span>Permits</a></li>
+          <li><a href="#insurance"><span class="side-num">06</span>Insurance</a></li>
+          <li><a href="#inventory"><span class="side-num">07</span>Opening inventory</a></li>
+          <li><a href="#deposits"><span class="side-num">08</span>Deposits</a></li>
+          <li><a href="#working-capital"><span class="side-num">09</span>Working capital</a></li>
+          <li><a href="#scenarios"><span class="side-num">10</span>Three budgets</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card side-card--ink">
+        <h2>Estimate yours</h2>
+        <p class="small">Pick a build route, menu, and state. See the range and the break-even order count.</p>
+        <a class="btn mt-2" href="/#calculator">Use the calculator</a>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+</BaseLayout>

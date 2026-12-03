@@ -1,0 +1,123 @@
+---
+import { permitFees, permitStats } from '../lib/permitFees';
+import SourceLink from './SourceLink.astro';
+
+const statusLabel = (row: (typeof permitFees)[number]) => {
+  if (row.status === 'pending') return 'Verifying';
+  if (row.state_fee_usd === null) return 'Local';
+  return 'Verified';
+};
+
+const statusClass = (row: (typeof permitFees)[number]) => {
+  if (row.status === 'pending') return 'badge--pending';
+  if (row.state_fee_usd === null) return 'badge--local';
+  return 'badge--verified';
+};
+---
+
+<div class="table-card" data-permit-table>
+  <div class="table-toolbar">
+    <div class="field">
+      <label for="state-filter">Filter by state</label>
+      <select class="select" id="state-filter" data-filter-state>
+        <option value="">All states and DC</option>
+        {permitFees.map((row) => <option value={row.state_abbr}>{row.state}</option>)}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="status-filter">Verification</label>
+      <select class="select" id="status-filter" data-filter-status>
+        <option value="">All rows</option>
+        <option value="verified">Verified</option>
+        <option value="pending">Verifying</option>
+      </select>
+    </div>
+
+    <div class="field field--sort">
+      <label for="permit-sort">Sort by</label>
+      <select class="select" id="permit-sort" data-sort-select>
+        <option value="state:asc" selected>State A–Z</option>
+        <option value="state:desc">State Z–A</option>
+        <option value="fee:asc">Fee: low to high</option>
+        <option value="fee:desc">Fee: high to low</option>
+        <option value="verified:desc">Recently verified</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <span class="field__label">Rows</span>
+      <p class="small mono" data-row-count style="min-height: 2.6rem; display: flex; align-items: center;">{permitFees.length} of {permitFees.length}</p>
+    </div>
+  </div>
+
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Food truck permit fees by state, scrollable table">
+    <table class="data-table" data-table>
+      <caption class="sr-only">Annual mobile food permit fees by state. Verified figures link to the official government source. Rows marked Verifying have no confirmed figure yet.</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="ascending">
+            <button class="th-sort" type="button" data-sort="state">
+              State
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M3 7l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </th>
+          <th scope="col">Agency</th>
+          <th scope="col" class="num">
+            <button class="th-sort" type="button" data-sort="fee">
+              State fee
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2v8M3 7l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </th>
+          <th scope="col">Local fees &amp; notes</th>
+          <th scope="col">Renewal</th>
+          <th scope="col">Status</th>
+          <th scope="col">Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        {permitFees.map((row) => (
+          <tr
+            data-row
+            data-state={row.state_abbr}
+            data-status={row.status}
+            data-fee={row.state_fee_usd ?? ''}
+            data-name={row.state}
+            data-verified={row.verified_date}
+            class={row.status === 'pending' ? 'is-pending' : undefined}
+          >
+            <th scope="row" class="state-cell" data-label="State">{row.state}<small>{row.state_abbr}</small></th>
+            <td data-label="Agency">{row.agency_name || <span class="dash">—</span>}</td>
+            <td class="num" data-label="State fee">{row.state_fee_usd === null ? <span class="dash">—</span> : `$${row.state_fee_usd.toLocaleString('en-US')}`}</td>
+            <td class="note-cell" data-label="Local fees &amp; notes">{row.local_fee_note || <span class="dash">—</span>}</td>
+            <td class="nowrap" data-label="Renewal">{row.renewal_period || <span class="dash">—</span>}</td>
+            <td data-label="Status">
+              <span class={`badge ${statusClass(row)}`}>{statusLabel(row)}</span>
+              {row.verified_date && <span class="mono" style="display:block; font-size:0.625rem; color:var(--ink-3); margin-top:0.3rem;">{row.verified_date}</span>}
+            </td>
+            <td data-label="Source">
+              {row.source_url ? <SourceLink href={row.source_url} label="Official" /> : <span class="dash">—</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-meta">
+    <span>{permitStats.total} jurisdictions · {permitStats.verified} verified · {permitStats.pending} awaiting verification</span>
+    <span>Last checked {permitStats.lastVerified ?? '—'}</span>
+  </div>
+</div>
+
+<script>
+  const start = async () => {
+    const mod = await import('../scripts/permit-table');
+    mod.initPermitTable();
+  };
+  if ('requestIdleCallback' in window) {
+    (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(() => void start(), { timeout: 2000 });
+  } else {
+    window.setTimeout(() => void start(), 700);
+  }
+</script>

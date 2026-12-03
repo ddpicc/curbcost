@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { SITE } from '../../lib/site';
+import { webPageLd } from '../../lib/seo';
+
+const title = 'Contact CurbCost';
+const description =
+  'Send a correction, a source, or a question about food truck costs and permits. One email, no form, no tracking. Corrections with official links get priority.';
+
+const jsonLd = webPageLd({ type: 'ContactPage', name: 'Contact CurbCost', description, path: '/contact/' });
+
+const crumbs = [{ href: '/', label: 'Home' }, { label: 'Contact' }];
+---
+
+<BaseLayout title={title} description={description} ogSlug="contact" jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Contact"
+    title="Send a correction or a question"
+    lede="There is one inbox. No contact form, no chat widget, no tracking pixel. If you are correcting a fee or a rule, include the official page that supports your correction — those messages get read first."
+    crumbs={crumbs}
+  />
+
+  <div class="wrap-narrow section-tight">
+    <div class="grid-2">
+      <div class="card" style="padding: 1.5rem;">
+        <p class="eyebrow">Email</p>
+        <p style="margin-top: 0.8rem; font-family: var(--font-mono); font-size: 1.05rem; overflow-wrap: anywhere;">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+
+      <div class="card" style="padding: 1.5rem;">
+        <p class="eyebrow">What to include</p>
+        <ul class="checklist mt-2">
+          <li>The page URL you are writing about</li>
+          <li>The figure or statement you believe is wrong</li>
+          <li>The official source, with a link</li>
+          <li>The date you checked it</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prose mt-4">
+      <h2>What we can help with</h2>
+      <p>Corrections to permit fees, agency names, verification dates, or cost ranges. Suggestions for a state or city guide that would add information you cannot find elsewhere. Reports of a broken link or an accessibility problem.</p>
+
+      <h2>What we cannot help with</h2>
+      <p>We cannot review your specific lease, franchise agreement, insurance policy, or tax position. We cannot tell you whether a particular truck is mechanically sound. We cannot process a permit for you or intervene with an agency.</p>
+
+      <h2>Response time</h2>
+      <p>This is a small independent project. Replies are not guaranteed, and corrections may take a few days to verify. A message with a source link is much easier to act on than a message without one.</p>
+
+      <p class="mt-3">Looking for a number instead? Use the <a href="/">startup budget estimate</a> or the <a href="/food-truck-permit-cost/">permit table</a>.</p>
+    </div>
+  </div>
+</BaseLayout>

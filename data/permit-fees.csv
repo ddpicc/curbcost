@@ -1,0 +1,52 @@
+state,state_abbr,agency_name,agency_url,state_fee_usd,local_fee_note,renewal_period,processing_time_days,source_url,verified_date,status
+Alabama,AL,,,,,,,,,pending
+Alaska,AK,,,,,,,,,pending
+Arizona,AZ,County environmental health departments,https://www.maricopa.gov/3977/Mobile-Food-Establishments,,No statewide mobile food fee. County health departments license units; Maricopa County charges $290 (Type I) to $610 (Type III) a year.,1 year,,https://www.maricopa.gov/DocumentCenter/View/5500/Chapter-1---General-Provisions-PDF,2026-12-03,verified
+Arkansas,AR,,,,,,,,,pending
+California,CA,County environmental health departments,https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/RetailFoodProgram.aspx,,No statewide mobile food fee. County environmental health departments permit mobile food facilities; Los Angeles County charges $325 to $761 a year by risk category.,1 year,,http://www.publichealth.lacounty.gov/eh/docs/permit/public-health-financial-management-fee-schedule.pdf,2026-12-03,verified
+Colorado,CO,,,,,,,,,pending
+Connecticut,CT,,,,,,,,,pending
+Delaware,DE,,,,,,,,,pending
+District of Columbia,DC,,,,,,,,,pending
+Florida,FL,"Florida DBPR, Division of Hotels and Restaurants",https://www2.myfloridalicense.com/hotels-restaurants/licensing/mfdv-guide/,347,$50 application fee. Half-year license is $178.50. Plan review may be required for a new or remodeled unit.,1 year,,https://www2.myfloridalicense.com/hotels-restaurants/licensing/food-fees/,2026-12-03,verified
+Georgia,GA,,,,,,,,,pending
+Hawaii,HI,,,,,,,,,pending
+Idaho,ID,,,,,,,,,pending
+Illinois,IL,,,,,,,,,pending
+Indiana,IN,,,,,,,,,pending
+Iowa,IA,,,,,,,,,pending
+Kansas,KS,,,,,,,,,pending
+Kentucky,KY,,,,,,,,,pending
+Louisiana,LA,,,,,,,,,pending
+Maine,ME,,,,,,,,,pending
+Maryland,MD,,,,,,,,,pending
+Massachusetts,MA,,,,,,,,,pending
+Michigan,MI,,,,,,,,,pending
+Minnesota,MN,,,,,,,,,pending
+Mississippi,MS,,,,,,,,,pending
+Missouri,MO,,,,,,,,,pending
+Montana,MT,,,,,,,,,pending
+Nebraska,NE,,,,,,,,,pending
+Nevada,NV,,,,,,,,,pending
+New Hampshire,NH,,,,,,,,,pending
+New Jersey,NJ,,,,,,,,,pending
+New Mexico,NM,,,,,,,,,pending
+New York,NY,Local health departments; NYC Department of Health and Mental Hygiene,https://www.health.ny.gov/environmental/indoors/food_safety/regs.htm,,"No statewide mobile food fee outside New York City. Counties set their own fees. In NYC, a two-year unit permit is $200 plus a $50 vending license; a seasonal permit is $35.",Varies,,https://nyc-business.nyc.gov/nycbusiness/description/mobile-food-vending-unit-permit-full-term,2026-12-03,verified
+North Carolina,NC,,,,,,,,,pending
+North Dakota,ND,,,,,,,,,pending
+Ohio,OH,,,,,,,,,pending
+Oklahoma,OK,,,,,,,,,pending
+Oregon,OR,,,,,,,,,pending
+Pennsylvania,PA,,,,,,,,,pending
+Rhode Island,RI,,,,,,,,,pending
+South Carolina,SC,,,,,,,,,pending
+South Dakota,SD,,,,,,,,,pending
+Tennessee,TN,,,,,,,,,pending
+Texas,TX,Texas Department of State Health Services,https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/mobile-food-vendors,309,Type I $309. Type II $618 plus a $400 pre-licensing inspection. Type III $876 plus a $500 inspection.,1 year,,https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/mobile-food-vendors,2026-12-03,verified
+Utah,UT,,,,,,,,,pending
+Vermont,VT,,,,,,,,,pending
+Virginia,VA,,,,,,,,,pending
+Washington,WA,Local health departments (King County PHSKC),https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-business-permits/mobile-food-business-permit,,"No statewide mobile food fee. Local health departments permit units; King County charges $630 to $1,260 a year by risk category.",1 year,,https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf,2026-12-03,verified
+West Virginia,WV,,,,,,,,,pending
+Wisconsin,WI,,,,,,,,,pending
+Wyoming,WY,,,,,,,,,pending

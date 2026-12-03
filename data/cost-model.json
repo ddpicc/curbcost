@@ -1,0 +1,317 @@
+{
+  "currency": "USD",
+  "updated": "2026-12-03",
+  "note": "Every figure is a planning estimate, not a quote. Ranges are deliberately wide because build quality, city, and menu change the answer. Replace these assumptions with local quotes before committing money.",
+  "truck": {
+    "used": {
+      "low": 30000,
+      "high": 90000,
+      "source": {
+        "name": "DoorDash merchant guide, Sept 2026 (summarized by Paramount Financial)",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "new": {
+      "low": 75000,
+      "high": 180000,
+      "source": {
+        "name": "DoorDash merchant guide, Sept 2026 (summarized by Paramount Financial)",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "trailer": {
+      "low": 15000,
+      "high": 60000,
+      "source": {
+        "name": "Mobile Food Math food trailer startup cost guide, 2026",
+        "url": "https://mobilefoodmath.com/guides/food-trailer-startup-cost"
+      },
+      "estimate": true
+    },
+    "diy_shell": {
+      "low": 20000,
+      "high": 60000,
+      "source": {
+        "name": "Mobile Food Math food trailer startup cost guide, 2026",
+        "url": "https://mobilefoodmath.com/guides/food-trailer-startup-cost"
+      },
+      "estimate": true
+    }
+  },
+  "buildout": {
+    "used_refresh": {
+      "low": 5000,
+      "high": 30000,
+      "source": {
+        "name": "DoorDash merchant guide, Sept 2026 (summarized by Paramount Financial)",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "new_fitout": {
+      "low": 0,
+      "high": 20000,
+      "source": {
+        "name": "DoorDash merchant guide, Sept 2026 (summarized by Paramount Financial)",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "diy": {
+      "low": 25000,
+      "high": 75000,
+      "source": {
+        "name": "DoorDash merchant guide, Sept 2026 (summarized by Paramount Financial)",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "trailer_fitout": {
+      "low": 3000,
+      "high": 15000,
+      "source": {
+        "name": "Mobile Food Math food trailer startup cost guide, 2026",
+        "url": "https://mobilefoodmath.com/guides/food-trailer-startup-cost"
+      },
+      "estimate": true
+    }
+  },
+  "equipment": {
+    "coffee": {
+      "low": 8000,
+      "high": 25000,
+      "source": {
+        "name": "CurbCost estimate from published commercial espresso and refrigeration prices",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "taco": {
+      "low": 8000,
+      "high": 22000,
+      "source": {
+        "name": "CurbCost estimate from published commercial kitchen equipment prices",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "burger": {
+      "low": 15000,
+      "high": 35000,
+      "source": {
+        "name": "CurbCost estimate from published commercial kitchen equipment prices",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "bbq": {
+      "low": 20000,
+      "high": 50000,
+      "source": {
+        "name": "CurbCost estimate from published commercial smoker and ventilation prices",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "pizza": {
+      "low": 18000,
+      "high": 45000,
+      "source": {
+        "name": "CurbCost estimate from published commercial oven and refrigeration prices",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "ice_cream": {
+      "low": 8000,
+      "high": 20000,
+      "source": {
+        "name": "CurbCost estimate from published commercial freezer and display prices",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    },
+    "other": {
+      "low": 10000,
+      "high": 30000,
+      "source": {
+        "name": "CurbCost estimate from published commercial kitchen equipment prices",
+        "url": "https://paramountfinancial.com/how-much-does-a-food-truck-cost/"
+      },
+      "estimate": true
+    }
+  },
+  "permits": {
+    "national_median": {
+      "low": 500,
+      "high": 2500,
+      "source": {
+        "name": "CurbCost median of verified state and local mobile food permit fees in this dataset",
+        "url": "/food-truck-permit-cost/"
+      },
+      "estimate": true
+    },
+    "by_state": {
+      "AZ": {
+        "low": 290,
+        "high": 1200,
+        "note": "Maricopa County mobile food permit $290 to $610 a year, plus city license and fire inspection where required.",
+        "source": {
+          "name": "Maricopa County Environmental Health Code, fee schedule",
+          "url": "https://www.maricopa.gov/DocumentCenter/View/5500/Chapter-1---General-Provisions-PDF"
+        },
+        "estimate": true
+      },
+      "CA": {
+        "low": 325,
+        "high": 800,
+        "note": "Los Angeles County mobile food facility permit $325 to $761 a year by risk category; other counties differ.",
+        "source": {
+          "name": "Los Angeles County Public Health fee schedule, FY 2026-27",
+          "url": "http://www.publichealth.lacounty.gov/eh/docs/permit/public-health-financial-management-fee-schedule.pdf"
+        },
+        "estimate": true
+      },
+      "FL": {
+        "low": 397,
+        "high": 500,
+        "note": "$50 application plus the $347 annual MFDV license; local business tax is separate.",
+        "source": {
+          "name": "Florida DBPR food service fees",
+          "url": "https://www2.myfloridalicense.com/hotels-restaurants/licensing/food-fees/"
+        },
+        "estimate": true
+      },
+      "NY": {
+        "low": 250,
+        "high": 1200,
+        "note": "NYC: $50 license plus $200 two-year unit permit. Outside NYC, county health department fees vary.",
+        "source": {
+          "name": "NYC Business, mobile food vending unit permit",
+          "url": "https://nyc-business.nyc.gov/nycbusiness/description/mobile-food-vending-unit-permit-full-term"
+        },
+        "estimate": true
+      },
+      "TX": {
+        "low": 309,
+        "high": 1376,
+        "note": "DSHS Type I $309; Type II $618 plus $400 inspection; Type III $876 plus $500 inspection.",
+        "source": {
+          "name": "Texas DSHS mobile food vendor fee schedule",
+          "url": "https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/mobile-food-vendors"
+        },
+        "estimate": true
+      }
+    }
+  },
+  "insurance": {
+    "annual_low": 1200,
+    "annual_high": 6000,
+    "source": {
+      "name": "Insureon average BOP premium and ProInsGrp 2026 program range",
+      "url": "https://www.insureon.com/food-business-insurance/food-trucks/cost"
+    },
+    "estimate": true,
+    "prepay_months": 3
+  },
+  "monthly_fixed": {
+    "commissary": {
+      "low": 300,
+      "high": 1200,
+      "source": {
+        "name": "Mobile Food Math commissary cost guide, 2026",
+        "url": "https://mobilefoodmath.com/guides/food-truck-commissary-costs"
+      },
+      "estimate": true
+    },
+    "commissary_existing": {
+      "low": 300,
+      "high": 800,
+      "source": {
+        "name": "Mobile Food Math commissary cost guide, 2026",
+        "url": "https://mobilefoodmath.com/guides/food-truck-commissary-costs"
+      },
+      "estimate": true
+    },
+    "fuel": {
+      "low": 400,
+      "high": 1200,
+      "source": {
+        "name": "CurbCost estimate from published food truck operating budgets",
+        "url": "https://zionfoodtrucks.com/food-truck-operating-costs-2026/"
+      },
+      "estimate": true
+    },
+    "maintenance": {
+      "low": 200,
+      "high": 600,
+      "source": {
+        "name": "CurbCost estimate from published food truck operating budgets",
+        "url": "https://zionfoodtrucks.com/food-truck-operating-costs-2026/"
+      },
+      "estimate": true
+    },
+    "insurance": {
+      "low": 100,
+      "high": 500,
+      "source": {
+        "name": "Insureon average BOP premium and ProInsGrp 2026 program range",
+        "url": "https://www.insureon.com/food-business-insurance/food-trucks/cost"
+      },
+      "estimate": true
+    }
+  },
+  "assumptions": {
+    "avg_ticket": 13,
+    "food_cost_pct": 0.3,
+    "operating_days_per_month": 22,
+    "source": {
+      "name": "CurbCost planning default; replace with your own menu and schedule",
+      "url": "/food-truck-startup-cost/"
+    },
+    "estimate": true
+  },
+  "inventory": {
+    "low": 2000,
+    "high": 5000,
+    "source": {
+      "name": "CurbCost startup cost breakdown, 2026",
+      "url": "/food-truck-startup-cost/"
+    },
+    "estimate": true
+  },
+  "deposits": {
+    "with_commissary": {
+      "low": 500,
+      "high": 1500,
+      "source": {
+        "name": "CurbCost startup cost breakdown, 2026",
+        "url": "/food-truck-startup-cost/"
+      },
+      "estimate": true
+    },
+    "without_commissary": {
+      "low": 1000,
+      "high": 3000,
+      "source": {
+        "name": "CurbCost startup cost breakdown, 2026",
+        "url": "/food-truck-startup-cost/"
+      },
+      "estimate": true
+    }
+  },
+  "unit_scale": {
+    "values": {
+      "truck": 1,
+      "trailer": 0.88,
+      "kiosk": 0.64
+    },
+    "source": {
+      "name": "CurbCost startup cost breakdown, 2026",
+      "url": "/food-truck-startup-cost/"
+    },
+    "estimate": true
+  }
+}

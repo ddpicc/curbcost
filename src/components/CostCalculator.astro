@@ -1,0 +1,183 @@
+---
+import { compute, DEFAULT_INPUT, PATHS, UNITS, CUISINES, STATES } from '../lib/calculator';
+import { usd } from '../lib/format';
+
+const result = compute(DEFAULT_INPUT);
+const active = DEFAULT_INPUT;
+---
+
+<section class="section-tight" id="calculator" aria-labelledby="calculator-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Interactive estimator</p>
+        <h2 id="calculator-title">Build your own number</h2>
+      </div>
+      <p>Seven inputs, one range. Change anything and the estimate updates in place. The link in your address bar carries the same inputs, so you can send it to a partner or come back later.</p>
+    </div>
+
+    <div class="calc" data-calc>
+      <div class="calc__bar">
+        <div class="calc__bar-left">
+          <span class="calc__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Estimator / USD / 2026</span>
+        </div>
+        <span class="calc__bar-right">Local only</span>
+      </div>
+
+      <div class="calc__grid">
+        <form class="calc__form" data-calc-form>
+          <fieldset class="calc-field">
+            <legend>How do you want to start?</legend>
+            <div class="seg seg--4">
+              {PATHS.map((item) => (
+                <label>
+                  <input type="radio" name="path" value={item.value} checked={active.path === item.value} />
+                  <span class="seg__title">{item.title}</span>
+                  <span class="seg__sub">{item.sub}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="calc-field">
+            <legend>Unit type</legend>
+            <div class="seg seg--3">
+              {UNITS.map((item) => (
+                <label>
+                  <input type="radio" name="unit" value={item.value} checked={active.unit === item.value} />
+                  <span class="seg__title">{item.title}</span>
+                  <span class="seg__sub">{item.sub}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="calc-two">
+            <div class="field">
+              <label for="calc-cuisine">Menu type</label>
+              <select class="select" id="calc-cuisine" name="cuisine">
+                {CUISINES.map((item) => <option value={item.value} selected={active.cuisine === item.value}>{item.title}</option>)}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="calc-state">State</label>
+              <select class="select" id="calc-state" name="state">
+                {STATES.map(([abbr, name]) => <option value={abbr} selected={active.state === abbr}>{name}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div class="switch">
+            <span class="switch__copy">
+              <strong>I already have commissary access</strong>
+              <small>Removes the setup deposit and lowers the monthly allowance.</small>
+            </span>
+            <input type="checkbox" name="commissary" value="1" checked={active.commissary} aria-label="I already have commissary access" />
+          </div>
+
+          <p class="small muted" style="font-size: 0.75rem; line-height: 1.45;">
+            Estimates include equipment, permits, and a three-month insurance prepay. They exclude payroll, rent for a fixed kitchen, and your own living costs.
+          </p>
+
+          <div class="calc-assumptions" aria-label="Model assumptions">
+            <div class="calc-assumption"><span>Average ticket</span><span>$13.00</span></div>
+            <div class="calc-assumption"><span>Food cost</span><span>30%</span></div>
+            <div class="calc-assumption"><span>Service days</span><span>22 / month</span></div>
+            <div class="calc-assumption"><span>Insurance</span><span>3 months prepaid</span></div>
+          </div>
+        </form>
+
+        <div class="calc__results" data-calc-results aria-live="polite">
+          <div class="calc__result-head">
+            <div>
+              <p class="calc__result-label">Estimated startup cost</p>
+              <p class="calc__total">
+                <span data-out="total-low">{usd(result.total.low)}</span><span aria-hidden="true"> – </span><span data-out="total-high">{usd(result.total.high)}</span>
+              </p>
+              <p class="calc__total-sub">One-time spend before working capital</p>
+            </div>
+            <button class="share-btn" type="button" data-share>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4.5 8.6 3a2.5 2.5 0 0 1 3.5 3.5l-1.5 1.6M9 11.5 7.4 13A2.5 2.5 0 0 1 4 9.5L5.5 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>
+              <span data-share-label aria-live="polite">Copy link</span>
+            </button>
+          </div>
+
+          <div class="calc__tiers" aria-label="Low, middle, and high estimates">
+            <div class="calc__tier" data-tier="low">
+              <span>Low</span>
+              <strong data-out="tier-low">{usd(result.total.low)}</strong>
+            </div>
+            <div class="calc__tier is-active" data-tier="mid">
+              <span>Middle</span>
+              <strong data-out="tier-mid">{usd(result.total.mid)}</strong>
+            </div>
+            <div class="calc__tier" data-tier="high">
+              <span>High</span>
+              <strong data-out="tier-high">{usd(result.total.high)}</strong>
+            </div>
+          </div>
+
+          <div class="calc__breakdown" aria-label="One-time cost breakdown">
+            {result.lines.map((line) => (
+              <div class="calc__line" data-line={line.key}>
+                <span>{line.label}</span>
+                <span><span data-line-low>{usd(line.low)}</span> – <span data-line-high>{usd(line.high)}</span></span>
+              </div>
+            ))}
+          </div>
+
+          <div class="calc__metrics">
+            <div class="calc__metric">
+              <span>Monthly fixed</span>
+              <strong><span data-out="month-low">{usd(result.monthly.low)}</span>–<span data-out="month-high">{usd(result.monthly.high)}</span></strong>
+            </div>
+            <div class="calc__metric">
+              <span>Break-even</span>
+              <strong><span data-out="units">{result.breakEven.unitsPerDay}</span> <em>orders / day</em></strong>
+            </div>
+          </div>
+
+          <div class="calc__foot">
+            <span class="calc__status" data-out="state-note" data-state-verified={result.state.verified ? 'true' : 'false'}>
+              {result.state.verified ? `Permit line uses ${result.state.name} figures.` : 'Permit line uses the national median.'}
+            </span>
+            <a href="/food-truck-permit-cost/">Check permit data →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="note note--muted mt-2">
+        <p><strong>JavaScript is off.</strong> The calculator above shows the default estimate: a used truck, taco menu, Arizona, no commissary. The full cost tables below and every article on this site still work. To change the inputs, enable JavaScript or use the static ranges in the next section.</p>
+      </div>
+    </noscript>
+
+    <p class="small muted mt-2" style="font-size: 0.75rem;">
+      Estimates are planning ranges, not quotes. <a href="/food-truck-startup-cost/">See how each line is built</a>, or <a href="/food-truck-permit-cost/">check your state’s permit fees</a>.
+    </p>
+  </div>
+</section>
+
+<script>
+  let started = false;
+  const start = async () => {
+    if (started) return;
+    started = true;
+    const mod = await import('../scripts/calculator-client');
+    mod.initCalculator();
+  };
+
+  // Load on idle, but start immediately on the first sign of interaction.
+  for (const eventName of ['pointerdown', 'focusin', 'keydown'] as const) {
+    document.addEventListener(eventName, () => void start(), { once: true, passive: true });
+  }
+
+  if ('requestIdleCallback' in window) {
+    (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(() => void start(), { timeout: 900 });
+  } else {
+    window.setTimeout(() => void start(), 400);
+  }
+</script>

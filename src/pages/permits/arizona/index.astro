@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Arizona Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Arizona food truck permits are county-issued. See Maricopa County fees, Phoenix and Mesa city licenses, required documents, and why applications fail.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Arizona' },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/arizona/', image: '/og/arizona.png', section: 'Arizona permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="arizona" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Arizona"
+    title="Arizona food truck permits, in the right order"
+    lede="Arizona does not issue a statewide mobile food license. Your county health department issues the food permit, and your city may add a vending license and a fire inspection. In Maricopa County, the food permit alone runs $290 to $610 a year. Phoenix and Mesa charge separately."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State food fee</dt><dd>None<small>County-issued permit</small></dd></dl>
+      <dl class="fact"><dt>Maricopa County</dt><dd>$290–$610<small>Annual, by risk type</small></dd></dl>
+      <dl class="fact"><dt>Phoenix license</dt><dd>$350 + $30<small>Application + annual permit</small></dd></dl>
+      <dl class="fact"><dt>Mesa license</dt><dd>$10 + $25 + $100<small>Application, background, license</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">What you need</p>
+      <h2 id="permits" style="margin-top: 0.9rem;">Which permits an Arizona food truck needs</h2>
+      <p>Arizona separates food safety from street vending. The county health department is the food-safety authority. Cities regulate whether and where you may vend. Fire departments check propane, hoods, and extinguishers. You may need all three before your first service.</p>
+
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Permission</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food permit</th>
+                <td data-label="Issued by">County environmental health department</td>
+                <td data-label="Cost" class="num">$290–$610</td>
+                <td data-label="Notes" class="note-cell">Maricopa County Type I $290, Type II $341, Type III $610, annual.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Phoenix mobile food vending license</th>
+                <td data-label="Issued by">City Clerk, License Services</td>
+                <td data-label="Cost" class="num">$350 + $30</td>
+                <td data-label="Notes" class="note-cell">Application fee plus first-year permit. Police and Neighborhood Services approval.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mesa mobile food vendor license</th>
+                <td data-label="Issued by">Mesa Tax and Licensing Office</td>
+                <td data-label="Cost" class="num">$10 + $25 + $100</td>
+                <td data-label="Notes" class="note-cell">Application, background check per person, and licensing fee. Average 2–4 weeks.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Fire inspection</th>
+                <td data-label="Issued by">Local fire department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Required by Mesa annually; Phoenix may require approval for water or power hookups.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Transaction privilege tax license</th>
+                <td data-label="Issued by">Arizona Department of Revenue and city</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Required to sell taxable food. City TPT registration may be separate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Figures read from official pages on 2026-12-03</span>
+          <span>Confirm current fees before applying</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.maricopa.gov/DocumentCenter/View/5500/Chapter-1---General-Provisions-PDF" label="Maricopa County fee schedule" /> · <SourceLink href="https://www.phoenix.gov/content/dam/phoenix/cityclerksite/documents/license-services/mvbro.pdf" label="Phoenix license fee schedule" /> · <SourceLink href="https://www.mesaaz.gov/Business-Development/Licensing/Mobile-Food-Vendor-License" label="Mesa mobile food vendor license" /></p>
+
+      <h2 id="county">The county food permit is the core</h2>
+      <p>Maricopa County classifies mobile food establishments into three types. Type I is the lowest risk: prepackaged food or limited handling. Type II covers limited preparation. Type III covers cooking, holding, and serving a full menu. The permit is annual and must be renewed.</p>
+      <p>The application asks for your menu, commissary agreement, toilet-use agreement, photos of the unit, a route sheet or list of operating locations, and the fee. The county reviews the packet, then inspects the unit. A permit plate is issued for the unit.</p>
+      <p>Arizona law gives a mobile food unit license issued by one county reciprocity in other counties, but the initial permitting approval happens in the county where the commissary is located. If your commissary is in Maricopa County, start there.</p>
+      <p><SourceLink href="https://www.maricopa.gov/3977/Mobile-Food-Establishments" label="Maricopa County mobile food establishments" /> · <SourceLink href="https://www.azleg.gov/ars/36/01761.htm" label="Arizona Revised Statutes 36-1761" /></p>
+
+      <h2 id="city">City licenses are separate from food safety</h2>
+      <p>Phoenix requires a mobile food vending license for selling from a mobile unit on private property. The application asks for a site plan showing zoning compliance and distance requirements, and it routes through police and Neighborhood Services. Phoenix limits one licensed mobile vendor within 1,320 feet of another on the same side of the street.</p>
+      <p>Mesa requires a mobile food vendor license, a valid Maricopa County permit, an annual fire inspection, and an Arizona TPT license. Mesa’s published average processing time is two to four weeks. The city license is not a substitute for the county health permit.</p>
+      <p>If you plan to vend on a public street rather than private property, ask the city about a street vendor license. The mobile vending license is not the same permission.</p>
+
+      <h2 id="steps">The application order that works</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Secure a commissary in the county where you will permit</h3><p>The commissary agreement is part of the county packet. Without it, the application is incomplete.</p></div></div>
+        <div class="step"><div><h3>Prepare the unit and the paperwork</h3><p>Menu, equipment list, hand sink, three-compartment sink, gray water capacity, photos, and a route sheet.</p></div></div>
+        <div class="step"><div><h3>Apply for the county mobile food permit</h3><p>Submit the packet and fee to the county environmental services department. Schedule the inspection.</p></div></div>
+        <div class="step"><div><h3>Pass the county inspection</h3><p>Fix any equipment or documentation issues. The permit is issued after approval.</p></div></div>
+        <div class="step"><div><h3>Add the city license and fire inspection</h3><p>Phoenix or Mesa license, city TPT, and the fire inspection required for your unit and site.</p></div></div>
+        <div class="step"><div><h3>Renew on time</h3><p>County and city renewals run on different cycles. Put both dates in a calendar with a 60-day reminder.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Arizona application checklist</h2>
+      <ul class="checklist">
+        <li>Commissary agreement signed by a permitted commercial kitchen</li>
+        <li>Toilet-use agreement for staff</li>
+        <li>Current menu with every item you intend to sell</li>
+        <li>Photos of the unit, including the service window and equipment</li>
+        <li>Route sheet or list of operating locations</li>
+        <li>Hand sink, three-compartment sink, and approved gray water tank</li>
+        <li>Refrigeration with visible thermometers</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Vehicle registration and insurance</li>
+        <li>City site plan or property-owner permission, where required</li>
+        <li>TPT license and city tax registration</li>
+      </ul>
+
+      <h2 id="rejected">Why Arizona applications get rejected</h2>
+      <p>These are the recurring problems in county and city packets. They are fixable, but each one costs a week or more.</p>
+      <ul>
+        <li><strong>The commissary is in another county.</strong> The initial approval is tied to the county where the commissary is located.</li>
+        <li><strong>The menu does not match the equipment.</strong> A fryer, grill, or smoker that is not on the unit cannot be used to prepare the menu you submitted.</li>
+        <li><strong>No hand sink or an inaccessible one.</strong> The sink must be dedicated, supplied, and reachable during service.</li>
+        <li><strong>Gray water capacity is too small.</strong> The tank must handle the dishwashing and handwashing you describe.</li>
+        <li><strong>The unit is not readily movable.</strong> A built-in structure or a unit that needs disconnection to move may be treated as a fixed restaurant.</li>
+        <li><strong>Missing site plan or property permission.</strong> Phoenix and Mesa both look at where you will operate, not just the truck.</li>
+        <li><strong>Fire inspection expired or missing.</strong> Mesa requires an annual inspection; other cities may require one for hookups.</li>
+      </ul>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> the county permit is the smallest permit line for many operators. City license, fire inspection, TPT, and commissary deposit can add more than the county fee. Use the <a href="/#calculator">build cost tool</a> to see the combined effect.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permits"><span class="side-num">01</span>Permits you need</a></li>
+          <li><a href="#county"><span class="side-num">02</span>County food permit</a></li>
+          <li><a href="#city"><span class="side-num">03</span>City licenses</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Rejection reasons</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Phoenix metro</h2>
+        <ul>
+          <li><a href="/permits/arizona/phoenix/">Phoenix city license</a></li>
+          <li><a href="/permits/arizona/mesa/">Mesa city license</a></li>
+          <li><a href="/permits/arizona/maricopa-county/">Maricopa County permit</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card side-card--ink">
+        <h2>Startup math</h2>
+        <p class="small">See how the Arizona permit line fits into a full startup budget.</p>
+        <a class="btn mt-2" href="/#calculator">Open calculator</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: read the <a href="/permits/texas/">Texas guide</a>, compare <a href="/food-truck-permit-cost/">permit costs across states</a>, or go back to the <a href="/food-truck-startup-cost/">full startup cost breakdown</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

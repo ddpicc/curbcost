@@ -1,0 +1,70 @@
+{
+  "generated": "2026-12-03",
+  "environment": {
+    "astro": "5.18.2",
+    "node": "22.16.0",
+    "build": "production preview on port 4322"
+  },
+  "lighthouse": {
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "pages": {
+      "/": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcp": "1.2 s",
+        "fcp": "1.1 s",
+        "tbt": "0 ms",
+        "cls": "0"
+      },
+      "/food-truck-permit-cost/": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcp": "1.2 s",
+        "fcp": "1.1 s",
+        "tbt": "0 ms",
+        "cls": "0"
+      },
+      "/food-truck-startup-cost/": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcp": "0.9 s",
+        "fcp": "0.8 s",
+        "tbt": "0 ms",
+        "cls": "0"
+      },
+      "/permits/arizona/": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcp": "0.9 s",
+        "fcp": "0.8 s",
+        "tbt": "0 ms",
+        "cls": "0"
+      }
+    }
+  },
+  "axe": {
+    "version": "4.14.1",
+    "pages": 14,
+    "viewports": [
+      1440,
+      390
+    ],
+    "violations": 0
+  },
+  "build": {
+    "htmlPages": 14,
+    "permitRows": 51,
+    "verifiedPermitRows": 6,
+    "pendingPermitRows": 45,
+    "calculatorChunkGzipKb": 4.7
+  }
+}

@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Texas Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Texas now licenses food trucks statewide through DSHS. Compare Type I, II, and III fees, see the inspection steps, and avoid the mistakes that delay a license.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Texas' },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/texas/', image: '/og/texas.png', section: 'Texas permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="texas" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Texas"
+    title="Texas food truck licensing, explained"
+    lede="Since July 1, 2026, Texas food trucks need a statewide mobile food vendor license from DSHS instead of a patchwork of local health permits. The fee depends on what you cook: $309 for Type I, $618 plus a $400 inspection for Type II, and $876 plus a $500 inspection for Type III."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Type I</dt><dd>$309<small>No TCS food</small></dd></dl>
+      <dl class="fact"><dt>Type II</dt><dd>$1,018<small>$618 + $400 inspection</small></dd></dl>
+      <dl class="fact"><dt>Type III</dt><dd>$1,376<small>$876 + $500 inspection</small></dd></dl>
+      <dl class="fact"><dt>License term</dt><dd>1 year<small>From passed inspection</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The new statewide system</p>
+      <h2 id="change" style="margin-top: 0.9rem;">What changed in July 2026</h2>
+      <p>Texas House Bill 2844 moved mobile food vendor licensing to the Texas Department of State Health Services. Before July 1, 2026, operators needed a license from each local health department where they worked. Now one DSHS license covers the state, and the license type is assigned by the food preparation you actually do.</p>
+      <p>The state law preempts local authority to prohibit or regulate mobile food vendors. That does not answer every local question: parking, private-property permission, fire code, and commissary access are still practical constraints. Ask the city where you plan to park before you sign a lease or a pitch agreement.</p>
+      <p><SourceLink href="https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/mobile-food-vendors" label="Texas DSHS mobile food vendors" /></p>
+
+      <h2 id="types">Which license type applies to your menu</h2>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">What it covers</th>
+                <th scope="col">Examples</th>
+                <th scope="col" class="num">Fee at application</th>
+                <th scope="col" class="num">Inspection</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Type I</th>
+                <td data-label="What it covers">No time-and-temperature control for safety (TCS) food; low risk.</td>
+                <td data-label="Examples" class="note-cell">Prepackaged ice cream, packaged snacks.</td>
+                <td data-label="Fee at application" class="num">$309</td>
+                <td data-label="Inspection" class="num">N/A</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Type II</th>
+                <td data-label="What it covers">Prepackaged TCS food with limited handling, or TCS food prepared to order.</td>
+                <td data-label="Examples" class="note-cell">Coffee trucks, snow cones, hot dogs.</td>
+                <td data-label="Fee at application" class="num">$618</td>
+                <td data-label="Inspection" class="num">$400</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Type III</th>
+                <td data-label="What it covers">Prepares, cooks, holds, and serves food from the vehicle.</td>
+                <td data-label="Examples" class="note-cell">Burgers, BBQ, tacos.</td>
+                <td data-label="Fee at application" class="num">$876</td>
+                <td data-label="Inspection" class="num">$500</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Application and pre-licensing fees are due at submission</span>
+          <span>Fees include the Texas Online fee</span>
+        </div>
+      </div>
+
+      <p class="mt-2">Routine inspections and complaint inspections carry additional fees: $400 for a Type II routine inspection and $500 for Type III, with complaint or compliance inspections at $300, $400, and $500 by type. A license expires one year after the date of a successfully completed pre-licensing inspection.</p>
+      <p><SourceLink href="https://www.dshs.texas.gov/sites/default/files/foodestablishments/pdf/2026-mobile-food-vendor-guide.jms_.10162026.pdf" label="DSHS Mobile Food Vendor Guide, 2026" /></p>
+
+      <h2 id="steps">How to apply, in order</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Classify your operation honestly</h3><p>If you cook and hold TCS food, you are Type III. Under-classifying to save money will fail at inspection.</p></div></div>
+        <div class="step"><div><h3>Apply through DSHS Online Licensing Services</h3><p>Submit the mobile food vendor application and pay the application fee plus the pre-licensing inspection fee where applicable.</p></div></div>
+        <div class="step"><div><h3>Prepare the unit for inspection</h3><p>Hand sink, dishwashing, refrigeration, water supply, wastewater, fire suppression, and a menu that matches the equipment.</p></div></div>
+        <div class="step"><div><h3>Schedule and pass the pre-licensing inspection</h3><p>DSHS contacts you to schedule after processing the application. You cannot operate before the inspection passes if you do not already hold a local license.</p></div></div>
+        <div class="step"><div><h3>Keep the application summary in the unit</h3><p>Applicants with an existing local license may operate while the state application is processed if they follow the DSHS transition rules and keep proof on board.</p></div></div>
+        <div class="step"><div><h3>Renew before the anniversary</h3><p>The license runs one year from the passed inspection, not from the calendar year.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Texas application checklist</h2>
+      <ul class="checklist">
+        <li>Menu with every item and its preparation method</li>
+        <li>Correct license type based on TCS food handling</li>
+        <li>Unit photos, VIN, and vehicle registration</li>
+        <li>Hand sink and three-compartment sink</li>
+        <li>Refrigeration with thermometers</li>
+        <li>Potable water tank and wastewater tank sized for service</li>
+        <li>Fire extinguisher and hood suppression documentation</li>
+        <li>Commissary agreement or approved water and sewer location</li>
+        <li>Application fee and inspection fee</li>
+        <li>Proof of any existing local license, if using the transition rule</li>
+      </ul>
+
+      <h2 id="rejected">Why Texas applications get delayed</h2>
+      <ul>
+        <li><strong>Wrong license type.</strong> A burger truck applying as Type II will be reclassified, and the fee changes.</li>
+        <li><strong>The menu describes food the unit cannot prepare.</strong> Equipment, sinks, and ventilation must support every item.</li>
+        <li><strong>No commissary or approved water source.</strong> The unit must be able to refill and dump legally.</li>
+        <li><strong>The unit is not readily movable.</strong> A trailer tied into permanent utilities can be treated as a fixed establishment.</li>
+        <li><strong>Inspection access is blocked.</strong> The inspector needs to see the cooking line, sinks, and storage, not a packed service window.</li>
+        <li><strong>Application details do not match the unit.</strong> VIN, dimensions, and equipment list should match what arrives at inspection.</li>
+      </ul>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Type III license plus inspection is $1,376 before commissary, fire, or city costs. The <a href="/#calculator">cost model</a> uses the Texas range when you select TX.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#change"><span class="side-num">01</span>What changed</a></li>
+          <li><a href="#types"><span class="side-num">02</span>License types</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Delay reasons</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/arizona/">Arizona permits</a></li>
+          <li><a href="/permits/florida/">Florida MFDV license</a></li>
+          <li><a href="/permits/new-york/">New York permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs by state</a>, or read the <a href="/food-truck-startup-cost/">startup cost breakdown</a> to see how the license fits into the full budget.</p>
+    </div>
+  </section>
+</BaseLayout>

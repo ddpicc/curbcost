@@ -1,0 +1,47 @@
+---
+import { SITE } from '../lib/site';
+
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">CC</span>
+          <span>{SITE.name}</span>
+        </a>
+        <p>Independent research on what it costs to start and run a food truck. We publish ranges, not promises, and we show where the numbers come from.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Costs</h2>
+        <ul>
+          <li><a href="/food-truck-startup-cost/">Startup cost breakdown</a></li>
+          <li><a href="/food-truck-permit-cost/">Permit cost by state</a></li>
+          <li><a href="/#calculator">Startup cost calculator</a></li>
+          <li><a href="/permits/arizona/">Arizona guide</a></li>
+          <li><a href="/permits/texas/">Texas guide</a></li>
+          <li><a href="/permits/florida/">Florida guide</a></li>
+          <li><a href="/permits/new-york/">New York guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>Last updated {SITE.lastUpdated}. CurbCost is for general information only. Fees, rules, and processing times change and vary by city and county. Confirm every requirement with the agency named on the page before you spend money. Nothing here is legal, tax, or financial advice.</p>
+      <p class="mono">© {year} {SITE.name}</p>
+    </div>
+  </div>
+</footer>

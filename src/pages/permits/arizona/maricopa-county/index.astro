@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import SourceLink from '../../../../components/SourceLink.astro';
+import { articleLd, breadcrumbLd } from '../../../../lib/seo';
+
+const title = 'Maricopa County Food Truck Permit Cost (2026)';
+const description =
+  'Maricopa County mobile food permits cost $290 for Type I, $341 for Type II, and $610 for Type III a year. See the documents, inspection, and city permit order.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { href: '/permits/arizona/', label: 'Arizona' },
+  { label: 'Maricopa County' },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/arizona/maricopa-county/', image: '/og/maricopa-county.png', section: 'Maricopa County permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="maricopa-county" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="County guide · Maricopa County, Arizona"
+    title="Maricopa County mobile food permits, by type"
+    lede="Maricopa County issues the food permit that lets a mobile unit operate in the Phoenix metro. Type I costs $290 a year, Type II $341, and Type III $610. The county reviews your commissary agreement, menu, unit photos, and route before it inspects the truck and issues a permit plate."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Type I</dt><dd>$290<small>Class 2, annual</small></dd></dl>
+      <dl class="fact"><dt>Type II</dt><dd>$341<small>Class 3, annual</small></dd></dl>
+      <dl class="fact"><dt>Type III</dt><dd>$610<small>Class 4, annual</small></dd></dl>
+      <dl class="fact"><dt>New owner permit</dt><dd>$385<small>Mobile food establishments</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The county food layer</p>
+      <h2 id="role" style="margin-top: 0.9rem;">What the county permit covers — and what it does not</h2>
+      <p>Maricopa County Environmental Services Department is the food-safety authority for mobile food establishments in the county, including unincorporated areas and cities that contract with the county. The permit is annual and is tied to the unit, the menu, and the commissary.</p>
+      <p>The county permit does not authorize you to vend at any location you like. Cities such as Phoenix and Mesa require a separate vending or business license, and private property needs the owner’s permission. Fire inspections are separate too.</p>
+      <p><SourceLink href="https://www.maricopa.gov/3977/Mobile-Food-Establishments" label="Maricopa County mobile food establishments" /></p>
+
+      <h2 id="where">Where the permit is valid</h2>
+      <p>A Maricopa County mobile food permit allows operation at farmers markets, special events, business locations, and private functions within the county, provided you stay within the limits of the permit type. The permit travels with the unit, not with a single address.</p>
+      <p>It does not override city vending rules or private-property permission. Phoenix and Mesa each require a separate city license, and a site can still be unavailable because of zoning, distance rules, or a landlord’s decision.</p>
+      <p><SourceLink href="https://www.maricopa.gov/3977/Mobile-Food-Establishments" label="Maricopa County mobile food establishments" /></p>
+
+      <h2 id="types">Which type fits your menu</h2>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 700px;">
+            <thead>
+              <tr>
+                <th scope="col">Permit</th>
+                <th scope="col">Class</th>
+                <th scope="col">What it allows</th>
+                <th scope="col" class="num">Annual fee</th>
+                <th scope="col">Inspection frequency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile Food Type I</th>
+                <td data-label="Class">Class 2</td>
+                <td data-label="What it allows" class="note-cell">Low-risk, limited handling and prepackaged food.</td>
+                <td data-label="Annual fee" class="num">$290</td>
+                <td data-label="Inspection frequency">1 per year</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile Food Type II</th>
+                <td data-label="Class">Class 3</td>
+                <td data-label="What it allows" class="note-cell">Food that requires limited handling and preparation.</td>
+                <td data-label="Annual fee" class="num">$341</td>
+                <td data-label="Inspection frequency">2 per year</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile Food Type III</th>
+                <td data-label="Class">Class 4</td>
+                <td data-label="What it allows" class="note-cell">Enclosed vehicle that prepares, cooks, holds, and serves food.</td>
+                <td data-label="Annual fee" class="num">$610</td>
+                <td data-label="Inspection frequency">3 per year</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Fees from the Maricopa County Environmental Health Code</span>
+          <span>Permits are good for one year</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.maricopa.gov/DocumentCenter/View/5500/Chapter-1---General-Provisions-PDF" label="Maricopa County fee schedule" /> · <SourceLink href="https://www.maricopa.gov/DocumentCenter/View/44074/Permit-Type-Class-and-Inspection-Frequency-PDF" label="Permit type and inspection frequency" /></p>
+
+      <h2 id="documents">What goes in the application</h2>
+      <p>The county asks for the menu, a commissary agreement, a toilet-use agreement, photos of the unit, and a route sheet or list of operating locations. It also asks for the permit fee. The application is reviewed for completeness before an inspection is scheduled.</p>
+      <p>The commissary agreement is the item that most often holds up a packet. The commissary must be a permitted commercial kitchen, and the initial approval is conducted in the county where the commissary is located. If your kitchen is in Maricopa County, you apply here.</p>
+      <p>Arizona law gives a mobile food unit license issued by one county reciprocity in other counties, provided the unit operates within the limitations of the permit type. That helps if you vend across county lines, but it does not replace a city business license.</p>
+
+      <h2 id="steps">The Maricopa County sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Line up a permitted commissary in the county</h3><p>The agreement is part of the packet. Confirm the kitchen is permitted and willing to sign.</p></div></div>
+        <div class="step"><div><h3>Prepare the unit and documents</h3><p>Menu, commissary and toilet agreements, unit photos, route sheet, and equipment list.</p></div></div>
+        <div class="step"><div><h3>Submit the application and fee</h3><p>Apply to Maricopa County Environmental Services. The county reviews the packet before inspection.</p></div></div>
+        <div class="step"><div><h3>Pass the inspection</h3><p>The inspector checks sinks, refrigeration, water, wastewater, fire suppression, and the menu-to-equipment match.</p></div></div>
+        <div class="step"><div><h3>Receive the permit card and plate</h3><p>The plate is affixed to the unit. Keep the card available for inspection.</p></div></div>
+        <div class="step"><div><h3>Add city and fire approvals</h3><p>Phoenix or Mesa vending license, fire inspection, and TPT registration as applicable.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Maricopa County checklist</h2>
+      <ul class="checklist">
+        <li>Commissary agreement from a permitted commercial kitchen</li>
+        <li>Toilet-use agreement</li>
+        <li>Menu with preparation methods</li>
+        <li>Photos of the unit and service window</li>
+        <li>Route sheet or operating locations</li>
+        <li>Hand sink and three-compartment sink</li>
+        <li>Refrigeration with thermometers</li>
+        <li>Potable and gray water capacity</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Annual fee</li>
+      </ul>
+
+      <h2 id="rejected">Why county applications get rejected</h2>
+      <ul>
+        <li><strong>Commissary is not permitted or is outside the county.</strong> The initial approval is tied to where the commissary sits.</li>
+        <li><strong>No toilet-use agreement.</strong> Staff restroom access must be documented.</li>
+        <li><strong>Menu and equipment do not match.</strong> The county permits what the unit can actually prepare.</li>
+        <li><strong>Insufficient hand sink or dishwashing.</strong> Both must be installed and accessible.</li>
+        <li><strong>Gray water tank is undersized.</strong> Capacity must match the dishwashing and handwashing described.</li>
+        <li><strong>Unit is not readily movable.</strong> A structure tied into permanent utilities may be treated as a fixed establishment.</li>
+        <li><strong>Fire suppression is expired.</strong> The county and fire department both look at this.</li>
+      </ul>
+
+      <div class="note mt-3">
+        <p><strong>City permits are separate:</strong> <a href="/permits/arizona/phoenix/">Phoenix charges $350 plus $30 a year</a>; <a href="/permits/arizona/mesa/">Mesa charges $10 plus $25 per person plus $100</a>. Budget for both layers, not just the county fee.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#role"><span class="side-num">01</span>What the permit covers</a></li>
+          <li><a href="#where"><span class="side-num">02</span>Where it is valid</a></li>
+          <li><a href="#types"><span class="side-num">03</span>Permit types</a></li>
+          <li><a href="#documents"><span class="side-num">04</span>Documents</a></li>
+          <li><a href="#steps"><span class="side-num">05</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">06</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">07</span>Rejection reasons</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Arizona guides</h2>
+        <ul>
+          <li><a href="/permits/arizona/">Arizona state guide</a></li>
+          <li><a href="/permits/arizona/phoenix/">Phoenix city license</a></li>
+          <li><a href="/permits/arizona/mesa/">Mesa city license</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/permits/arizona/phoenix/">Phoenix</a> and <a href="/permits/arizona/mesa/">Mesa</a>, model the <a href="/">full startup cost</a>, or read the <a href="/permits/arizona/">Arizona overview</a> for the full permit order.</p>
+    </div>
+  </section>
+</BaseLayout>

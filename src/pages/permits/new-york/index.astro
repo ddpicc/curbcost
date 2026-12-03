@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'New York Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'New York permits depend on where you operate. NYC charges a $50 vending license plus a $200 two-year unit permit. Counties issue permits outside NYC.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'New York' },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/new-york/', image: '/og/new-york.png', section: 'New York permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="new-york" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · New York"
+    title="New York food truck permits: NYC is a different process"
+    lede="New York does not have one food truck permit. Outside New York City, the county health department issues a mobile food service permit under the state sanitary code, and fees vary. Inside the five boroughs, you need a city vending license plus a unit permit, and full-term permits are waitlisted."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Outside NYC</dt><dd>County-issued<small>Fee set locally</small></dd></dl>
+      <dl class="fact"><dt>NYC license</dt><dd>$50<small>Two-year vending license</small></dd></dl>
+      <dl class="fact"><dt>NYC unit permit</dt><dd>$200<small>Two years, food prepared on-site</small></dd></dl>
+      <dl class="fact"><dt>Seasonal permit</dt><dd>$35<small>April 1 – October 31</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">First, pick your jurisdiction</p>
+      <h2 id="split" style="margin-top: 0.9rem;">Two systems, one state</h2>
+      <p>New York State Sanitary Code Subpart 14-4 governs mobile food service establishments and pushcarts. Outside New York City, permits are issued by the local health department for the area where the food service establishment is located. Each county sets its own fee and paperwork.</p>
+      <p>New York City runs a separate system through the Department of Health and Mental Hygiene. You need a mobile food vending license for the operator and a unit permit for the truck or cart. The full-term unit permit is limited by law and has waiting lists. A restricted area permit for private property is a different path.</p>
+      <p><SourceLink href="https://www.health.ny.gov/environmental/indoors/food_safety/regs.htm" label="NYS Department of Health permit requirements" /></p>
+
+      <h2 id="costs">What each permission costs</h2>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Permission</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food service permit (outside NYC)</th>
+                <td data-label="Issued by">County health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Fee and term set locally under Subpart 14-4. Some counties use risk classes.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">NYC mobile food vending license</th>
+                <td data-label="Issued by">NYC Health Department</td>
+                <td data-label="Cost" class="num">$50</td>
+                <td data-label="Notes" class="note-cell">Two-year operator license, issued as a photo ID badge.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">NYC full-term unit permit</th>
+                <td data-label="Issued by">NYC Health Department</td>
+                <td data-label="Cost" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">Two years, food prepared on-site. $75 for prepackaged units.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">NYC seasonal unit permit</th>
+                <td data-label="Issued by">NYC Health Department</td>
+                <td data-label="Cost" class="num">$35</td>
+                <td data-label="Notes" class="note-cell">April 1–October 31, food prepared on-site. $15 for prepackaged.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Food protection course</th>
+                <td data-label="Issued by">NYC Health Department</td>
+                <td data-label="Cost" class="num">$53</td>
+                <td data-label="Notes" class="note-cell">Required before the vending license. Paid separately.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>NYC figures verified 2026-12-03</span>
+          <span>County fees outside NYC are not statewide</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://nyc-business.nyc.gov/nycbusiness/description/mobile-food-vending-unit-permit-full-term" label="NYC mobile food vending unit permit" /> · <SourceLink href="https://nyc-business.nyc.gov/nycbusiness/description/mobile-food-vending-license" label="NYC mobile food vending license" /></p>
+
+      <h2 id="nyc">The NYC sequence</h2>
+      <p>The order matters because each step depends on the one before it. You cannot apply for a unit permit without a vending license, and you cannot get a license without the food protection course.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Pass the food protection course</h3><p>The course costs $53 and is required for the vending license.</p></div></div>
+        <div class="step"><div><h3>Get the mobile food vending license</h3><p>A two-year license, $50. It is issued to a person, not a company. Only licensed vendors can hold a unit permit.</p></div></div>
+        <div class="step"><div><h3>Get called from the permit waiting list</h3><p>Full-term unit permits are capped. You can apply only when the Health Department contacts you from a list. The restricted area permit for private property is a separate route.</p></div></div>
+        <div class="step"><div><h3>Submit the permit packet</h3><p>Sales tax certificate, workers’ compensation and disability proof, environmental control board clearance, commissary or food source, and a sworn affidavit.</p></div></div>
+        <div class="step"><div><h3>Pass the unit inspection within six months</h3><p>The application becomes void if the unit does not pass within six months. You must appear in person.</p></div></div>
+        <div class="step"><div><h3>Renew before expiry</h3><p>The Health Department mails a renewal packet about 90 days before the permit expires.</p></div></div>
+      </div>
+
+      <h2 id="outside">Outside NYC: call the county first</h2>
+      <p>County health departments issue the mobile food service permit and inspect the unit. The state sets the sanitary code, but the local department controls the application, fee, and term. Ask three questions before you pay anything: does the county require a commissary, what risk class is your menu, and how long does the inspection take?</p>
+      <p>If you plan to work in more than one county, ask whether the permit is valid across county lines. Do not assume it is.</p>
+
+      <h2 id="checklist">New York checklist</h2>
+      <ul class="checklist">
+        <li>Food protection course certificate (NYC)</li>
+        <li>Mobile food vending license (NYC)</li>
+        <li>Unit permit or restricted area permit (NYC)</li>
+        <li>Sales tax certificate of authority</li>
+        <li>Workers’ compensation and disability insurance proof</li>
+        <li>Environmental control board clearance (NYC)</li>
+        <li>Commissary or approved food source</li>
+        <li>Unit photos, VIN, and equipment list</li>
+        <li>Hand sink, dishwashing, refrigeration, and wastewater capacity</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+      </ul>
+
+      <h2 id="rejected">Why New York applications fail</h2>
+      <ul>
+        <li><strong>Applying for a full-term permit without a waitlist invitation.</strong> NYC will not process it. Use the restricted area route only if you have private property permission.</li>
+        <li><strong>No supervisory or vending license.</strong> The unit permit requires a licensed operator first.</li>
+        <li><strong>The unit fails inspection.</strong> Sinks, refrigeration, water, and wastewater must meet the health code.</li>
+        <li><strong>Missing insurance or sales tax documents.</strong> These are prerequisites, not afterthoughts.</li>
+        <li><strong>No commissary or approved food source.</strong> Food must come from a licensed establishment.</li>
+        <li><strong>Outstanding violations.</strong> Environmental control board clearance is part of the NYC packet.</li>
+      </ul>
+
+      <div class="note mt-3">
+        <p><strong>Waitlist reality:</strong> the $200 permit fee is not the barrier in NYC. The limited number of full-term permits is. Budget time, not just money, and consider private-property vending or a seasonal permit while you wait.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#split"><span class="side-num">01</span>Two systems</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#nyc"><span class="side-num">03</span>NYC sequence</a></li>
+          <li><a href="#outside"><span class="side-num">04</span>Outside NYC</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Failure reasons</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/arizona/">Arizona permits</a></li>
+          <li><a href="/permits/texas/">Texas DSHS license</a></li>
+          <li><a href="/permits/florida/">Florida MFDV license</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, or use the <a href="/#calculator">budget tool</a> to see how NYC permit timing affects your budget.</p>
+    </div>
+  </section>
+</BaseLayout>

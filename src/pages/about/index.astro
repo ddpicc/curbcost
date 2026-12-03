@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { SITE } from '../../lib/site';
+import { webPageLd } from '../../lib/seo';
+
+const title = 'About CurbCost';
+const description =
+  'CurbCost is an independent research site about food truck startup costs and mobile food permits. We publish source links and verification dates, not guesses.';
+
+const jsonLd = webPageLd({ type: 'AboutPage', name: 'About CurbCost', description, path: '/about/' });
+
+const crumbs = [{ href: '/', label: 'Home' }, { label: 'About' }];
+---
+
+<BaseLayout title={title} description={description} ogSlug="about" jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="About"
+    title="What CurbCost is, and what it is not"
+    lede="CurbCost is an independent research site about what it costs to start and run a food truck in the United States. It is not a builder, a broker, a law firm, or a lender. There is no office to visit; the work is published here."
+    crumbs={crumbs}
+  />
+
+  <div class="wrap-narrow section-tight">
+    <div class="prose">
+      <h2>Why this site exists</h2>
+      <p>Most food truck cost pages give you a single number with no source, no date, and no explanation. That number is usually copied from another page. We wanted a calculator that shows its assumptions and a permit table that admits when it does not know something.</p>
+      <p>So the rule is simple: every government fee has a source link and a verification date. Industry ranges are labeled as estimates. If we cannot verify a figure, the table shows a dash and a “Verifying” badge. A blank cell is more useful than a confident guess.</p>
+
+      <h2>How we build the numbers</h2>
+      <p>The cost model uses published builder prices, operator budgets, insurance averages, and official fee schedules. Every range is wide on purpose, because build quality, menu, and city change the answer more than any national average can capture. The calculator applies those ranges to your inputs and shows the daily order count your fixed costs require.</p>
+      <p>We do not use fabricated case studies, invented operators, or quotes from people who do not exist. If a page says “typically,” it is describing a range, not a person.</p>
+
+      <h2>How the site is funded</h2>
+      <p>The site has affiliate slots for insurance, LLC formation, POS, and equipment. They are empty at launch. If a partner is added, the slot is visibly marked “Ad,” the link uses <code>rel="sponsored nofollow"</code>, and the partner has no influence over the data or rankings. Read the full <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+
+      <h2>Corrections</h2>
+      <p>Permit fees change. If you find a figure that is out of date, send the page URL and the official source that contradicts it. Corrections with a link get priority. Use the <a href="/contact/">contact page</a>.</p>
+
+      <div class="note mt-3">
+        <p><strong>Not advice.</strong> Nothing on this site is legal, tax, or financial advice. Confirm every permit, fee, and requirement with the agency named on the page before you spend money.</p>
+      </div>
+
+      <p class="mt-3">Start with the <a href="/">food truck cost calculator</a>, or read the <a href="/food-truck-startup-cost/">full startup cost breakdown</a>.</p>
+      <p class="small muted">Last updated {SITE.lastUpdated}.</p>
+    </div>
+  </div>
+</BaseLayout>

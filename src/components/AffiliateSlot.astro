@@ -1,0 +1,28 @@
+---
+import { affiliates, type AffiliateSlotName } from '../config/affiliates';
+
+interface Props {
+  slot: AffiliateSlotName;
+}
+
+const { slot } = Astro.props;
+const offer = affiliates[slot];
+const active = Boolean(offer.name && offer.url);
+---
+
+{active && (
+  <aside class="affiliate" aria-label="Advertisement">
+    <div class="affiliate__top">
+      <span class="badge badge--neutral badge--plain">Ad</span>
+      <span class="affiliate__domain">{offer.domain ?? new URL(offer.url).hostname}</span>
+    </div>
+    <p class="affiliate__copy">
+      <strong>{offer.name}</strong> — {offer.description}
+    </p>
+    <a class="affiliate__link" href={offer.url} target="_blank" rel="sponsored nofollow noopener noreferrer">
+      Visit {offer.name}
+      <span class="sr-only">(sponsored link, opens in a new tab)</span>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+  </aside>
+)}

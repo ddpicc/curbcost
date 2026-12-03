@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import SourceLink from '../../../../components/SourceLink.astro';
+import { articleLd, breadcrumbLd } from '../../../../lib/seo';
+
+const title = 'Mesa Food Truck Permit Cost (2026)';
+const description =
+  'Mesa charges $10 to apply, $25 per person for a background check, and $100 for a mobile food vendor license. See the county, fire, and TPT requirements.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { href: '/permits/arizona/', label: 'Arizona' },
+  { label: 'Mesa' },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/arizona/mesa/', image: '/og/mesa.png', section: 'Mesa permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="mesa" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="City guide · Mesa, Arizona"
+    title="Mesa food truck license: the city’s three fees"
+    lede="Mesa charges $10 to apply, $25 for a background check per person, and $100 for the mobile food vendor license. The city also requires a valid Maricopa County food permit, an annual fire inspection, and an Arizona transaction privilege tax license. Published processing time is two to four weeks."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Application</dt><dd>$10<small>Mesa city fee</small></dd></dl>
+      <dl class="fact"><dt>Background</dt><dd>$25<small>Per person</small></dd></dl>
+      <dl class="fact"><dt>License</dt><dd>$100<small>Paid at approval</small></dd></dl>
+      <dl class="fact"><dt>Processing</dt><dd>2–4 weeks<small>Published average</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The city layer</p>
+      <h2 id="costs" style="margin-top: 0.9rem;">What Mesa charges, and what it does not</h2>
+      <p>Mesa’s mobile food vendor license is a city business license. It does not replace the Maricopa County food permit, the fire inspection, or the state tax registration. Each is a separate requirement, and the city asks you to display all of them in the unit while operating.</p>
+
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 680px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Agency</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food vendor license</th>
+                <td data-label="Agency">Mesa Tax and Licensing Office</td>
+                <td data-label="Cost" class="num">$10 + $25 + $100</td>
+                <td data-label="Notes" class="note-cell">Application, background check per person, and license fee.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Maricopa County food permit</th>
+                <td data-label="Agency">Maricopa County ESD</td>
+                <td data-label="Cost" class="num">$290–$610</td>
+                <td data-label="Notes" class="note-cell">Annual, by Type I to Type III. Required before operating.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Annual fire inspection</th>
+                <td data-label="Agency">Mesa Fire and Medical</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Required annually and must be displayed in the unit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Arizona TPT license</th>
+                <td data-label="Agency">Arizona Department of Revenue and city</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Required to sell taxable food; city registration may be separate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>City fees from the Mesa license schedule</span>
+          <span>Credit card payments add a service fee</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.mesaaz.gov/Business-Development/Licensing/Mobile-Food-Vendor-License" label="Mesa mobile food vendor license" /> · <SourceLink href="https://www.mesaaz.gov/Business-Development/Licensing/Mobile-Food-Vendor-License/Mobile-Food-FAQ" label="Mesa mobile food vendor FAQs" /></p>
+
+      <h2 id="documents">Documents Mesa asks for</h2>
+      <p>The city application is shorter than the county packet, but it depends on the county and fire approvals already being in place. Mesa’s FAQ lists four documents that must be displayed in the unit: the Mesa license, the Maricopa County permit, the annual fire inspection, and the Arizona TPT license.</p>
+      <p>You will also need identification for the background check, a description of the unit and menu, and permission for the private property where you intend to operate. If the site is in a shopping center or office park, get the property manager’s written approval before applying.</p>
+
+      <h2 id="where">Where you can operate</h2>
+      <p>Mesa licenses the vendor, while the county and fire department review the unit. The city license does not give you a blanket right to park anywhere in Mesa. Plan for private property: a shopping center, office park, or lot where the owner has given written permission. Confirm the site’s zoning and keep that permission with the unit.</p>
+      <p>At a farmers market or festival, the organizer may hold a special event license and charge its own vendor fee. Ask whether your Mesa license covers that site and whether the fire inspection is current for the event. A special event approval does not replace the annual mobile food vendor license.</p>
+      <p><SourceLink href="https://library.municode.com/az/mesa/codes/code_of_ordinances?nodeId=COOR_TIT5BURE_CH4MOFOVE" label="Mesa City Code, Title 5, Chapter 4" /></p>
+
+      <h2 id="steps">The Mesa sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Get the Maricopa County food permit</h3><p>The county inspects the unit and issues the annual food permit. This is the food-safety layer.</p></div></div>
+        <div class="step"><div><h3>Pass the annual fire inspection</h3><p>Mesa requires it before operation and every year after. Keep the tag current.</p></div></div>
+        <div class="step"><div><h3>Register for Arizona TPT</h3><p>Get the state transaction privilege tax license and the city registration if required.</p></div></div>
+        <div class="step"><div><h3>Apply for the Mesa license</h3><p>Submit the application, $10 fee, and background information. Pay $25 per person for the background check.</p></div></div>
+        <div class="step"><div><h3>Pay the $100 license fee at approval</h3><p>The license fee is due when the application is approved, not at submission.</p></div></div>
+        <div class="step"><div><h3>Display all four documents</h3><p>Mesa license, county permit, fire inspection, and TPT license must be in the unit.</p></div></div>
+      </div>
+
+      <h2 id="rejected">Why Mesa applications get delayed</h2>
+      <ul>
+        <li><strong>No county food permit.</strong> The city license depends on the county permit being in place.</li>
+        <li><strong>Fire inspection expired or missing.</strong> Mesa requires an annual inspection, not a one-time check.</li>
+        <li><strong>No TPT license.</strong> The city asks for it and checks that it is displayed.</li>
+        <li><strong>Background check incomplete.</strong> Each person named on the application needs the check and the $25 fee.</li>
+        <li><strong>No property permission.</strong> The city needs to know where the unit will operate and that the property owner agrees.</li>
+        <li><strong>Unit does not match the county permit.</strong> Menu or equipment changes can require an updated county review.</li>
+      </ul>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> Mesa’s city fees total $135 plus $25 per additional person, before the county permit, fire inspection, and TPT. Run the <a href="/#calculator">combined startup estimate</a> with the Arizona setting.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#costs"><span class="side-num">01</span>Costs</a></li>
+          <li><a href="#documents"><span class="side-num">02</span>Documents</a></li>
+          <li><a href="#where"><span class="side-num">03</span>Where to operate</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Delay reasons</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Arizona guides</h2>
+        <ul>
+          <li><a href="/permits/arizona/">Arizona state guide</a></li>
+          <li><a href="/permits/arizona/phoenix/">Phoenix city license</a></li>
+          <li><a href="/permits/arizona/maricopa-county/">Maricopa County permit</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/permits/arizona/phoenix/">Phoenix’s requirements</a>, read the <a href="/permits/arizona/maricopa-county/">county permit guide</a>, or return to the <a href="/permits/arizona/">Arizona overview</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

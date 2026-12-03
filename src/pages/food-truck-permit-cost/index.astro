@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PermitTable from '../../components/PermitTable.astro';
+import SourceLink from '../../components/SourceLink.astro';
+import LastVerified from '../../components/LastVerified.astro';
+import { datasetLd, breadcrumbLd } from '../../lib/seo';
+import { permitStats } from '../../lib/permitFees';
+import { SITE } from '../../lib/site';
+
+const title = 'Food Truck Permit Cost by State (2026)';
+const description =
+  'Compare food truck permit costs across 50 states and DC. See which agency charges what, check the verification date, and open the official source.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { label: 'Permit cost by state' },
+];
+
+const jsonLd = [
+  datasetLd({
+    name: 'Food Truck Permit Costs by State, 2026',
+    description:
+      'Annual mobile food permit fees and licensing agencies for 50 US states and the District of Columbia. Rows are marked verified only when an official government page was checked and recorded.',
+    path: '/food-truck-permit-cost/',
+    sourceOrganizations: [
+      'Maricopa County Environmental Services Department',
+      'Texas Department of State Health Services',
+      'Florida Department of Business and Professional Regulation',
+      'New York City Department of Health and Mental Hygiene',
+      'Los Angeles County Department of Public Health',
+      'Public Health – Seattle & King County',
+    ],
+  }),
+  breadcrumbLd(crumbs),
+];
+
+const examples = [
+  { place: 'Maricopa County, AZ', fee: '$290–$610', note: 'Type I to Type III, annual', href: 'https://www.maricopa.gov/DocumentCenter/View/5500/Chapter-1---General-Provisions-PDF' },
+  { place: 'Los Angeles County, CA', fee: '$325–$761', note: 'Mobile food facility, annual by risk', href: 'http://www.publichealth.lacounty.gov/eh/docs/permit/public-health-financial-management-fee-schedule.pdf' },
+  { place: 'King County, WA', fee: '$630–$1,260', note: 'Mobile food unit, annual by risk', href: 'https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf' },
+  { place: 'New York City, NY', fee: '$200 / 2 years', note: 'Unit permit, plus $50 license', href: 'https://nyc-business.nyc.gov/nycbusiness/description/mobile-food-vending-unit-permit-full-term' },
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="permit-cost" jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Permit data · updated 2026"
+    title="What food truck permits actually cost"
+    lede="There is no single national food truck permit. Texas now licenses mobile food vendors at the state level. Florida does too. Arizona, California, and most other states push food permits down to counties, which then add city licenses and fire inspections. This table separates those layers instead of blending them into one fake number."
+    crumbs={crumbs}
+  >
+    <div class="cluster mt-3">
+      <span class="badge badge--verified">{permitStats.verified} verified</span>
+      <span class="badge badge--pending">{permitStats.pending} verifying</span>
+      <span class="badge badge--neutral badge--plain">{permitStats.total} jurisdictions</span>
+      <LastVerified date={SITE.lastUpdated} />
+    </div>
+  </PageHero>
+
+  <section class="section-tight" aria-labelledby="table-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / The table</p>
+          <h2 id="table-title">50 states and DC, one row each</h2>
+        </div>
+        <p>Sort by state, fee, or verification date. Filter to one state. Rows with a dash have no confirmed state-level fee yet — that is deliberate, not an omission.</p>
+      </div>
+
+      <PermitTable />
+
+      <div class="note note--muted mt-2">
+        <p><strong>What “Local” means.</strong> The state does not issue a mobile food license, so the state fee is blank. The note column shows a verified county example, but your county or city may charge differently. “Verifying” means we have not yet read an official page that supports a number, so we publish no number at all.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section-tight" aria-labelledby="layers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / The layers</p>
+          <h2 id="layers-title">Who charges you, and for what</h2>
+        </div>
+        <p>A food truck can carry four or five separate permissions. Knowing which agency owns which one stops you from paying the same fee twice — or missing a required inspection.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card" style="padding: 1.35rem;">
+          <p class="eyebrow">Layer 01</p>
+          <h3 class="mt-1">State food license</h3>
+          <p class="small muted mt-1">Only some states issue one. Texas switched to a statewide DSHS mobile food vendor license in July 2026. Florida’s DBPR license is also state-issued. In states without one, the state health department sets standards but delegates permitting to counties.</p>
+          <p class="small mt-2"><SourceLink href="https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/mobile-food-vendors" label="Texas DSHS fee schedule" /></p>
+        </article>
+
+        <article class="card" style="padding: 1.35rem;">
+          <p class="eyebrow">Layer 02</p>
+          <h3 class="mt-1">County health permit</h3>
+          <p class="small muted mt-1">The core operating permit in most states. The county inspects the unit, reviews the menu and commissary agreement, and issues an annual permit by risk class. Maricopa County, Los Angeles County, and King County all publish their fee schedules.</p>
+          <p class="small mt-2"><SourceLink href="https://www.maricopa.gov/3977/Mobile-Food-Establishments" label="Maricopa County mobile food" /></p>
+        </article>
+
+        <article class="card" style="padding: 1.35rem;">
+          <p class="eyebrow">Layer 03</p>
+          <h3 class="mt-1">City license or vending permit</h3>
+          <p class="small muted mt-1">Separate from food safety. Phoenix charges a mobile food vending license. Mesa charges an application fee, a background check, and a licensing fee. New York City issues a vending license and a unit permit. This is where “food truck permit cost” gets messy.</p>
+          <p class="small mt-2"><SourceLink href="https://www.phoenix.gov/administration/departments/cityclerk/programs-services/license-services/vending/mobile-vending.html" label="Phoenix mobile vending" /></p>
+        </article>
+
+        <article class="card" style="padding: 1.35rem;">
+          <p class="eyebrow">Layer 04</p>
+          <h3 class="mt-1">Fire, plan review, and commissary</h3>
+          <p class="small muted mt-1">Fire inspectors check propane, hoods, and extinguishers. Plan review may be free or charged by the hour. A commissary agreement is not a government fee, but the membership or deposit is a real startup cost and often a licensing condition.</p>
+          <p class="small mt-2"><SourceLink href="https://www2.myfloridalicense.com/hotels-restaurants/licensing/mfdv-guide/" label="Florida MFDV guide" /></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section-tight" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 / Verified examples</p>
+          <h2 id="examples-title">What local permits cost where we checked</h2>
+        </div>
+        <p>These are the actual figures we read on official pages, with the scope stated. They are useful as anchors, not as a national average.</p>
+      </div>
+
+      <div class="facts facts--4">
+        {examples.map((item) => (
+          <dl class="fact">
+            <dt>{item.place}</dt>
+            <dd>{item.fee}<small>{item.note}</small></dd>
+            <dd style="margin-top: 0.55rem;"><SourceLink href={item.href} label="Source" /></dd>
+          </dl>
+        ))}
+      </div>
+
+      <div class="data-note">
+        <span><strong>Note:</strong> local fees are annual unless stated. City business taxes and fire inspection fees are separate.</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section-tight" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="grid-2" style="gap: clamp(1.5rem, 4vw, 3.5rem);">
+        <div>
+          <p class="eyebrow">04 / Method</p>
+          <h2 id="method-title" class="mt-1">How a row becomes verified</h2>
+          <div class="prose mt-2">
+            <p>A row is marked <strong>Verified</strong> only when we open an official government page during a research session, read the fee, and save both the URL and the date. The date appears in the table. The link goes to the agency page, not to a blog that quoted it.</p>
+            <p>If a state has no statewide mobile food fee, the fee cell stays blank and the row is marked <strong>Local</strong>. We do not invent a statewide average. If we cannot confirm a figure, the row stays <strong>Verifying</strong> with a dash.</p>
+            <p>Fees change. A verified date tells you how fresh the number is, not that it will still be correct when you apply.</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="eyebrow">05 / Before you pay</p>
+          <h2 class="mt-1">Four questions that save money</h2>
+          <div class="steps mt-2">
+            <div class="step">
+              <div>
+                <h3>Does the state or the county issue the food permit?</h3>
+                <p>Call the county environmental health desk first. In local-issued states, a state business license does not replace the health permit.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Is your commissary in the same county?</h3>
+                <p>Several counties require the initial permit in the county where the commissary sits. A commissary across the state line can reset the process.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Does the city require a separate vending license?</h3>
+                <p>Phoenix, Mesa, and New York City do. Some cities also restrict where you can park, independent of the license.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>What does renewal cost, not just the first year?</h3>
+                <p>Annual renewal is the number that matters for your monthly budget. A cheap first permit with an expensive annual renewal is not cheap.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="band">
+        <p class="eyebrow">Go deeper</p>
+        <h2>Read the state guide before you call the agency.</h2>
+        <p>Each guide lists the permits in order, the department that issues them, the documents they ask for, and the mistakes that get applications rejected.</p>
+        <div class="cluster mt-3">
+          <a class="btn" href="/permits/arizona/">Arizona</a>
+          <a class="btn btn--ghost" href="/permits/texas/">Texas</a>
+          <a class="btn btn--ghost" href="/permits/florida/">Florida</a>
+          <a class="btn btn--ghost" href="/permits/new-york/">New York</a>
+        </div>
+      </div>
+
+      <p class="small muted mt-3">Need the build-side numbers? <a href="/">Use the startup cost calculator</a> or read the <a href="/food-truck-startup-cost/">complete startup cost breakdown</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

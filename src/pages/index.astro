@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CostCalculator from '../components/CostCalculator.astro';
+import FAQ from '../components/FAQ.astro';
+import SourceLink from '../components/SourceLink.astro';
+import { organizationLd, websiteLd, webApplicationLd, faqLd } from '../lib/seo';
+import { SITE } from '../lib/site';
+
+const title = 'How Much Does a Food Truck Cost in 2026?';
+const description =
+  'A food truck costs $50,000 to $175,000 to start in 2026, depending on build, menu, and state. Estimate your range, monthly costs, and break-even.';
+
+const faqs = [
+  {
+    q: 'How much does a food truck cost to start in 2026?',
+    a: 'Plan on $50,000 to $175,000 all-in for most first-time operators. A used, already-equipped truck with a simple menu can land near $50,000 to $80,000. A new custom build in an expensive city can pass $200,000. The calculator on this page ties the range to your build type, menu, and state.',
+  },
+  {
+    q: 'Is a used food truck cheaper than a new one?',
+    a: 'Usually, yes. A used truck typically costs $30,000 to $90,000 before repairs, while a new custom build runs $75,000 to $180,000. Budget $5,000 to $30,000 to refresh a used unit. Inspect the hood, fire suppression, generator, plumbing, and refrigeration before you buy.',
+  },
+  {
+    q: 'What does a food truck cost to run each month?',
+    a: 'Expect roughly $2,000 to $4,000 a month in fixed costs before payroll and food. That covers commissary access, fuel and propane, maintenance, and insurance. Food cost, labor, card fees, and event fees sit on top. The calculator shows a monthly range for your inputs.',
+  },
+  {
+    q: 'Do you need a commissary to operate a food truck?',
+    a: 'Many states require a licensed commissary or an approved commercial water and sewer location for dumping and refilling. Rules differ: some self-contained units qualify for exemptions, and some states accept a commissary letter instead of a membership. Check your state guide and confirm with the local health department.',
+  },
+];
+
+const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
+---
+
+<BaseLayout title={title} description={description} ogSlug="home" jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">The 2026 food truck cost index</p>
+        <h1>What a food truck <span class="display-it">really</span> costs</h1>
+        <p class="hero__answer">
+          Most first-time operators spend $50,000 to $175,000 to open in 2026. A used, equipped truck sits at the low end. A new custom build with a full kitchen pushes past $150,000. Permits, commissary access, and your menu move the number more than the truck itself.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#calculator">
+            Estimate your start
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+          <a class="btn btn--ghost" href="/food-truck-startup-cost/">See the full breakdown</a>
+        </div>
+        <p class="hero__meta">
+          <span>Updated December 3, 2026</span>
+          <span>6 state fee schedules verified</span>
+          <span>No trackers, no uploads</span>
+        </p>
+      </div>
+
+      <aside class="snapshot" aria-label="Cost snapshot">
+        <div class="snapshot__head">
+          <span>2026 snapshot</span>
+          <span class="badge badge--accent badge--plain">Estimate</span>
+        </div>
+        <div class="snapshot__body">
+          <p class="snapshot__label">Typical all-in range</p>
+          <p class="snapshot__range">$50k <small>to</small> $175k</p>
+          <div class="snapshot__rows">
+            <div class="snapshot__row"><span>Used, equipped</span><span>$50k–$120k</span></div>
+            <div class="snapshot__row"><span>New custom build</span><span>$110k–$200k</span></div>
+            <div class="snapshot__row"><span>Trailer setup</span><span>$25k–$80k</span></div>
+            <div class="snapshot__row"><span>Verified state permits</span><span>$290–$1,376</span></div>
+          </div>
+        </div>
+        <p class="snapshot__foot">Ranges are planning estimates, not quotes. They exclude payroll, working capital, and your own living costs.</p>
+      </aside>
+    </div>
+  </section>
+
+  <CostCalculator />
+
+  <section class="section-tight" id="cost-ranges" aria-labelledby="ranges-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / The range</p>
+          <h2 id="ranges-title">Four ways in, four different budgets</h2>
+        </div>
+        <p>These are all-in planning ranges: vehicle, fit-out, equipment, permits, insurance prepay, and opening stock. They are not quotes and they do not include payroll.</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 680px;">
+            <thead>
+              <tr>
+                <th scope="col">Route</th>
+                <th scope="col" class="num">Vehicle only</th>
+                <th scope="col" class="num">All-in estimate</th>
+                <th scope="col">What drives the number</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Used, already equipped</th>
+                <td data-label="Vehicle only" class="num">$30,000–$90,000</td>
+                <td data-label="All-in estimate" class="num">$50,000–$120,000</td>
+                <td data-label="What drives the number" class="note-cell">Condition, engine hours, hood and fire suppression, generator, refrigeration, wrap.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">New custom build</th>
+                <td data-label="Vehicle only" class="num">$75,000–$180,000</td>
+                <td data-label="All-in estimate" class="num">$110,000–$200,000</td>
+                <td data-label="What drives the number" class="note-cell">Builder lead time, kitchen specification, ventilation, electrical system, branding.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Trailer</th>
+                <td data-label="Vehicle only" class="num">$15,000–$60,000</td>
+                <td data-label="All-in estimate" class="num">$25,000–$80,000</td>
+                <td data-label="What drives the number" class="note-cell">Size, generator, tow vehicle, hitch and brake setup, local rules on trailers.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Buy a shell and build</th>
+                <td data-label="Vehicle only" class="num">$20,000–$60,000</td>
+                <td data-label="All-in estimate" class="num">$60,000–$160,000</td>
+                <td data-label="What drives the number" class="note-cell">Fabrication labor, commercial kitchen equipment, change orders, inspection fixes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>All figures are estimates in 2026 US dollars</span>
+          <span>Excludes payroll and working capital</span>
+        </div>
+      </div>
+
+      <div class="data-note">
+        <span><strong>Sources:</strong></span>
+        <SourceLink href="https://paramountfinancial.com/how-much-does-a-food-truck-cost/" label="DoorDash / Paramount, Sept 2026" />
+        <SourceLink href="https://mobilefoodmath.com/guides/food-trailer-startup-cost" label="Mobile Food Math, 2026" />
+        <SourceLink href="https://www.insureon.com/food-business-insurance/food-trucks/cost" label="Insureon insurance averages" />
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section-tight" aria-labelledby="routes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / Pick a route</p>
+          <h2 id="routes-title">Used, new, or trailer?</h2>
+        </div>
+        <p>The cheapest purchase is rarely the cheapest year. Compare the cash you need on day one with the repairs and downtime you can tolerate later.</p>
+      </div>
+
+      <div class="route-list">
+        <article class="route-row">
+          <div class="route-row__index">01</div>
+          <div class="route-row__body">
+            <div class="route-row__title">
+              <h3>Used truck</h3>
+              <span class="badge badge--neutral badge--plain">Lowest cash</span>
+            </div>
+            <p>Best when you can inspect a working unit and the kitchen layout already fits your menu. You inherit someone else’s wiring, though.</p>
+            <ul>
+              <li>Faster to launch</li>
+              <li>Budget $5k–$30k for repairs</li>
+              <li>Check hood, fire suppression, and generator</li>
+            </ul>
+          </div>
+          <div class="route-row__price">$30k–$90k<small>vehicle, before refresh</small></div>
+        </article>
+
+        <article class="route-row route-row--feature">
+          <div class="route-row__index">02</div>
+          <div class="route-row__body">
+            <div class="route-row__title">
+              <h3>New build</h3>
+              <span class="badge badge--accent badge--plain">Least risk</span>
+            </div>
+            <p>Best when your menu depends on a specific layout or you need a warranty and predictable service. Lead times run months, not weeks.</p>
+            <ul>
+              <li>Layout matched to your menu</li>
+              <li>Warranty and builder support</li>
+              <li>Long lead time and change-order costs</li>
+            </ul>
+          </div>
+          <div class="route-row__price">$75k–$180k<small>vehicle, before equipment</small></div>
+        </article>
+
+        <article class="route-row">
+          <div class="route-row__index">03</div>
+          <div class="route-row__body">
+            <div class="route-row__title">
+              <h3>Trailer</h3>
+              <span class="badge badge--neutral badge--plain">Lowest overhead</span>
+            </div>
+            <p>Best when you have a tow vehicle and a predictable pitch. You skip engine maintenance, but you add towing, parking, and setup time.</p>
+            <ul>
+              <li>No engine or drivetrain to maintain</li>
+              <li>Needs a capable tow vehicle</li>
+              <li>Some cities restrict trailer vending</li>
+            </ul>
+          </div>
+          <div class="route-row__price">$15k–$60k<small>trailer, before fit-out</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section-tight" aria-labelledby="components-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 / Where the money goes</p>
+          <h2 id="components-title">The seven lines that make up the number</h2>
+        </div>
+        <p>Example: a used truck, taco menu, Arizona, no existing commissary. Your mix will differ, but the categories do not.</p>
+      </div>
+
+      <div class="component-list">
+        <div class="component-row">
+          <span class="component-row__name">Vehicle</span>
+          <span class="component-row__range">$30,000–$90,000</span>
+          <span class="component-row__note">The largest line. Condition and included equipment matter more than mileage.</span>
+        </div>
+        <div class="component-row">
+          <span class="component-row__name">Build-out</span>
+          <span class="component-row__range">$5,000–$30,000</span>
+          <span class="component-row__note">Refresh, fabrication, plumbing, electrical, hood, wrap, and inspection fixes.</span>
+        </div>
+        <div class="component-row">
+          <span class="component-row__name">Kitchen equipment</span>
+          <span class="component-row__range">$8,000–$22,000</span>
+          <span class="component-row__note">Cooking line, refrigeration, sinks, shelving, POS, and smallwares for a taco menu.</span>
+        </div>
+        <div class="component-row">
+          <span class="component-row__name">Permits &amp; licenses</span>
+          <span class="component-row__range">$290–$1,200</span>
+          <span class="component-row__note">Maricopa County mobile food permit plus city license and fire inspection where required.</span>
+        </div>
+        <div class="component-row">
+          <span class="component-row__name">Insurance prepay</span>
+          <span class="component-row__range">$300–$1,500</span>
+          <span class="component-row__note">First three months of cover. Annual premiums typically run $1,200–$6,000.</span>
+        </div>
+        <div class="component-row">
+          <span class="component-row__name">Opening inventory</span>
+          <span class="component-row__range">$2,000–$5,000</span>
+          <span class="component-row__note">Food, packaging, cleaning supplies, and the first smallwares order.</span>
+        </div>
+        <div class="component-row">
+          <span class="component-row__name">Deposits &amp; site setup</span>
+          <span class="component-row__range">$1,000–$3,000</span>
+          <span class="component-row__note">Commissary access, parking, utilities, and any private-property permission fees.</span>
+        </div>
+      </div>
+
+      <p class="small muted mt-2" style="max-width: 62ch;">
+        These ranges come from published builder and operator figures, not from a single national survey. That is why they are wide. <a href="/food-truck-startup-cost/">The startup guide</a> explains each line and what moves it up or down.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="band">
+        <p class="eyebrow">Next step</p>
+        <h2>Your state sets a floor on permit cost. Your city sets the rest.</h2>
+        <p>We checked official fee schedules for six jurisdictions. The other 45 rows stay marked “Verifying” until we can read the government page ourselves. No guessed numbers.</p>
+        <a class="btn" href="/food-truck-permit-cost/">Compare permit costs by state
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </div>
+
+      <div class="related-grid mt-3">
+        <a class="related-card" href="/food-truck-startup-cost/">
+          <p class="eyebrow">Guide</p>
+          <h3>Startup cost breakdown</h3>
+          <p>Every line item, with low, middle, and high ranges and the factors that move them.</p>
+          <span class="arrow">Read →</span>
+        </a>
+        <a class="related-card" href="/food-truck-permit-cost/">
+          <p class="eyebrow">Data</p>
+          <h3>Permit cost by state</h3>
+          <p>50 states and DC, sortable, with official sources and a visible verification date.</p>
+          <span class="arrow">Open the table →</span>
+        </a>
+        <a class="related-card" href="/permits/arizona/">
+          <p class="eyebrow">State guide</p>
+          <h3>Arizona, step by step</h3>
+          <p>County health permit, city license, fire inspection, and the Phoenix metro city pages.</p>
+          <span class="arrow">Read →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FAQ items={faqs} />
+
+  <p class="sr-only">Site updated {SITE.lastUpdated}.</p>
+</BaseLayout>

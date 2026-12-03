@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Florida Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Florida food trucks need a DBPR mobile food dispensing vehicle license: $50 to apply plus $347 a year. See plan review, commissary rules, and inspection steps.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Florida' },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/florida/', image: '/og/florida.png', section: 'Florida permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="florida" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Florida"
+    title="Florida food truck licensing, step by step"
+    lede="Florida licenses food trucks at the state level through the Department of Business and Professional Regulation. A mobile food dispensing vehicle license costs $50 to apply plus $347 a year, or $178.50 for a half-year. Plan review, a commissary, and an opening inspection come before the license."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Application</dt><dd>$50<small>One-time with license</small></dd></dl>
+      <dl class="fact"><dt>Annual license</dt><dd>$347<small>MFDV, full year</small></dd></dl>
+      <dl class="fact"><dt>Half year</dt><dd>$178.50<small>Second half of year</small></dd></dl>
+      <dl class="fact"><dt>Issuing agency</dt><dd>DBPR<small>Division of Hotels and Restaurants</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="license" style="margin-top: 0.9rem;">What the MFDV license covers</h2>
+      <p>A Mobile Food Dispensing Vehicle license is a vehicle-mounted food service license. It allows you to store, prepare, cook, and serve food from the unit, and to drive between locations across Florida. The menu is limited to what the equipment on the vehicle can actually prepare.</p>
+      <p>DBPR’s Division of Hotels and Restaurants issues the license. The unit must have a VIN, be mobile, have a solid service window, a three-compartment sink, a separate hand sink, refrigeration, power, and a plumbing system. It also needs an approved commercial commissary or a commercial water and sewer location.</p>
+      <p><SourceLink href="https://www2.myfloridalicense.com/hotels-restaurants/licensing/mfdv-guide/" label="DBPR guide to mobile food dispensing vehicles" /></p>
+
+      <h2 id="costs">What each part costs</h2>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 700px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Agency</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">When it applies</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">MFDV license</th>
+                <td data-label="Agency">DBPR, Hotels and Restaurants</td>
+                <td data-label="Cost" class="num">$347/yr</td>
+                <td data-label="When it applies" class="note-cell">Full-year license; $178.50 for a half-year license.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">License application</th>
+                <td data-label="Agency">DBPR</td>
+                <td data-label="Cost" class="num">$50</td>
+                <td data-label="When it applies" class="note-cell">Paid with the license application.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Agency">DBPR</td>
+                <td data-label="Cost" class="num">Check current fee</td>
+                <td data-label="When it applies" class="note-cell">Required for a new unit, a unit closed 18+ months, or a remodel.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary or water/sewer</th>
+                <td data-label="Agency">Private kitchen or utility</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="When it applies" class="note-cell">Must be a commercial location; a private residence is not allowed.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Local business tax receipt</th>
+                <td data-label="Agency">County or city</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="When it applies" class="note-cell">Separate from the state license; confirm with the local tax collector.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>State figures verified 2026-12-03</span>
+          <span>Local taxes and fire fees are separate</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www2.myfloridalicense.com/hotels-restaurants/licensing/food-fees/" label="DBPR food service fee schedule" /></p>
+
+      <h2 id="plan-review">Plan review is the step people skip</h2>
+      <p>Plan review is required if you build a unit that has never been licensed in Florida, use a unit that has been closed for more than 18 months, or remodel an existing unit. It requires a plan of the vehicle with equipment labeled, a sample menu, a side photograph showing the wheels and open service window, and your water and sewer location.</p>
+      <p>If you buy a vehicle that is already licensed by the division and you make no changes, you may be able to skip plan review. Verify the license number before you buy, and confirm that the unit and menu you intend to operate match the existing license.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Decide whether plan review is required</h3><p>New build, long-closed unit, or remodel means plan review. Submit plans and the menu before you finish fabrication.</p></div></div>
+        <div class="step"><div><h3>Secure a commissary or commercial water/sewer location</h3><p>Complete the commissary notification form with the approved kitchen. A restaurant, catering kitchen, or grocery can serve as commissary if properly licensed.</p></div></div>
+        <div class="step"><div><h3>Submit the MFDV license application</h3><p>Apply online or use form HR 7036, with the commissary form and the fee.</p></div></div>
+        <div class="step"><div><h3>Schedule the opening inspection</h3><p>After plan review and fees, contact the district office or the number in your packet. The unit must pass before opening.</p></div></div>
+        <div class="step"><div><h3>Add the local business tax receipt</h3><p>The state license is not a local tax receipt. Register with the county or city where you operate.</p></div></div>
+        <div class="step"><div><h3>Renew annually</h3><p>Submit the renewal and fee before expiration. Late fees apply, and the license can lapse.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Florida checklist</h2>
+      <ul class="checklist">
+        <li>Vehicle VIN and registration</li>
+        <li>Solid sliding service window</li>
+        <li>Three-compartment sink and separate hand sink</li>
+        <li>Refrigeration and hot holding with thermometers</li>
+        <li>Potable water tank and wastewater tank</li>
+        <li>Commissary notification form signed by the kitchen</li>
+        <li>Plan review packet with equipment-labeled plan and photo</li>
+        <li>Menu limited to the unit’s equipment</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Local business tax receipt</li>
+      </ul>
+
+      <h2 id="rejected">Why Florida applications stall</h2>
+      <ul>
+        <li><strong>No approved commissary.</strong> A private home, a friend’s restaurant kitchen without an agreement, or an unpermitted water source will not pass.</li>
+        <li><strong>Plan review was skipped.</strong> A new or remodeled unit cannot go straight to an opening inspection.</li>
+        <li><strong>Sinks or plumbing do not match the plan.</strong> The three-compartment sink and hand sink must be installed as submitted.</li>
+        <li><strong>Food is prepared at a residence.</strong> DBPR prohibits conducting food operations in a private residence.</li>
+        <li><strong>The menu exceeds the equipment.</strong> Adding a fryer or smoker after approval requires an update.</li>
+        <li><strong>The unit is not truly mobile.</strong> A unit that cannot move is a fixed establishment, not an MFDV.</li>
+      </ul>
+
+      <div class="note mt-3">
+        <p><strong>Different agency?</strong> DBPR handles food service. FDACS handles certain low-risk and prepackaged mobile food operations, and the Department of Health handles some exempt locations. If you are unsure, call DBPR at 850-487-1395 before you build.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#license"><span class="side-num">01</span>What the license covers</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#plan-review"><span class="side-num">03</span>Plan review</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/arizona/">Arizona permits</a></li>
+          <li><a href="/permits/texas/">Texas DSHS license</a></li>
+          <li><a href="/permits/new-york/">New York permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: see the <a href="/food-truck-permit-cost/">state-by-state permit table</a>, estimate your <a href="/">total startup budget</a>, or work through the <a href="/food-truck-startup-cost/">startup cost breakdown</a> before you buy a unit.</p>
+    </div>
+  </section>
+</BaseLayout>

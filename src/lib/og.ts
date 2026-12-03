@@ -1,0 +1,22 @@
+export interface OgEntry {
+  slug: string;
+  kicker: string;
+  title: string;
+}
+
+export const ogEntries: OgEntry[] = [
+  { slug: 'home', kicker: '2026 cost index', title: 'How much does a food truck cost?' },
+  { slug: 'permit-cost', kicker: 'Permit data · 50 states + DC', title: 'Food truck permit cost by state' },
+  { slug: 'startup-cost', kicker: 'Full breakdown', title: 'What it takes to open a food truck' },
+  { slug: 'arizona', kicker: 'State guide · Arizona', title: 'Arizona food truck permits' },
+  { slug: 'texas', kicker: 'State guide · Texas', title: 'Texas food truck permits' },
+  { slug: 'florida', kicker: 'State guide · Florida', title: 'Florida food truck permits' },
+  { slug: 'new-york', kicker: 'State guide · New York', title: 'New York food truck permits' },
+  { slug: 'phoenix', kicker: 'City guide · Phoenix', title: 'Phoenix food truck permits' },
+  { slug: 'mesa', kicker: 'City guide · Mesa', title: 'Mesa food truck permits' },
+  { slug: 'maricopa-county', kicker: 'County guide · Arizona', title: 'Maricopa County food truck permits' },
+  { slug: 'about', kicker: 'About', title: 'How CurbCost works' },
+  { slug: 'contact', kicker: 'Contact', title: 'Talk to CurbCost' },
+  { slug: 'privacy', kicker: 'Privacy', title: 'What this site does with data' },
+  { slug: 'affiliate-disclosure', kicker: 'Disclosure', title: 'How we handle affiliate links' },
+];

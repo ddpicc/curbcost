@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import AffiliateSlot from '../../components/AffiliateSlot.astro';
+import { SITE } from '../../lib/site';
+import { webPageLd } from '../../lib/seo';
+
+const title = 'Affiliate Disclosure';
+const description =
+  'CurbCost has no active affiliate links at launch. If partner links are added, they are marked Ad, use sponsored nofollow, and never affect the data or rankings.';
+
+const jsonLd = webPageLd({ type: 'WebPage', name: 'Affiliate Disclosure', description, path: '/affiliate-disclosure/' });
+
+const crumbs = [{ href: '/', label: 'Home' }, { label: 'Affiliate disclosure' }];
+---
+
+<BaseLayout title={title} description={description} ogSlug="affiliate-disclosure" jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Disclosure"
+    title="How affiliate links work here"
+    lede="At launch, CurbCost has no active affiliate links. The four partner slots — insurance, LLC formation, POS, and equipment — are configured but empty, so nothing renders. If a partner is added later, it will be labeled and disclosed here."
+    crumbs={crumbs}
+  />
+
+  <div class="wrap-narrow section-tight">
+    <div class="prose">
+      <h2>The rules we hold ourselves to</h2>
+      <ul>
+        <li>A partner link is always marked <strong>Ad</strong> and uses <code>rel="sponsored nofollow"</code>.</li>
+        <li>Affiliate status never changes a fee, a cost range, a ranking, or a table row.</li>
+        <li>We do not sell inclusion in the permit table or the state guides.</li>
+        <li>We do not invent a recommendation to justify a link. If a slot has no relevant offer, it stays empty.</li>
+      </ul>
+
+      <h2>Current status</h2>
+      <p>All four slots are empty. The page below shows what an active slot looks like; because the configuration has no URL, it renders nothing. This is the intended state, not a bug.</p>
+
+      <div class="grid-2 mt-2">
+        <AffiliateSlot slot="insurance" />
+        <AffiliateSlot slot="llc" />
+        <AffiliateSlot slot="pos" />
+        <AffiliateSlot slot="equipment" />
+      </div>
+
+      <p class="small muted mt-2">If you see no cards above, no affiliate offer is active.</p>
+
+      <h2>What happens when you click</h2>
+      <p>If a marked partner link is active and you click it, the partner may pay CurbCost a commission if you buy something. You pay the same price either way. The partner may set a cookie after you leave this site, and its privacy policy applies from that point. See the <a href="/privacy/">privacy policy</a> for what CurbCost itself does with data.</p>
+
+      <h2>Questions</h2>
+      <p>Ask before you click: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. For the cost data itself, start at the <a href="/food-truck-permit-cost/">permit table</a> or the <a href="/">cost estimator on the home page</a>.</p>
+
+      <p class="small muted mt-3">Last updated {SITE.lastUpdated}.</p>
+    </div>
+  </div>
+</BaseLayout>

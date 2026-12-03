@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import SourceLink from '../../../../components/SourceLink.astro';
+import { articleLd, breadcrumbLd } from '../../../../lib/seo';
+
+const title = 'Phoenix Food Truck Permit Cost (2026)';
+const description =
+  'Phoenix charges $350 to apply for a mobile food vending license plus $30 a year, on top of the county health permit. See site-plan and distance rules.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { href: '/permits/arizona/', label: 'Arizona' },
+  { label: 'Phoenix' },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/arizona/phoenix/', image: '/og/phoenix.png', section: 'Phoenix permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="phoenix" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="City guide · Phoenix, Arizona"
+    title="Phoenix food truck permits: city license plus county health"
+    lede="Phoenix requires its own mobile food vending license before you sell from a truck on private property. The city application is $350, with a $30 first-year permit and a $30 annual renewal. Maricopa County still issues the food permit, and the city wants a site plan and a property owner’s permission."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>City application</dt><dd>$350<small>Mobile food vending</small></dd></dl>
+      <dl class="fact"><dt>City permit</dt><dd>$30/yr<small>First year and renewal</small></dd></dl>
+      <dl class="fact"><dt>County food permit</dt><dd>$290–$610<small>Maricopa County, annual</small></dd></dl>
+      <dl class="fact"><dt>Vendor spacing</dt><dd>1,320 ft<small>Same side of street</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">Two permits, two jobs</p>
+      <h2 id="difference" style="margin-top: 0.9rem;">What Phoenix adds to the state requirements</h2>
+      <p>Arizona does not issue a statewide food truck license. Maricopa County issues the food permit after inspecting the unit. Phoenix adds a city mobile food vending license that controls where and how you may operate on private property. Neither permit replaces the other.</p>
+      <p>The city license is not a general business license. Phoenix does not issue a general business license; it licenses the vending activity. You may still need an Arizona transaction privilege tax license and a city privilege tax registration.</p>
+
+      <h2 id="costs">Phoenix costs at a glance</h2>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 680px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Agency</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food vending license</th>
+                <td data-label="Agency">City Clerk, License Services</td>
+                <td data-label="Cost" class="num">$350</td>
+                <td data-label="Notes" class="note-cell">Application fee; police and Neighborhood Services approval.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Annual city permit</th>
+                <td data-label="Agency">City Clerk</td>
+                <td data-label="Cost" class="num">$30</td>
+                <td data-label="Notes" class="note-cell">First year and each renewal.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food permit</th>
+                <td data-label="Agency">Maricopa County ESD</td>
+                <td data-label="Cost" class="num">$290–$610</td>
+                <td data-label="Notes" class="note-cell">Annual, by Type I to Type III.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Water or power hookup</th>
+                <td data-label="Agency">Phoenix Development Services</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">The property owner must obtain the permit and approval first.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>City figures from the published fee schedule</span>
+          <span>Confirm with the City Clerk before filing</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.phoenix.gov/content/dam/phoenix/cityclerksite/documents/license-services/mvbro.pdf" label="Phoenix mobile vending fee schedule" /> · <SourceLink href="https://www.phoenix.gov/administration/departments/cityclerk/programs-services/license-services/vending/mobile-vending.html" label="Phoenix mobile vending licenses" /></p>
+
+      <h2 id="parking">Where you can actually park</h2>
+      <p>The Phoenix license is built around a specific site. You submit a site plan or diagram showing zoning compliance and the distance requirements. A notarized permission form from the property owner is part of the packet. If the site needs water or power, the property owner must get a separate permit and inspection from Development Services.</p>
+      <p>Phoenix limits one licensed mobile vendor within 1,320 feet of another licensed mobile vendor on the same side of the street. This is a city spacing rule, not a county food rule, and it can decide whether a pitch is usable.</p>
+      <p>Vending on a public street or sidewalk is a different license. If your plan is curbside rather than private property, ask the city about street vending before you pay the mobile vending fee.</p>
+      <p><SourceLink href="https://www.phoenix.gov/content/dam/phoenix/cityclerksite/documents/license-services/updates-8-12-25/mobile%20vending%20faqs%208.12.25.pdf" label="Phoenix mobile vending FAQs" /></p>
+
+      <h2 id="steps">The Phoenix application order</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Get the Maricopa County food permit first</h3><p>The county inspects the unit and issues the food permit. The city license does not certify food safety.</p></div></div>
+        <div class="step"><div><h3>Secure a private-property site and permission</h3><p>Get the owner’s notarized permission and a site plan showing the truck position, setbacks, and distance from other vendors.</p></div></div>
+        <div class="step"><div><h3>Apply for the city mobile food vending license</h3><p>Submit the application, site plan, permission form, TPT number, and $350 application fee.</p></div></div>
+        <div class="step"><div><h3>Pass police and Neighborhood Services review</h3><p>The application routes through both. Zoning or distance problems surface here.</p></div></div>
+        <div class="step"><div><h3>Pay the $30 permit fee</h3><p>After approval, pay the first-year permit fee and display the license.</p></div></div>
+        <div class="step"><div><h3>Renew annually</h3><p>The city permit and county food permit renew on separate cycles.</p></div></div>
+      </div>
+
+      <h2 id="rejected">Why Phoenix applications get held up</h2>
+      <ul>
+        <li><strong>No site plan or zoning check.</strong> The city needs to see the exact location and how the unit sits on it.</li>
+        <li><strong>Missing property-owner permission.</strong> A verbal yes is not enough; the form must be notarized.</li>
+        <li><strong>Too close to another licensed vendor.</strong> The 1,320-foot rule is measured on the same side of the street.</li>
+        <li><strong>County permit not in place.</strong> The city license is not a food-safety permit.</li>
+        <li><strong>Water or power hookup without approval.</strong> The property owner must obtain the permit before the unit connects.</li>
+        <li><strong>Street vending without a street license.</strong> The mobile vending license is for private property.</li>
+      </ul>
+
+      <div class="note mt-3">
+        <p><strong>Fee check:</strong> the city’s published schedule lists a $350 application fee. Some 2026 trade reports say the fee has changed. Call the City Clerk before you file, and treat the published schedule as the starting point.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#difference"><span class="side-num">01</span>City vs county</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#parking"><span class="side-num">03</span>Where to park</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Delay reasons</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Arizona guides</h2>
+        <ul>
+          <li><a href="/permits/arizona/">Arizona state guide</a></li>
+          <li><a href="/permits/arizona/mesa/">Mesa city license</a></li>
+          <li><a href="/permits/arizona/maricopa-county/">Maricopa County permit</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/permits/arizona/mesa/">Mesa’s city license</a>, read the <a href="/permits/arizona/maricopa-county/">Maricopa County permit guide</a>, price out the rest of your build with the <a href="/">startup cost estimator</a>, or return to the <a href="/permits/arizona/">Arizona overview</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
