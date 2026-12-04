@@ -1,4 +1,5 @@
 import model from '../../data/cost-model.json';
+import { computeNumbers } from './cost-math.js';
 
 export type StartPath = 'used' | 'new' | 'diy' | 'trailer';
 export type UnitType = 'truck' | 'trailer' | 'kiosk';
@@ -91,127 +92,71 @@ export const STATES = [
   ['WV', 'West Virginia'], ['WI', 'Wisconsin'], ['WY', 'Wyoming'],
 ] as const;
 
-const round = (value: number) => Math.round(value);
-
 export function compute(input: CalcInput): CalcResult {
-  const path = input.path === 'diy' ? model.truck.diy_shell : model.truck[input.path];
-  const buildoutKey =
-    input.path === 'used'
-      ? 'used_refresh'
-      : input.path === 'new'
-        ? 'new_fitout'
-        : input.path === 'diy'
-          ? 'diy'
-          : 'trailer_fitout';
-  const buildout = model.buildout[buildoutKey];
-  const equipment = model.equipment[input.cuisine];
-
-  // A trailer purchase already includes a trailer body; the unit-type scale
-  // only applies to truck/kiosk conversions.
-  const scale = input.path === 'trailer' ? 1 : model.unit_scale.values[input.unit];
-
-  const vehicle = { low: round(path.low * scale), high: round(path.high * scale) };
-  const build = { low: round(buildout.low * scale), high: round(buildout.high * scale) };
-
-  const stateEntry = (model.permits.by_state as Record<string, { low: number; high: number; note: string; source: { url: string } }>)[
+  const numbers = computeNumbers(model, input);
+  const stateEntry = (model.permits.by_state as Record<string, { note: string; source: { url: string } }>)[
     input.state
   ];
-  const permitRange = stateEntry ?? model.permits.national_median;
   const stateName = STATES.find(([abbr]) => abbr === input.state)?.[1] ?? input.state;
 
-  const months = model.insurance.prepay_months;
-  const insurancePrepay = {
-    low: round((model.insurance.annual_low / 12) * months),
-    high: round((model.insurance.annual_high / 12) * months),
-  };
-  const inventory = model.inventory;
-  const deposits = input.commissary ? model.deposits.with_commissary : model.deposits.without_commissary;
-
-  const lines: CostLine[] = [
-    {
-      key: 'vehicle',
+  const lineCopy: Record<string, { label: string; hint: string }> = {
+    vehicle: {
       label: input.path === 'trailer' ? 'Trailer' : 'Vehicle',
-      hint: input.path === 'used' ? 'Used, running or near-running' : input.path === 'new' ? 'New chassis or turnkey build' : input.path === 'diy' ? 'Shell or box truck' : 'New or used concession trailer',
-      ...vehicle,
+      hint:
+        input.path === 'used'
+          ? 'Used, running or near-running'
+          : input.path === 'new'
+            ? 'New chassis or turnkey build'
+            : input.path === 'diy'
+              ? 'Shell or box truck'
+              : 'New or used concession trailer',
     },
-    {
-      key: 'buildout',
+    buildout: {
       label: 'Build-out',
-      hint: input.path === 'used' ? 'Refresh, wrap, mechanical fixes' : input.path === 'new' ? 'Fit-out extras beyond the builder spec' : input.path === 'diy' ? 'Fabrication, plumbing, electric, hood' : 'Interior fit-out and wrap',
-      ...build,
+      hint:
+        input.path === 'used'
+          ? 'Refresh, wrap, mechanical fixes'
+          : input.path === 'new'
+            ? 'Fit-out extras beyond the builder spec'
+            : input.path === 'diy'
+              ? 'Fabrication, plumbing, electric, hood'
+              : 'Interior fit-out and wrap',
     },
-    {
-      key: 'equipment',
-      label: 'Kitchen equipment',
-      hint: 'Cooking line, refrigeration, sinks, POS',
-      low: equipment.low,
-      high: equipment.high,
-    },
-    {
-      key: 'permits',
+    equipment: { label: 'Kitchen equipment', hint: 'Cooking line, refrigeration, sinks, POS' },
+    permits: {
       label: 'Permits & licenses',
       hint: stateEntry ? `Uses verified ${stateName} figures` : 'National median; your city sets the final number',
-      low: permitRange.low,
-      high: permitRange.high,
     },
-    {
-      key: 'insurance',
-      label: 'Insurance prepay',
-      hint: 'First three months, not the full year',
-      ...insurancePrepay,
-    },
-    {
-      key: 'inventory',
-      label: 'Opening inventory',
-      hint: 'Food, packaging, smallwares',
-      ...inventory,
-    },
-    {
-      key: 'deposits',
+    insurance: { label: 'Insurance prepay', hint: 'First three months, not the full year' },
+    inventory: { label: 'Opening inventory', hint: 'Food, packaging, smallwares' },
+    deposits: {
       label: 'Deposits & site setup',
       hint: input.commissary ? 'Commissary deposit and site fees' : 'Commissary access, parking, utilities',
-      ...deposits,
     },
-  ];
+  };
 
-  const low = lines.reduce((sum, line) => sum + line.low, 0);
-  const high = lines.reduce((sum, line) => sum + line.high, 0);
+  const monthlyCopy: Record<string, { label: string; hint: string }> = {
+    commissary: {
+      label: 'Commissary',
+      hint: input.commissary ? 'Existing membership' : 'Kitchen access and dumping',
+    },
+    fuel: { label: 'Fuel & propane', hint: 'Service days plus generator' },
+    maintenance: { label: 'Maintenance', hint: 'Repairs, tires, service' },
+    insurance: { label: 'Insurance', hint: 'Monthly equivalent' },
+  };
 
-  const commissary = input.commissary
-    ? model.monthly_fixed.commissary_existing
-    : model.monthly_fixed.commissary;
-
-  const monthlyLines: CostLine[] = [
-    { key: 'commissary', label: 'Commissary', hint: input.commissary ? 'Existing membership' : 'Kitchen access and dumping', ...commissary },
-    { key: 'fuel', label: 'Fuel & propane', hint: 'Service days plus generator', ...model.monthly_fixed.fuel },
-    { key: 'maintenance', label: 'Maintenance', hint: 'Repairs, tires, service', ...model.monthly_fixed.maintenance },
-    { key: 'insurance', label: 'Insurance', hint: 'Monthly equivalent', ...model.monthly_fixed.insurance },
-  ];
-  const monthLow = monthlyLines.reduce((sum, line) => sum + line.low, 0);
-  const monthHigh = monthlyLines.reduce((sum, line) => sum + line.high, 0);
-  const monthMid = round((monthLow + monthHigh) / 2);
-
-  const avgTicket = model.assumptions.avg_ticket;
-  const margin = 1 - model.assumptions.food_cost_pct;
-  const days = model.assumptions.operating_days_per_month;
-  const unitsPerDay = Math.ceil(monthMid / days / (avgTicket * margin));
-  const revenuePerMonth = Math.round(monthMid / margin);
+  const lines: CostLine[] = numbers.lines.map((line) => ({ ...line, ...lineCopy[line.key] }));
+  const monthlyLines: CostLine[] = numbers.monthlyLines.map((line) => ({ ...line, ...monthlyCopy[line.key] }));
 
   return {
     input,
     lines,
-    total: { low, high, mid: round((low + high) / 2) },
-    monthly: { low: monthLow, high: monthHigh, mid: monthMid },
+    total: numbers.total,
+    monthly: numbers.monthly,
     monthlyLines,
-    breakEven: {
-      unitsPerDay,
-      revenuePerDay: Math.round((revenuePerMonth / days) / 5) * 5,
-      revenuePerMonth,
-      avgTicket,
-      margin,
-    },
+    breakEven: numbers.breakEven,
     state: {
-      verified: Boolean(stateEntry),
+      verified: numbers.permit.verified,
       name: stateName,
       note: stateEntry
         ? stateEntry.note

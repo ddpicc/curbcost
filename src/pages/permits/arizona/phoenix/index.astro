@@ -2,11 +2,18 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import SourceLink from '../../../../components/SourceLink.astro';
+import VerifiedAmount from '../../../../components/VerifiedAmount.astro';
 import { articleLd, breadcrumbLd } from '../../../../lib/seo';
 
 const title = 'Phoenix Food Truck Permit Cost (2026)';
 const description =
-  'Phoenix charges $350 to apply for a mobile food vending license plus $30 a year, on top of the county health permit. See site-plan and distance rules.';
+  'Phoenix requires a city mobile food vending license on top of the county health permit. See the application steps, site-plan rules, and vendor spacing.';
+
+const PHOENIX_SOURCE =
+  'https://www.phoenix.gov/content/dam/phoenix/cityclerksite/documents/license-services/mvbro.pdf';
+const COUNTY_SOURCE = 'https://www.maricopa.gov/DocumentCenter/View/5500/Chapter-1---General-Provisions-PDF';
+const PHOENIX_VERIFIED = '2026-12-04';
+const COUNTY_VERIFIED = '2026-12-03';
 
 const crumbs = [
   { href: '/', label: 'Home' },
@@ -25,13 +32,13 @@ const jsonLd = [
   <PageHero
     eyebrow="City guide · Phoenix, Arizona"
     title="Phoenix food truck permits: city license plus county health"
-    lede="Phoenix requires its own mobile food vending license before you sell from a truck on private property. The city application is $350, with a $30 first-year permit and a $30 annual renewal. Maricopa County still issues the food permit, and the city wants a site plan and a property owner’s permission."
+    lede="Phoenix requires its own mobile food vending license before you sell from a truck on private property. The city charges an application fee plus an annual permit. Maricopa County still issues the food permit, and the city wants a site plan and a property owner’s permission."
     crumbs={crumbs}
   >
     <div class="facts facts--4 mt-3">
-      <dl class="fact"><dt>City application</dt><dd>$350<small>Mobile food vending</small></dd></dl>
-      <dl class="fact"><dt>City permit</dt><dd>$30/yr<small>First year and renewal</small></dd></dl>
-      <dl class="fact"><dt>County food permit</dt><dd>$290–$610<small>Maricopa County, annual</small></dd></dl>
+      <dl class="fact"><dt>City application</dt><dd><VerifiedAmount value="$350" sourceUrl={PHOENIX_SOURCE} verifiedDate={PHOENIX_VERIFIED} sourceLabel="Phoenix fee schedule" /><small>Mobile food vending</small></dd></dl>
+      <dl class="fact"><dt>City permit</dt><dd><VerifiedAmount value="$30/yr" sourceUrl={PHOENIX_SOURCE} verifiedDate={PHOENIX_VERIFIED} sourceLabel="Phoenix fee schedule" /><small>First year and renewal</small></dd></dl>
+      <dl class="fact"><dt>County food permit</dt><dd><VerifiedAmount value="$290–$610" sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} sourceLabel="Maricopa fee schedule" /><small>Maricopa County, annual</small></dd></dl>
       <dl class="fact"><dt>Vendor spacing</dt><dd>1,320 ft<small>Same side of street</small></dd></dl>
     </div>
   </PageHero>
@@ -59,19 +66,19 @@ const jsonLd = [
               <tr>
                 <th scope="row" class="state-cell">Mobile food vending license</th>
                 <td data-label="Agency">City Clerk, License Services</td>
-                <td data-label="Cost" class="num">$350</td>
+                <td data-label="Cost" class="num"><VerifiedAmount value="$350" sourceUrl={PHOENIX_SOURCE} verifiedDate={PHOENIX_VERIFIED} sourceLabel="Phoenix fee schedule" /></td>
                 <td data-label="Notes" class="note-cell">Application fee; police and Neighborhood Services approval.</td>
               </tr>
               <tr>
                 <th scope="row" class="state-cell">Annual city permit</th>
                 <td data-label="Agency">City Clerk</td>
-                <td data-label="Cost" class="num">$30</td>
+                <td data-label="Cost" class="num"><VerifiedAmount value="$30" sourceUrl={PHOENIX_SOURCE} verifiedDate={PHOENIX_VERIFIED} sourceLabel="Phoenix fee schedule" /></td>
                 <td data-label="Notes" class="note-cell">First year and each renewal.</td>
               </tr>
               <tr>
                 <th scope="row" class="state-cell">Mobile food permit</th>
                 <td data-label="Agency">Maricopa County ESD</td>
-                <td data-label="Cost" class="num">$290–$610</td>
+                <td data-label="Cost" class="num"><VerifiedAmount value="$290–$610" sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} sourceLabel="Maricopa fee schedule" /></td>
                 <td data-label="Notes" class="note-cell">Annual, by Type I to Type III.</td>
               </tr>
               <tr>
@@ -101,9 +108,9 @@ const jsonLd = [
       <div class="steps">
         <div class="step"><div><h3>Get the Maricopa County food permit first</h3><p>The county inspects the unit and issues the food permit. The city license does not certify food safety.</p></div></div>
         <div class="step"><div><h3>Secure a private-property site and permission</h3><p>Get the owner’s notarized permission and a site plan showing the truck position, setbacks, and distance from other vendors.</p></div></div>
-        <div class="step"><div><h3>Apply for the city mobile food vending license</h3><p>Submit the application, site plan, permission form, TPT number, and $350 application fee.</p></div></div>
+        <div class="step"><div><h3>Apply for the city mobile food vending license</h3><p>Submit the application, site plan, permission form, TPT number, and the application fee.</p></div></div>
         <div class="step"><div><h3>Pass police and Neighborhood Services review</h3><p>The application routes through both. Zoning or distance problems surface here.</p></div></div>
-        <div class="step"><div><h3>Pay the $30 permit fee</h3><p>After approval, pay the first-year permit fee and display the license.</p></div></div>
+        <div class="step"><div><h3>Pay the first-year permit fee</h3><p>After approval, pay the first-year permit fee and display the license.</p></div></div>
         <div class="step"><div><h3>Renew annually</h3><p>The city permit and county food permit renew on separate cycles.</p></div></div>
       </div>
 
@@ -118,7 +125,7 @@ const jsonLd = [
       </ul>
 
       <div class="note mt-3">
-        <p><strong>Fee check:</strong> the city’s published schedule lists a $350 application fee. Some 2026 trade reports say the fee has changed. Call the City Clerk before you file, and treat the published schedule as the starting point.</p>
+        <p><strong>Fee check:</strong> the city’s published schedule lists an application fee. Some 2026 trade reports say the fee has changed. Call the City Clerk before you file, and treat the published schedule as the starting point.</p>
       </div>
     </article>
 

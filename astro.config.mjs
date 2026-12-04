@@ -1,8 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { SITE_URL } from './site.config.mjs';
 
-const site = process.env.PUBLIC_SITE_URL || 'http://localhost:4321';
+const site = SITE_URL;
 
 export default defineConfig({
   site,
@@ -14,7 +15,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/og/'),
+      filter: (page) => !page.includes('/og/') && !page.endsWith('/404/'),
       changefreq: 'monthly',
       lastmod: new Date('2026-12-03'),
     }),

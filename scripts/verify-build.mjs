@@ -1,9 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { SITE_URL } from '../site.config.mjs';
 
 const DIST = 'dist';
-const SITE = (process.env.PUBLIC_SITE_URL || 'http://localhost:4321').replace(/\/$/, '');
+
+const SITE = SITE_URL;
 const EXPECTED_PAGES = [
   '/',
   '/food-truck-permit-cost/',
@@ -40,7 +42,9 @@ const decode = (value) =>
     .replaceAll('&#39;', "'");
 
 const htmlFiles = walk(DIST).filter((file) => file.endsWith('.html'));
-const pageFiles = htmlFiles.filter((file) => !file.includes(`${path.sep}og${path.sep}`));
+const pageFiles = htmlFiles.filter(
+  (file) => !file.includes(`${path.sep}og${path.sep}`) && path.basename(file) !== '404.html',
+);
 
 const routeFor = (file) => {
   const rel = path.relative(DIST, file).replaceAll(path.sep, '/');
@@ -104,6 +108,28 @@ for (const file of pageFiles) {
 }
 
 if (pageFiles.length > 0) pass('All pages checked for title, description, canonical, H1, OG, JSON-LD, and external requests');
+
+// 404 page: must exist on disk so Cloudflare Pages can serve a real 404.
+const notFoundPath = path.join(DIST, '404.html');
+if (!fs.existsSync(notFoundPath)) {
+  fail('dist/404.html is missing');
+} else {
+  const notFound = fs.readFileSync(notFoundPath, 'utf8');
+  if (!notFound.includes('Page not found')) fail('404 page is missing its heading');
+  if (!/name="robots" content="noindex/.test(notFound)) fail('404 page is not noindex');
+  if (!notFound.includes('href="/"')) fail('404 page has no link home');
+  if (!notFound.includes('href="/food-truck-permit-cost/"')) fail('404 page has no link to permit costs');
+  if (notFound.includes('localhost')) fail('404 page contains localhost');
+  else pass('404.html exists, is noindex, and links home and to permit costs');
+}
+
+// No build artifact may leak the dev origin.
+const textOutputs = walk(DIST).filter((file) => /\.(html|xml|txt)$/.test(file));
+for (const file of textOutputs) {
+  if (fs.readFileSync(file, 'utf8').includes('localhost')) {
+    fail(`${path.relative(DIST, file)} contains localhost`);
+  }
+}
 
 // Permit table rows
 const permitHtml = fs.readFileSync(path.join(DIST, 'food-truck-permit-cost', 'index.html'), 'utf8');

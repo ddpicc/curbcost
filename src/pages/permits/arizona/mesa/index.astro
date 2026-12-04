@@ -2,11 +2,16 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import SourceLink from '../../../../components/SourceLink.astro';
+import VerifiedAmount from '../../../../components/VerifiedAmount.astro';
 import { articleLd, breadcrumbLd } from '../../../../lib/seo';
 
 const title = 'Mesa Food Truck Permit Cost (2026)';
 const description =
-  'Mesa charges $10 to apply, $25 per person for a background check, and $100 for a mobile food vendor license. See the county, fire, and TPT requirements.';
+  'Mesa licenses mobile food vendors through its Tax and Licensing Office, with application and background-check steps on top of the county permit. See the order.';
+
+const MESA_SOURCE = 'https://www.mesaaz.gov/Business-Development/Licensing/Mobile-Food-Vendor-License';
+const COUNTY_SOURCE = 'https://www.maricopa.gov/DocumentCenter/View/5500/Chapter-1---General-Provisions-PDF';
+const COUNTY_VERIFIED = '2026-12-03';
 
 const crumbs = [
   { href: '/', label: 'Home' },
@@ -25,13 +30,13 @@ const jsonLd = [
   <PageHero
     eyebrow="City guide · Mesa, Arizona"
     title="Mesa food truck license: the city’s three fees"
-    lede="Mesa charges $10 to apply, $25 for a background check per person, and $100 for the mobile food vendor license. The city also requires a valid Maricopa County food permit, an annual fire inspection, and an Arizona transaction privilege tax license. Published processing time is two to four weeks."
+    lede="Mesa licenses mobile food vendors through its Tax and Licensing Office. The city application involves an application fee, a background check for each person named, and a license fee paid at approval. The city also requires a valid Maricopa County food permit, an annual fire inspection, and an Arizona transaction privilege tax license. Published processing time is two to four weeks."
     crumbs={crumbs}
   >
     <div class="facts facts--4 mt-3">
-      <dl class="fact"><dt>Application</dt><dd>$10<small>Mesa city fee</small></dd></dl>
-      <dl class="fact"><dt>Background</dt><dd>$25<small>Per person</small></dd></dl>
-      <dl class="fact"><dt>License</dt><dd>$100<small>Paid at approval</small></dd></dl>
+      <dl class="fact"><dt>Application</dt><dd><VerifiedAmount sourceUrl={MESA_SOURCE} verifiedDate="2026-12-04" /><small>Mesa city fee</small></dd></dl>
+      <dl class="fact"><dt>Background</dt><dd><VerifiedAmount sourceUrl={MESA_SOURCE} verifiedDate="2026-12-04" /><small>Per person</small></dd></dl>
+      <dl class="fact"><dt>License</dt><dd><VerifiedAmount sourceUrl={MESA_SOURCE} verifiedDate="2026-12-04" /><small>Paid at approval</small></dd></dl>
       <dl class="fact"><dt>Processing</dt><dd>2–4 weeks<small>Published average</small></dd></dl>
     </div>
   </PageHero>
@@ -57,13 +62,13 @@ const jsonLd = [
               <tr>
                 <th scope="row" class="state-cell">Mobile food vendor license</th>
                 <td data-label="Agency">Mesa Tax and Licensing Office</td>
-                <td data-label="Cost" class="num">$10 + $25 + $100</td>
+                <td data-label="Cost" class="num"><VerifiedAmount sourceUrl={MESA_SOURCE} verifiedDate="2026-12-04" /></td>
                 <td data-label="Notes" class="note-cell">Application, background check per person, and license fee.</td>
               </tr>
               <tr>
                 <th scope="row" class="state-cell">Maricopa County food permit</th>
                 <td data-label="Agency">Maricopa County ESD</td>
-                <td data-label="Cost" class="num">$290–$610</td>
+                <td data-label="Cost" class="num"><VerifiedAmount value="$290–$610" sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} sourceLabel="Maricopa fee schedule" /></td>
                 <td data-label="Notes" class="note-cell">Annual, by Type I to Type III. Required before operating.</td>
               </tr>
               <tr>
@@ -103,8 +108,8 @@ const jsonLd = [
         <div class="step"><div><h3>Get the Maricopa County food permit</h3><p>The county inspects the unit and issues the annual food permit. This is the food-safety layer.</p></div></div>
         <div class="step"><div><h3>Pass the annual fire inspection</h3><p>Mesa requires it before operation and every year after. Keep the tag current.</p></div></div>
         <div class="step"><div><h3>Register for Arizona TPT</h3><p>Get the state transaction privilege tax license and the city registration if required.</p></div></div>
-        <div class="step"><div><h3>Apply for the Mesa license</h3><p>Submit the application, $10 fee, and background information. Pay $25 per person for the background check.</p></div></div>
-        <div class="step"><div><h3>Pay the $100 license fee at approval</h3><p>The license fee is due when the application is approved, not at submission.</p></div></div>
+        <div class="step"><div><h3>Apply for the Mesa license</h3><p>Submit the application and background information, and pay the application and background-check fees.</p></div></div>
+        <div class="step"><div><h3>Pay the license fee at approval</h3><p>The license fee is due when the application is approved, not at submission.</p></div></div>
         <div class="step"><div><h3>Display all four documents</h3><p>Mesa license, county permit, fire inspection, and TPT license must be in the unit.</p></div></div>
       </div>
 
@@ -113,13 +118,13 @@ const jsonLd = [
         <li><strong>No county food permit.</strong> The city license depends on the county permit being in place.</li>
         <li><strong>Fire inspection expired or missing.</strong> Mesa requires an annual inspection, not a one-time check.</li>
         <li><strong>No TPT license.</strong> The city asks for it and checks that it is displayed.</li>
-        <li><strong>Background check incomplete.</strong> Each person named on the application needs the check and the $25 fee.</li>
+        <li><strong>Background check incomplete.</strong> Each person named on the application needs the check and pays the background-check fee.</li>
         <li><strong>No property permission.</strong> The city needs to know where the unit will operate and that the property owner agrees.</li>
         <li><strong>Unit does not match the county permit.</strong> Menu or equipment changes can require an updated county review.</li>
       </ul>
 
       <div class="note mt-3">
-        <p><strong>Budget note:</strong> Mesa’s city fees total $135 plus $25 per additional person, before the county permit, fire inspection, and TPT. Run the <a href="/#calculator">combined startup estimate</a> with the Arizona setting.</p>
+        <p><strong>Budget note:</strong> Mesa’s city fees sit on top of the county permit, fire inspection, and TPT registration. Run the <a href="/#calculator">combined startup estimate</a> with the Arizona setting.</p>
       </div>
     </article>
 

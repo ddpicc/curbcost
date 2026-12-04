@@ -2,11 +2,15 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PageHero from '../../../../components/PageHero.astro';
 import SourceLink from '../../../../components/SourceLink.astro';
+import VerifiedAmount from '../../../../components/VerifiedAmount.astro';
 import { articleLd, breadcrumbLd } from '../../../../lib/seo';
 
 const title = 'Maricopa County Food Truck Permit Cost (2026)';
 const description =
-  'Maricopa County mobile food permits cost $290 for Type I, $341 for Type II, and $610 for Type III a year. See the documents, inspection, and city permit order.';
+  'Maricopa County issues annual mobile food permits by type. See verified Type I and Type III fees, the documents, inspection steps, and city permit order.';
+
+const COUNTY_SOURCE = 'https://www.maricopa.gov/DocumentCenter/View/5500/Chapter-1---General-Provisions-PDF';
+const COUNTY_VERIFIED = '2026-12-03';
 
 const crumbs = [
   { href: '/', label: 'Home' },
@@ -25,14 +29,14 @@ const jsonLd = [
   <PageHero
     eyebrow="County guide · Maricopa County, Arizona"
     title="Maricopa County mobile food permits, by type"
-    lede="Maricopa County issues the food permit that lets a mobile unit operate in the Phoenix metro. Type I costs $290 a year, Type II $341, and Type III $610. The county reviews your commissary agreement, menu, unit photos, and route before it inspects the truck and issues a permit plate."
+    lede="Maricopa County issues the food permit that lets a mobile unit operate in the Phoenix metro. The fee depends on the permit type, which the county assigns from your menu and how much preparation the unit does. The county reviews your commissary agreement, menu, unit photos, and route before it inspects the truck and issues a permit plate."
     crumbs={crumbs}
   >
     <div class="facts facts--4 mt-3">
-      <dl class="fact"><dt>Type I</dt><dd>$290<small>Class 2, annual</small></dd></dl>
-      <dl class="fact"><dt>Type II</dt><dd>$341<small>Class 3, annual</small></dd></dl>
-      <dl class="fact"><dt>Type III</dt><dd>$610<small>Class 4, annual</small></dd></dl>
-      <dl class="fact"><dt>New owner permit</dt><dd>$385<small>Mobile food establishments</small></dd></dl>
+      <dl class="fact"><dt>Type I</dt><dd><VerifiedAmount value="$290" sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} sourceLabel="Maricopa fee schedule" /><small>Class 2, annual</small></dd></dl>
+      <dl class="fact"><dt>Type II</dt><dd><VerifiedAmount sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} /><small>Class 3, annual</small></dd></dl>
+      <dl class="fact"><dt>Type III</dt><dd><VerifiedAmount value="$610" sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} sourceLabel="Maricopa fee schedule" /><small>Class 4, annual</small></dd></dl>
+      <dl class="fact"><dt>New owner permit</dt><dd><VerifiedAmount sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} /><small>Mobile food establishments</small></dd></dl>
     </div>
   </PageHero>
 
@@ -67,21 +71,21 @@ const jsonLd = [
                 <th scope="row" class="state-cell">Mobile Food Type I</th>
                 <td data-label="Class">Class 2</td>
                 <td data-label="What it allows" class="note-cell">Low-risk, limited handling and prepackaged food.</td>
-                <td data-label="Annual fee" class="num">$290</td>
+                <td data-label="Annual fee" class="num"><VerifiedAmount value="$290" sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} sourceLabel="Maricopa fee schedule" /></td>
                 <td data-label="Inspection frequency">1 per year</td>
               </tr>
               <tr>
                 <th scope="row" class="state-cell">Mobile Food Type II</th>
                 <td data-label="Class">Class 3</td>
                 <td data-label="What it allows" class="note-cell">Food that requires limited handling and preparation.</td>
-                <td data-label="Annual fee" class="num">$341</td>
+                <td data-label="Annual fee" class="num"><VerifiedAmount sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} /></td>
                 <td data-label="Inspection frequency">2 per year</td>
               </tr>
               <tr>
                 <th scope="row" class="state-cell">Mobile Food Type III</th>
                 <td data-label="Class">Class 4</td>
                 <td data-label="What it allows" class="note-cell">Enclosed vehicle that prepares, cooks, holds, and serves food.</td>
-                <td data-label="Annual fee" class="num">$610</td>
+                <td data-label="Annual fee" class="num"><VerifiedAmount value="$610" sourceUrl={COUNTY_SOURCE} verifiedDate={COUNTY_VERIFIED} sourceLabel="Maricopa fee schedule" /></td>
                 <td data-label="Inspection frequency">3 per year</td>
               </tr>
             </tbody>
@@ -137,7 +141,7 @@ const jsonLd = [
       </ul>
 
       <div class="note mt-3">
-        <p><strong>City permits are separate:</strong> <a href="/permits/arizona/phoenix/">Phoenix charges $350 plus $30 a year</a>; <a href="/permits/arizona/mesa/">Mesa charges $10 plus $25 per person plus $100</a>. Budget for both layers, not just the county fee.</p>
+        <p><strong>City permits are separate:</strong> <a href="/permits/arizona/phoenix/">Phoenix adds a city mobile food vending license</a>; <a href="/permits/arizona/mesa/">Mesa adds its own vendor license</a>. Budget for both layers, not just the county fee.</p>
       </div>
     </article>
 

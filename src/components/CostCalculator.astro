@@ -1,6 +1,7 @@
 ---
 import { compute, DEFAULT_INPUT, PATHS, UNITS, CUISINES, STATES } from '../lib/calculator';
 import { usd } from '../lib/format';
+import model from '../../data/cost-model.json';
 
 const result = compute(DEFAULT_INPUT);
 const active = DEFAULT_INPUT;
@@ -82,10 +83,10 @@ const active = DEFAULT_INPUT;
           </p>
 
           <div class="calc-assumptions" aria-label="Model assumptions">
-            <div class="calc-assumption"><span>Average ticket</span><span>$13.00</span></div>
-            <div class="calc-assumption"><span>Food cost</span><span>30%</span></div>
-            <div class="calc-assumption"><span>Service days</span><span>22 / month</span></div>
-            <div class="calc-assumption"><span>Insurance</span><span>3 months prepaid</span></div>
+            <div class="calc-assumption"><span>Average ticket</span><span>{usd(model.assumptions.avg_ticket, { cents: true })}</span></div>
+            <div class="calc-assumption"><span>Food cost</span><span>{Math.round(model.assumptions.food_cost_pct * 100)}%</span></div>
+            <div class="calc-assumption"><span>Service days</span><span>{model.assumptions.operating_days_per_month} / month</span></div>
+            <div class="calc-assumption"><span>Insurance</span><span>{model.insurance.prepay_months} months prepaid</span></div>
           </div>
         </form>
 

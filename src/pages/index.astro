@@ -2,26 +2,64 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CostCalculator from '../components/CostCalculator.astro';
 import FAQ from '../components/FAQ.astro';
-import SourceLink from '../components/SourceLink.astro';
 import { organizationLd, websiteLd, webApplicationLd, faqLd } from '../lib/seo';
 import { SITE } from '../lib/site';
+import { homeFigures } from '../lib/costModel';
+import { usd, usdRange } from '../lib/format';
+
+// Every amount on this page comes from homeFigures, which runs the same
+// computeNumbers() call as the calculator. Do not add a hard-coded price here:
+// scripts/check-prices.mjs fails the build for any amount outside this set.
+const { scenarios, defaultScenario, permits } = homeFigures;
+const used = scenarios.used;
+const newBuild = scenarios.new;
+const trailer = scenarios.trailer;
+const diy = scenarios.diy;
+const monthly = defaultScenario.monthly;
+
+const line = (scenario: typeof used, key: string) => {
+  const match = scenario.lines.find((item) => item.key === key);
+  if (!match) throw new Error(`cost model is missing the "${key}" line`);
+  return match;
+};
+
+const componentLabel: Record<string, string> = {
+  vehicle: 'Vehicle',
+  buildout: 'Build-out',
+  equipment: 'Kitchen equipment',
+  permits: 'Permits & licenses',
+  insurance: 'Insurance prepay',
+  inventory: 'Opening inventory',
+  deposits: 'Deposits & site setup',
+};
+
+const componentNote: Record<string, string> = {
+  vehicle: 'The largest line. Condition and included equipment matter more than mileage.',
+  buildout: 'Refresh, fabrication, plumbing, electrical, hood, wrap, and inspection fixes.',
+  equipment: 'Cooking line, refrigeration, sinks, shelving, POS, and smallwares for a taco menu.',
+  permits: 'Arizona state and county fees, city license, and fire inspection where required.',
+  insurance: 'First three months of cover. Annual premiums are quoted per unit.',
+  inventory: 'Food, packaging, cleaning supplies, and the first smallwares order.',
+  deposits: 'Commissary access, parking, utilities, and any private-property permission fees.',
+};
 
 const title = 'How Much Does a Food Truck Cost in 2026?';
-const description =
-  'A food truck costs $50,000 to $175,000 to start in 2026, depending on build, menu, and state. Estimate your range, monthly costs, and break-even.';
+const description = `A food truck costs ${usd(defaultScenario.total.low)} to ${usd(
+  defaultScenario.total.high,
+)} to start in 2026, depending on build, menu, and state. Estimate your range, monthly costs, and break-even.`;
 
 const faqs = [
   {
     q: 'How much does a food truck cost to start in 2026?',
-    a: 'Plan on $50,000 to $175,000 all-in for most first-time operators. A used, already-equipped truck with a simple menu can land near $50,000 to $80,000. A new custom build in an expensive city can pass $200,000. The calculator on this page ties the range to your build type, menu, and state.',
+    a: `Plan on ${usdRange(defaultScenario.total.low, defaultScenario.total.high)} all-in for most first-time operators, using a used truck, a taco menu, Arizona permit fees, and no existing commissary. A used, already-equipped truck with a simple menu sits near the low end; a new custom build lands near the high end. The calculator on this page ties the range to your build type, menu, and state.`,
   },
   {
     q: 'Is a used food truck cheaper than a new one?',
-    a: 'Usually, yes. A used truck typically costs $30,000 to $90,000 before repairs, while a new custom build runs $75,000 to $180,000. Budget $5,000 to $30,000 to refresh a used unit. Inspect the hood, fire suppression, generator, plumbing, and refrigeration before you buy.',
+    a: `Usually, yes. A used truck typically costs ${usdRange(line(used, 'vehicle').low, line(used, 'vehicle').high)} before repairs, while a new custom build runs ${usdRange(line(newBuild, 'vehicle').low, line(newBuild, 'vehicle').high)}. Budget ${usdRange(line(used, 'buildout').low, line(used, 'buildout').high)} to refresh a used unit. Inspect the hood, fire suppression, generator, plumbing, and refrigeration before you buy.`,
   },
   {
     q: 'What does a food truck cost to run each month?',
-    a: 'Expect roughly $2,000 to $4,000 a month in fixed costs before payroll and food. That covers commissary access, fuel and propane, maintenance, and insurance. Food cost, labor, card fees, and event fees sit on top. The calculator shows a monthly range for your inputs.',
+    a: `Expect roughly ${usdRange(monthly.low, monthly.high)} a month in fixed costs before payroll and food. That covers commissary access, fuel and propane, maintenance, and insurance. Food cost, labor, card fees, and event fees sit on top. The calculator shows a monthly range for your inputs.`,
   },
   {
     q: 'Do you need a commissary to operate a food truck?',
@@ -39,7 +77,7 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
         <p class="eyebrow">The 2026 food truck cost index</p>
         <h1>What a food truck <span class="display-it">really</span> costs</h1>
         <p class="hero__answer">
-          Most first-time operators spend $50,000 to $175,000 to open in 2026. A used, equipped truck sits at the low end. A new custom build with a full kitchen pushes past $150,000. Permits, commissary access, and your menu move the number more than the truck itself.
+          Most first-time operators spend {usdRange(defaultScenario.total.low, defaultScenario.total.high)} all-in to open in 2026. That covers a used, equipped truck, a taco menu, Arizona permit fees, and three months of insurance. The calculator below re-prices the same model for your build type, menu, and state.
         </p>
         <div class="hero__actions">
           <a class="btn" href="#calculator">
@@ -62,12 +100,12 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
         </div>
         <div class="snapshot__body">
           <p class="snapshot__label">Typical all-in range</p>
-          <p class="snapshot__range">$50k <small>to</small> $175k</p>
+          <p class="snapshot__range">{usd(defaultScenario.total.low)} <small>to</small> {usd(defaultScenario.total.high)}</p>
           <div class="snapshot__rows">
-            <div class="snapshot__row"><span>Used, equipped</span><span>$50k–$120k</span></div>
-            <div class="snapshot__row"><span>New custom build</span><span>$110k–$200k</span></div>
-            <div class="snapshot__row"><span>Trailer setup</span><span>$25k–$80k</span></div>
-            <div class="snapshot__row"><span>Verified state permits</span><span>$290–$1,376</span></div>
+            <div class="snapshot__row"><span>Used, equipped</span><span>{usdRange(used.total.low, used.total.high)}</span></div>
+            <div class="snapshot__row"><span>New custom build</span><span>{usdRange(newBuild.total.low, newBuild.total.high)}</span></div>
+            <div class="snapshot__row"><span>Trailer setup</span><span>{usdRange(trailer.total.low, trailer.total.high)}</span></div>
+            <div class="snapshot__row"><span>Verified state permits</span><span>{usdRange(permits.low, permits.high)}</span></div>
           </div>
         </div>
         <p class="snapshot__foot">Ranges are planning estimates, not quotes. They exclude payroll, working capital, and your own living costs.</p>
@@ -101,26 +139,26 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
             <tbody>
               <tr>
                 <th scope="row" class="state-cell">Used, already equipped</th>
-                <td data-label="Vehicle only" class="num">$30,000–$90,000</td>
-                <td data-label="All-in estimate" class="num">$50,000–$120,000</td>
+                <td data-label="Vehicle only" class="num">{usdRange(line(used, 'vehicle').low, line(used, 'vehicle').high)}</td>
+                <td data-label="All-in estimate" class="num">{usdRange(used.total.low, used.total.high)}</td>
                 <td data-label="What drives the number" class="note-cell">Condition, engine hours, hood and fire suppression, generator, refrigeration, wrap.</td>
               </tr>
               <tr>
                 <th scope="row" class="state-cell">New custom build</th>
-                <td data-label="Vehicle only" class="num">$75,000–$180,000</td>
-                <td data-label="All-in estimate" class="num">$110,000–$200,000</td>
+                <td data-label="Vehicle only" class="num">{usdRange(line(newBuild, 'vehicle').low, line(newBuild, 'vehicle').high)}</td>
+                <td data-label="All-in estimate" class="num">{usdRange(newBuild.total.low, newBuild.total.high)}</td>
                 <td data-label="What drives the number" class="note-cell">Builder lead time, kitchen specification, ventilation, electrical system, branding.</td>
               </tr>
               <tr>
                 <th scope="row" class="state-cell">Trailer</th>
-                <td data-label="Vehicle only" class="num">$15,000–$60,000</td>
-                <td data-label="All-in estimate" class="num">$25,000–$80,000</td>
+                <td data-label="Vehicle only" class="num">{usdRange(line(trailer, 'vehicle').low, line(trailer, 'vehicle').high)}</td>
+                <td data-label="All-in estimate" class="num">{usdRange(trailer.total.low, trailer.total.high)}</td>
                 <td data-label="What drives the number" class="note-cell">Size, generator, tow vehicle, hitch and brake setup, local rules on trailers.</td>
               </tr>
               <tr>
                 <th scope="row" class="state-cell">Buy a shell and build</th>
-                <td data-label="Vehicle only" class="num">$20,000–$60,000</td>
-                <td data-label="All-in estimate" class="num">$60,000–$160,000</td>
+                <td data-label="Vehicle only" class="num">{usdRange(line(diy, 'vehicle').low, line(diy, 'vehicle').high)}</td>
+                <td data-label="All-in estimate" class="num">{usdRange(diy.total.low, diy.total.high)}</td>
                 <td data-label="What drives the number" class="note-cell">Fabrication labor, commercial kitchen equipment, change orders, inspection fixes.</td>
               </tr>
             </tbody>
@@ -130,13 +168,6 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
           <span>All figures are estimates in 2026 US dollars</span>
           <span>Excludes payroll and working capital</span>
         </div>
-      </div>
-
-      <div class="data-note">
-        <span><strong>Sources:</strong></span>
-        <SourceLink href="https://paramountfinancial.com/how-much-does-a-food-truck-cost/" label="DoorDash / Paramount, Sept 2026" />
-        <SourceLink href="https://mobilefoodmath.com/guides/food-trailer-startup-cost" label="Mobile Food Math, 2026" />
-        <SourceLink href="https://www.insureon.com/food-business-insurance/food-trucks/cost" label="Insureon insurance averages" />
       </div>
     </div>
   </section>
@@ -164,11 +195,11 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
             <p>Best when you can inspect a working unit and the kitchen layout already fits your menu. You inherit someone else’s wiring, though.</p>
             <ul>
               <li>Faster to launch</li>
-              <li>Budget $5k–$30k for repairs</li>
+              <li>Budget {usdRange(line(used, 'buildout').low, line(used, 'buildout').high)} for repairs</li>
               <li>Check hood, fire suppression, and generator</li>
             </ul>
           </div>
-          <div class="route-row__price">$30k–$90k<small>vehicle, before refresh</small></div>
+          <div class="route-row__price">{usdRange(line(used, 'vehicle').low, line(used, 'vehicle').high)}<small>vehicle, before refresh</small></div>
         </article>
 
         <article class="route-row route-row--feature">
@@ -185,7 +216,7 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
               <li>Long lead time and change-order costs</li>
             </ul>
           </div>
-          <div class="route-row__price">$75k–$180k<small>vehicle, before equipment</small></div>
+          <div class="route-row__price">{usdRange(line(newBuild, 'vehicle').low, line(newBuild, 'vehicle').high)}<small>vehicle, before equipment</small></div>
         </article>
 
         <article class="route-row">
@@ -202,7 +233,7 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
               <li>Some cities restrict trailer vending</li>
             </ul>
           </div>
-          <div class="route-row__price">$15k–$60k<small>trailer, before fit-out</small></div>
+          <div class="route-row__price">{usdRange(line(trailer, 'vehicle').low, line(trailer, 'vehicle').high)}<small>trailer, before fit-out</small></div>
         </article>
       </div>
     </div>
@@ -221,45 +252,17 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
       </div>
 
       <div class="component-list">
-        <div class="component-row">
-          <span class="component-row__name">Vehicle</span>
-          <span class="component-row__range">$30,000–$90,000</span>
-          <span class="component-row__note">The largest line. Condition and included equipment matter more than mileage.</span>
-        </div>
-        <div class="component-row">
-          <span class="component-row__name">Build-out</span>
-          <span class="component-row__range">$5,000–$30,000</span>
-          <span class="component-row__note">Refresh, fabrication, plumbing, electrical, hood, wrap, and inspection fixes.</span>
-        </div>
-        <div class="component-row">
-          <span class="component-row__name">Kitchen equipment</span>
-          <span class="component-row__range">$8,000–$22,000</span>
-          <span class="component-row__note">Cooking line, refrigeration, sinks, shelving, POS, and smallwares for a taco menu.</span>
-        </div>
-        <div class="component-row">
-          <span class="component-row__name">Permits &amp; licenses</span>
-          <span class="component-row__range">$290–$1,200</span>
-          <span class="component-row__note">Maricopa County mobile food permit plus city license and fire inspection where required.</span>
-        </div>
-        <div class="component-row">
-          <span class="component-row__name">Insurance prepay</span>
-          <span class="component-row__range">$300–$1,500</span>
-          <span class="component-row__note">First three months of cover. Annual premiums typically run $1,200–$6,000.</span>
-        </div>
-        <div class="component-row">
-          <span class="component-row__name">Opening inventory</span>
-          <span class="component-row__range">$2,000–$5,000</span>
-          <span class="component-row__note">Food, packaging, cleaning supplies, and the first smallwares order.</span>
-        </div>
-        <div class="component-row">
-          <span class="component-row__name">Deposits &amp; site setup</span>
-          <span class="component-row__range">$1,000–$3,000</span>
-          <span class="component-row__note">Commissary access, parking, utilities, and any private-property permission fees.</span>
-        </div>
+        {defaultScenario.lines.map((item) => (
+          <div class="component-row">
+            <span class="component-row__name">{componentLabel[item.key]}</span>
+            <span class="component-row__range">{usdRange(item.low, item.high)}</span>
+            <span class="component-row__note">{componentNote[item.key]}</span>
+          </div>
+        ))}
       </div>
 
       <p class="small muted mt-2" style="max-width: 62ch;">
-        These ranges come from published builder and operator figures, not from a single national survey. That is why they are wide. <a href="/food-truck-startup-cost/">The startup guide</a> explains each line and what moves it up or down.
+        Each line is a planning range from the same cost model the calculator uses, not a quote. <a href="/food-truck-startup-cost/">The startup guide</a> explains each line and the assumptions behind it.
       </p>
     </div>
   </section>

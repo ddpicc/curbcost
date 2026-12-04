@@ -1,0 +1,31 @@
+---
+import SourceLink from './SourceLink.astro';
+import LastVerified from './LastVerified.astro';
+
+interface Props {
+  /** Formatted amount, or null when the figure has not been verified. */
+  value?: string | null;
+  sourceUrl: string;
+  verifiedDate: string;
+  sourceLabel?: string;
+}
+
+const { value = null, sourceUrl, verifiedDate, sourceLabel = 'Official source' } = Astro.props;
+---
+
+<span class="verified-amount">
+  {value ? (
+    <>
+      <span class="verified-amount__value">{value}</span>
+      <span class="verified-amount__meta">
+        <SourceLink href={sourceUrl} label={sourceLabel} />
+        <LastVerified date={verifiedDate} />
+      </span>
+    </>
+  ) : (
+    <span class="verified-amount__pending">
+      <span class="dash">—</span>
+      <span class="badge badge--pending">Verifying</span>
+    </span>
+  )}
+</span>

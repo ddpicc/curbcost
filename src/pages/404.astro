@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page not found';
+const description =
+  'This page does not exist. Use the food truck cost estimator on the home page, or check mobile food permit fees state by state.';
+---
+
+<BaseLayout title={title} description={description} ogSlug="home" noindex>
+  <section class="section-tight">
+    <div class="wrap" style="max-width: 46rem;">
+      <p class="eyebrow">Error 404</p>
+      <h1>Page not found</h1>
+      <p class="lede">That address does not match a page on CurbCost. It may have moved, or the link may have a typo.</p>
+      <div class="hero__actions mt-3">
+        <a class="btn" href="/">Back to the cost estimator</a>
+        <a class="btn btn--ghost" href="/food-truck-permit-cost/">Permit costs by state</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
