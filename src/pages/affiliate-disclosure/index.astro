@@ -12,6 +12,7 @@ const description =
 const jsonLd = webPageLd({ type: 'WebPage', name: 'Affiliate Disclosure', description, path: '/affiliate-disclosure/' });
 
 const crumbs = [{ href: '/', label: 'Home' }, { label: 'Affiliate disclosure' }];
+const hasEmail = Boolean(SITE.email);
 ---
 
 <BaseLayout title={title} description={description} ogSlug="affiliate-disclosure" jsonLd={jsonLd}>
@@ -48,7 +49,14 @@ const crumbs = [{ href: '/', label: 'Home' }, { label: 'Affiliate disclosure' }]
       <p>If a marked partner link is active and you click it, the partner may pay CurbCost a commission if you buy something. You pay the same price either way. The partner may set a cookie after you leave this site, and its privacy policy applies from that point. See the <a href="/privacy/">privacy policy</a> for what CurbCost itself does with data.</p>
 
       <h2>Questions</h2>
-      <p>Ask before you click: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. For the cost data itself, start at the <a href="/food-truck-permit-cost/">permit table</a> or the <a href="/">cost estimator on the home page</a>.</p>
+      <p>
+        {hasEmail ? (
+          <>Ask before you click: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>
+        ) : (
+          <>Ask through the <a href="/contact/">contact page</a> before you click.</>
+        )}
+        For the cost data itself, start at the <a href="/food-truck-permit-cost/">permit table</a> or the <a href="/">cost estimator on the home page</a>.
+      </p>
 
       <p class="small muted mt-3">Last updated {SITE.lastUpdated}.</p>
     </div>

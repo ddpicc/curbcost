@@ -11,6 +11,7 @@ const description =
 const jsonLd = webPageLd({ type: 'PrivacyPolicy', name: 'Privacy Policy', description, path: '/privacy/' });
 
 const crumbs = [{ href: '/', label: 'Home' }, { label: 'Privacy' }];
+const hasEmail = Boolean(SITE.email);
 ---
 
 <BaseLayout title={title} description={description} ogSlug="privacy" jsonLd={jsonLd}>
@@ -40,7 +41,14 @@ const crumbs = [{ href: '/', label: 'Home' }, { label: 'Privacy' }];
       <p>You can clear the calculator state by navigating to the page without query parameters or by clearing your browser history. You can block scripts entirely; the site’s articles and static cost tables still work.</p>
 
       <h2>Changes</h2>
-      <p>If this policy changes, the “last updated” date at the bottom of the site will change too. Questions can go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p>
+        If this policy changes, the “last updated” date at the bottom of the site will change too.
+        {hasEmail ? (
+          <>Questions can go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>
+        ) : (
+          <>Questions can go through the <a href="/contact/">contact page</a> once an address is listed there.</>
+        )}
+      </p>
 
       <p class="mt-3">Return to the <a href="/">CurbCost home page</a> to use the estimator.</p>
 

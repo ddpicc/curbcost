@@ -8,7 +8,6 @@ export const organizationLd = () => ({
   name: SITE.name,
   url: SITE.url,
   description: SITE.description,
-  email: SITE.email,
   foundingDate: '2026',
   knowsAbout: ['Food truck costs', 'Mobile food permits', 'Food truck startup costs'],
 });

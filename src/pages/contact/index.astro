@@ -5,8 +5,10 @@ import { SITE } from '../../lib/site';
 import { webPageLd } from '../../lib/seo';
 
 const title = 'Contact CurbCost';
-const description =
-  'Send a correction, a source, or a question about food truck costs and permits. One email, no form, no tracking. Corrections with official links get priority.';
+const hasEmail = Boolean(SITE.email);
+const description = hasEmail
+  ? 'Send a correction, a source, or a question about food truck costs and permits. One email, no form, no tracking. Corrections with official links get priority.'
+  : 'Send a correction, a source, or a question about food truck costs and permits. No form, no tracking. Corrections with official links get priority.';
 
 const jsonLd = webPageLd({ type: 'ContactPage', name: 'Contact CurbCost', description, path: '/contact/' });
 
@@ -17,7 +19,7 @@ const crumbs = [{ href: '/', label: 'Home' }, { label: 'Contact' }];
   <PageHero
     eyebrow="Contact"
     title="Send a correction or a question"
-    lede="There is one inbox. No contact form, no chat widget, no tracking pixel. If you are correcting a fee or a rule, include the official page that supports your correction — those messages get read first."
+    lede="No contact form, no chat widget, no tracking pixel. If you are correcting a fee or a rule, include the official page that supports your correction — those messages get read first."
     crumbs={crumbs}
   />
 
@@ -25,9 +27,13 @@ const crumbs = [{ href: '/', label: 'Home' }, { label: 'Contact' }];
     <div class="grid-2">
       <div class="card" style="padding: 1.5rem;">
         <p class="eyebrow">Email</p>
-        <p style="margin-top: 0.8rem; font-family: var(--font-mono); font-size: 1.05rem; overflow-wrap: anywhere;">
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </p>
+        {hasEmail ? (
+          <p style="margin-top: 0.8rem; font-family: var(--font-mono); font-size: 1.05rem; overflow-wrap: anywhere;">
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
+        ) : (
+          <p class="mt-2">The inbox is not open yet. The address will appear in this card the day it starts accepting mail, so nothing you send can bounce.</p>
+        )}
       </div>
 
       <div class="card" style="padding: 1.5rem;">

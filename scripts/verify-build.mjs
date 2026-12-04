@@ -127,11 +127,24 @@ if (!fs.existsSync(notFoundPath)) {
   else pass('404.html exists, is noindex, and links home and to permit costs');
 }
 
+// No placeholder identity may ship: .example is a reserved TLD and example.com
+// is reserved for docs, so either one in a contact field tells crawlers the
+// details are fake.
+const PLACEHOLDER_PATTERNS = [
+  [/\.example\b/i, '.example (reserved TLD)'],
+  [/example\.com/i, 'example.com'],
+  [/\bTODO\b/, 'TODO marker'],
+];
+
 const textOutputs = walk(DIST).filter((file) => /\.(html|xml|txt)$/.test(file));
 for (const file of textOutputs) {
   const body = fs.readFileSync(file, 'utf8');
   for (const host of FORBIDDEN_HOSTS) {
     if (body.includes(host)) fail(`${path.relative(DIST, file)} contains ${host}`);
+  }
+  for (const [pattern, label] of PLACEHOLDER_PATTERNS) {
+    const hit = body.match(pattern);
+    if (hit) fail(`${path.relative(DIST, file)} contains placeholder ${label}: ${hit[0]}`);
   }
 }
 
@@ -179,6 +192,32 @@ if (!home.includes('Four ways in, four different budgets')) fail('Homepage stati
 if (!home.includes('id="cost-ranges"')) fail('Homepage no-JS cost range section missing');
 if (!home.includes('What a food truck')) fail('Homepage article copy missing');
 else pass('Homepage static cost table and article copy present without JS');
+
+// Organization nodes must not advertise a contact address until a real mailbox
+// exists; a placeholder in JSON-LD is worse than no email at all.
+const collectOrgEmails = (node, hits = []) => {
+  if (Array.isArray(node)) {
+    for (const item of node) collectOrgEmails(item, hits);
+    return hits;
+  }
+  if (node && typeof node === 'object') {
+    if (node['@type'] === 'Organization' && 'email' in node) hits.push(node.email);
+    for (const value of Object.values(node)) collectOrgEmails(value, hits);
+  }
+  return hits;
+};
+const homeJsonLd = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+  (block) => {
+    try {
+      return JSON.parse(block[1]);
+    } catch {
+      return null;
+    }
+  },
+);
+const orgEmails = homeJsonLd.flatMap((node) => collectOrgEmails(node));
+if (orgEmails.length > 0) fail(`Homepage Organization JSON-LD exposes email: ${orgEmails.join(', ')}`);
+else pass('Homepage Organization JSON-LD carries no email field');
 
 const astroDir = path.join(DIST, '_astro');
 const calcFile = fs.existsSync(astroDir)
