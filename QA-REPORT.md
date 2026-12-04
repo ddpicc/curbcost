@@ -2,7 +2,7 @@
 
 **Build:** 2026-12-03 · Astro 5.18.2 · Node 22.16.0
 **Production preview:** `http://localhost:4322` (`npm run build && npx astro preview --port 4322`)
-**Live deployment:** https://curbcost.pages.dev
+**Live deployment:** https://foodtruckcosts.com
 
 ## Acceptance checklist
 
@@ -81,7 +81,7 @@ Verified against official pages during this session:
 
 ## Known gaps before launch
 
-1. Set `PUBLIC_SITE_URL` to the production origin before the deployment build; otherwise canonical URLs, `og:image`, sitemap, and robots.txt use `http://localhost:4321`.
+1. Confirm the production origin in `site.config.mjs` (`https://foodtruckcosts.com`); canonical URLs, `og:image`, sitemap, robots.txt and JSON-LD derive from it.
 2. Replace the placeholder contact email (`PUBLIC_CONTACT_EMAIL`) with a real inbox.
 3. Verify more permit rows if research capacity allows; keep unverified rows blank.
 4. Re-check the linked agency pages before relying on any state guide commercially. Fees and forms change.

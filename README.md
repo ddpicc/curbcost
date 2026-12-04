@@ -1,6 +1,6 @@
 # CurbCost — food truck cost calculator and permit index
 
-**Live:** https://curbcost.pages.dev  
+**Live:** https://foodtruckcosts.com  
 **Repository:** https://github.com/ddpicc/curbcost
 
 A 14-page static site about what it costs to start a food truck in the United States. The two core assets are a startup cost calculator on the home page and a 50-state (plus DC) permit fee table with official sources and verification dates.
@@ -17,13 +17,11 @@ npm run preview      # serve the production build locally
 npm run validate     # validate every JSON-LD block in dist/
 ```
 
-Set the production origin before building for deployment:
+The production origin lives in `site.config.mjs` (`https://foodtruckcosts.com`). Canonical URLs, sitemap, robots.txt, JSON-LD, and `og:image` all derive from it. `PUBLIC_SITE_URL` can override it for a one-off build:
 
 ```bash
-PUBLIC_SITE_URL=https://your-domain.com npm run build
+PUBLIC_SITE_URL=https://foodtruckcosts.com npm run build
 ```
-
-Without `PUBLIC_SITE_URL`, the canonical URLs, sitemap, robots.txt, and `og:image` URLs use `http://localhost:4321`.
 
 Optional contact address (defaults to a placeholder):
 
@@ -108,12 +106,12 @@ Edit `src/config/affiliates.ts`. A slot renders only when both `name` and `url` 
 - `<title>`, meta description, canonical, OG/Twitter tags, and one H1 per page.
 - JSON-LD: `WebApplication` + `Organization` + `WebSite` on the home page, `Article` + `FAQPage` + `BreadcrumbList` on guides, `Dataset` + `BreadcrumbList` on the permit table, `Article` + `BreadcrumbList` on state/city pages.
 - `src/pages/og/[slug].png.ts` generates 14 PNGs (1200×630) at build time with Sharp.
-- `sitemap-index.xml` / `sitemap-0.xml` come from `@astrojs/sitemap`; `robots.txt` is generated from `PUBLIC_SITE_URL`.
+- `sitemap-index.xml` / `sitemap-0.xml` come from `@astrojs/sitemap`; `robots.txt` is generated from the site origin in `site.config.mjs`.
 
 ## Deployment (Cloudflare Pages)
 
 ```bash
-PUBLIC_SITE_URL=https://your-domain.com npm run build
+PUBLIC_SITE_URL=https://foodtruckcosts.com npm run build
 npx wrangler pages deploy dist
 ```
 
@@ -121,7 +119,7 @@ For a Git-connected Cloudflare Pages project:
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- Environment variable: `PUBLIC_SITE_URL=https://your-domain.com`
+- Environment variable: `PUBLIC_SITE_URL=https://foodtruckcosts.com`
 - Node version: 20 or newer (the project is tested on Node 22)
 
 ## QA
@@ -145,7 +143,7 @@ See `QA-REPORT.md` for the stage 1 acceptance results, Lighthouse scores, and ac
 
 ## Before launch
 
-- Set `PUBLIC_SITE_URL`.
+- Confirm `site.config.mjs` still points at the live domain.
 - Replace the placeholder `PUBLIC_CONTACT_EMAIL` with a real inbox.
 - Verify the remaining 45 permit rows if you have the research capacity; keep them pending until then.
 - Re-run `npm run build` and `npm run validate`.

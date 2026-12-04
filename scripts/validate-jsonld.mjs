@@ -8,7 +8,13 @@ const walk = (dir) =>
     entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)],
   );
 
-const files = walk(DIST).filter((file) => file.endsWith('.html') && !file.includes(`${path.sep}og${path.sep}`));
+// 404.html is noindex and carries no structured data by design.
+const files = walk(DIST).filter(
+  (file) =>
+    file.endsWith('.html') &&
+    !file.includes(`${path.sep}og${path.sep}`) &&
+    path.basename(file) !== '404.html',
+);
 const errors = [];
 const summary = [];
 const absolute = (value) => typeof value === 'string' && /^https?:\/\//.test(value);

@@ -109,6 +109,9 @@ for (const file of pageFiles) {
 
 if (pageFiles.length > 0) pass('All pages checked for title, description, canonical, H1, OG, JSON-LD, and external requests');
 
+// No build artifact may leak a dev origin or the old preview host.
+const FORBIDDEN_HOSTS = ['localhost', 'curbcost.pages.dev'];
+
 // 404 page: must exist on disk so Cloudflare Pages can serve a real 404.
 const notFoundPath = path.join(DIST, '404.html');
 if (!fs.existsSync(notFoundPath)) {
@@ -119,15 +122,16 @@ if (!fs.existsSync(notFoundPath)) {
   if (!/name="robots" content="noindex/.test(notFound)) fail('404 page is not noindex');
   if (!notFound.includes('href="/"')) fail('404 page has no link home');
   if (!notFound.includes('href="/food-truck-permit-cost/"')) fail('404 page has no link to permit costs');
-  if (notFound.includes('localhost')) fail('404 page contains localhost');
+  const staleHosts = FORBIDDEN_HOSTS.filter((host) => notFound.includes(host));
+  if (staleHosts.length > 0) fail(`404 page contains ${staleHosts.join(', ')}`);
   else pass('404.html exists, is noindex, and links home and to permit costs');
 }
 
-// No build artifact may leak the dev origin.
 const textOutputs = walk(DIST).filter((file) => /\.(html|xml|txt)$/.test(file));
 for (const file of textOutputs) {
-  if (fs.readFileSync(file, 'utf8').includes('localhost')) {
-    fail(`${path.relative(DIST, file)} contains localhost`);
+  const body = fs.readFileSync(file, 'utf8');
+  for (const host of FORBIDDEN_HOSTS) {
+    if (body.includes(host)) fail(`${path.relative(DIST, file)} contains ${host}`);
   }
 }
 
