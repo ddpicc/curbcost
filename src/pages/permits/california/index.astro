@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'California Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'California sets no statewide food truck fee. Counties permit mobile food facilities, and Los Angeles County charges $325 to $761 a year by risk level.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'California' },
+];
+
+const faqs = [
+  {
+    q: 'Does California issue a statewide food truck permit?',
+    a: 'No. The California Department of Public Health writes and maintains the California Retail Food Code, but the county environmental health department permits and inspects the unit. There is no state fee to pay for a food truck.',
+  },
+  {
+    q: 'How much is a food truck permit in Los Angeles County?',
+    a: 'Los Angeles County charges $325 a year for a low-risk mobile food facility, $598 for moderate risk, and $761 for high risk. A compact mobile food operation runs $126 to $592. Plan check is billed separately at $544 to $741 for a new unit.',
+  },
+  {
+    q: 'Do I need a commissary in California?',
+    a: 'Yes. Every mobile food facility must operate from a permitted commissary — a licensed kitchen or a vehicle commissary equipped for food preparation and for grease and wastewater disposal. The commissary agreement is part of the permit file.',
+  },
+  {
+    q: 'Can I use my permit in another county?',
+    a: 'No. The operating permit is issued by the county where you operate. What can travel is your plan review: San Mateo County, for example, will issue an operating permit without a new plan review if the unit holds a current permit, or one that expired less than a year ago, from any California county.',
+  },
+  {
+    q: 'How long does a California food truck permit take?',
+    a: 'Counties do not publish one statewide figure, and plan check comes before the permit. Ask the county for its current plan check queue and inspection lead time before you set an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/california/', image: '/og/california.png', section: 'California permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="california" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · California"
+    title="California food truck permits: your county decides"
+    lede="California does not issue a statewide food truck permit. The county environmental health department where you operate permits the unit under the California Retail Food Code, and every mobile food facility must work out of a permitted commissary. Los Angeles County charges $325 to $761 a year by risk level, with plan check on top."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State food fee</dt><dd>None<small>County-issued permit</small></dd></dl>
+      <dl class="fact"><dt>Los Angeles County</dt><dd>$325–$761<small>Annual, low to high risk</small></dd></dl>
+      <dl class="fact"><dt>Plan check</dt><dd>$544–$741<small>LA County, before the permit</small></dd></dl>
+      <dl class="fact"><dt>Commissary</dt><dd>Required<small>Every mobile food facility</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">What California actually permits</h2>
+      <p>The state writes the rules and the counties collect the money. The California Department of Public Health runs the Retail Food Program and publishes the California Retail Food Code that county inspectors apply. Your application, fee, and inspection belong to the county environmental health department, not to a state office in Sacramento.</p>
+      <p>California recognizes two mobile categories. A mobile food facility is a truck, trailer, or cart that prepares food on board or sells food prepared at an off-site commissary. A compact mobile food operation is a non-motorized unit a single operator can move — a pushcart, wagon, or pedal-driven cart — approved for prepackaged food or limited preparation.</p>
+      <p>A commissary is required for every mobile food facility. It must be a permitted kitchen or a vehicle commissary equipped for food preparation and for grease and wastewater disposal. The commissary is not a formality: it is where you clean, restock, and discharge waste, and the county will ask for the agreement in writing.</p>
+      <p><SourceLink href="https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/RetailFoodProgram.aspx" label="CDPH Retail Food Program" /> · <SourceLink href="https://www.smchealth.org/mobile-food" label="San Mateo County mobile food facilities" /></p>
+
+      <h2 id="costs">What it costs in Los Angeles County</h2>
+      <p>Los Angeles County is the largest market in the state and publishes a line-item fee schedule, so it works as an anchor. It is not a statewide price. The annual permit is priced by risk, and plan check is a separate charge that lands before the permit does.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food facility permit</th>
+                <td data-label="Issued by">County environmental health</td>
+                <td data-label="Cost" class="num">$325–$761</td>
+                <td data-label="Notes" class="note-cell">LA County, annual: low risk $325, moderate $598, high $761.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Compact mobile food operation</th>
+                <td data-label="Issued by">County environmental health</td>
+                <td data-label="Cost" class="num">$126–$592</td>
+                <td data-label="Notes" class="note-cell">LA County: low $126, moderate $299, high $592. Non-motorized cart.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan check, mobile food facility</th>
+                <td data-label="Issued by">County environmental health</td>
+                <td data-label="Cost" class="num">$544–$741</td>
+                <td data-label="Notes" class="note-cell">LA County: low and moderate $544, high $741. Paid before the permit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary permit</th>
+                <td data-label="Issued by">County environmental health</td>
+                <td data-label="Cost" class="num">$678–$779</td>
+                <td data-label="Notes" class="note-cell">Only if you operate the commissary yourself. LA County prices it by how many units it serves.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile support unit</th>
+                <td data-label="Issued by">County environmental health</td>
+                <td data-label="Cost" class="num">$313</td>
+                <td data-label="Notes" class="note-cell">LA County, annual. A separate support vehicle, not the food unit.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Los Angeles County FY 2026–27 fee schedule · read 2026-12-06</span>
+          <span>Every other county sets its own fees</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="http://www.publichealth.lacounty.gov/eh/docs/permit/public-health-financial-management-fee-schedule.pdf" label="LA County Environmental Health fee schedule" /></p>
+
+      <p>A new unit usually pays plan check and the first annual permit in the same season, so the cash requirement is the two lines together, not the headline permit fee. If you buy an already-permitted truck and change nothing, you may avoid plan check. Change ownership and San Mateo County, for one, treats it as a new application, plan review included.</p>
+      <p>Outside Los Angeles, ask two questions before comparing counties: what is the annual fee for your risk class, and is plan check billed separately? A county with a low permit line and a separate plan check can cost more in year one than one that bundles both.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Start with the county that covers your commissary</h3><p>The environmental health department for that county will review the plan, inspect the unit, and issue the annual permit. If you plan to serve two counties, expect two permits.</p></div></div>
+        <div class="step"><div><h3>Submit plan check before you build or buy</h3><p>Plans or drawings with an equipment schedule and a finish schedule, an equipment list, and the plan check fee. All equipment must be food-grade and certified by an ANSI-accredited agency. San Mateo County recommends approval before you invest in the unit.</p></div></div>
+        <div class="step"><div><h3>Lock in the commissary</h3><p>A signed agreement with a permitted kitchen or vehicle commissary, including grease and wastewater disposal. Without it the packet is incomplete.</p></div></div>
+        <div class="step"><div><h3>Apply for the annual operating permit</h3><p>After plan check approval, submit the operating application and fee. Some counties issue the permit only after the unit passes an inspection.</p></div></div>
+        <div class="step"><div><h3>Pass the inspection, then open</h3><p>The inspector checks the unit against the approved plans: sinks, refrigeration, water and wastewater capacity, overhead protection, and the menu you submitted.</p></div></div>
+        <div class="step"><div><h3>Renew annually and report changes</h3><p>Permits renew every year and renewal usually includes an inspection. A change of commissary or ownership has to be reported; a change of ownership generally restarts the application.</p></div></div>
+      </div>
+
+      <h2 id="checklist">California checklist</h2>
+      <ul class="checklist">
+        <li>Plan check drawings with equipment schedule and finish schedule</li>
+        <li>Equipment list, all items ANSI-certified for food service</li>
+        <li>Menu limited to what the unit can actually prepare</li>
+        <li>Signed commissary agreement with a permitted kitchen</li>
+        <li>Hand sink and a three-compartment sink or approved alternative</li>
+        <li>Potable water tank and a wastewater tank sized to your dishwashing</li>
+        <li>Overhead protection and a closable service window</li>
+        <li>Refrigeration with visible thermometers</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Food handler cards for staff — confirm the card your county accepts</li>
+        <li>City business license, where the city requires one</li>
+      </ul>
+
+      <h2 id="rejected">Why California applications stall</h2>
+      <ul>
+        <li><strong>The truck was built before plan check.</strong> Counties review the drawings first. Building first turns design comments into fabrication bills.</li>
+        <li><strong>The commissary is not permitted, or there is no agreement.</strong> A friend’s restaurant kitchen without a written agreement is not a commissary.</li>
+        <li><strong>Equipment is not ANSI-certified.</strong> Residential refrigerators and untested warmers fail review, whatever the menu says.</li>
+        <li><strong>The unit does not match the approved plans.</strong> Sinks, equipment, and layout are inspected against the drawings you submitted.</li>
+        <li><strong>Water and wastewater do not add up.</strong> The tanks must support the dishwashing and handwashing described in the plan.</li>
+        <li><strong>The menu outgrows the equipment.</strong> Adding a fryer or a smoker after approval requires an update before you cook with it.</li>
+        <li><strong>The operator assumes one county’s permit covers another.</strong> It does not. Only the plan review history can carry over, and only where the county allows it.</li>
+      </ul>
+
+      <h2 id="local">Where California counties differ</h2>
+      <p>Risk classification is the biggest lever on price. Los Angeles County spreads mobile food facilities across three tiers, from $325 to $761, and prices compact operations lower because they carry less equipment and a narrower menu. A county that uses two tiers, or a flat fee, will land somewhere else entirely.</p>
+      <p>Plan review reciprocity is the second difference. San Mateo County will skip a new plan review when the unit already holds a current permit, or one that expired less than a year ago, from any California county. That saves time and money when you expand, but it still requires an operating permit for the new county.</p>
+      <p>Below the health permit sit the city layers: a business license, zoning or parking rules for where you vend, and a fire inspection for propane and hoods. Before you fill out anything, confirm whether the county environmental health department or a city agency is your permitting authority for that address.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> plan check, the first annual permit, and a commissary membership are three separate bills in the first month. Price all three before you commit to a build.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>What is permitted</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/washington/">Washington permits</a></li>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/permits/new-york/">New York permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/washington/">Washington</a> and <a href="/permits/illinois/">Illinois</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

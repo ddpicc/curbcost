@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Illinois Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Illinois sets no statewide food truck fee. Local health departments permit food trucks, and plan review, commissary rules, and fees vary by county.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Illinois' },
+];
+
+const faqs = [
+  {
+    q: 'Does Illinois have a statewide food truck permit?',
+    a: 'No. The Illinois Department of Public Health adopts the Illinois Food Code, which is based on the 2022 FDA Food Code, but local health departments permit and inspect retail food establishments, including food trucks, in their own jurisdictions.',
+  },
+  {
+    q: 'How much does an Illinois food truck permit cost?',
+    a: 'There is no statewide fee. Each local health department sets its own plan review and operating permit fees. Ask your department for the mobile food service application, which lists both fees on the form.',
+  },
+  {
+    q: 'Do Illinois food trucks need a commissary?',
+    a: 'Yes in practice. Departments require a signed commissary agreement with a licensed kitchen, and the unit returns there daily for cleaning and resupply. A commissary that is not licensed will not support the application.',
+  },
+  {
+    q: 'How long does plan review take in Illinois?',
+    a: 'It depends on the department. Will County says its initial review generally takes 10 to 14 days, and offers a 7-day expedited review for twice the usual fee. Ask your own department for its current turnaround.',
+  },
+  {
+    q: 'Can I operate in more than one Illinois county?',
+    a: 'Ask each department before you book events. Permits are issued by the jurisdiction where the establishment is located, and departments differ on whether they accept another county’s approval. Do not assume a neighboring county’s permit covers you.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/illinois/', image: '/og/illinois.png', section: 'Illinois permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="illinois" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Illinois"
+    title="Illinois food truck permits: the county sets the terms"
+    lede="Illinois has no statewide food truck fee. The Illinois Department of Public Health adopts the Illinois Food Code, and the local health department where the truck is based permits it, reviews the plans, and inspects the unit. Fees, plan review paperwork, and turnaround all change from one department to the next — so the only number that matters is the one your department prints on its own application."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State food fee</dt><dd>None<small>Local health department</small></dd></dl>
+      <dl class="fact"><dt>State code</dt><dd>Illinois Food Code<small>2022 FDA Food Code adopted</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>County-set<small>Before construction or remodel</small></dd></dl>
+      <dl class="fact"><dt>Commissary</dt><dd>Required<small>Signed agreement, daily return</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">What Illinois actually permits</h2>
+      <p>Illinois keeps food safety at the local level. The Illinois Department of Public Health adopts the Illinois Food Code — the state moved to the 2022 FDA Food Code — and every certified local health department must implement it and use the state’s uniform inspection report. IDPH’s own role is technical assistance and education; the permit, the plan review, and the inspection belong to the department that serves the jurisdiction where the establishment is located.</p>
+      <p>That sentence decides your whole application. A food truck based in one county is permitted by that county’s health department. A truck based inside a city that runs its own health department is permitted by the city. Two operators with identical trucks, twenty miles apart, can pay different fees and wait different lengths of time for the same review.</p>
+      <p>IDPH lists food trucks alongside restaurants, bakeries, and grocery stores as retail food establishments. Temporary food establishments and events have separate requirements, so a one-day festival permit is not a substitute for the annual mobile food service permit.</p>
+      <p><SourceLink href="https://dph.illinois.gov/topics-services/food-safety/retail-food.html" label="IDPH retail food program" /> · <SourceLink href="https://dph.illinois.gov/about/lhd.html" label="IDPH local health department directory" /></p>
+
+      <h2 id="costs">What it costs, and why there is no single number</h2>
+      <p>Illinois publishes no statewide mobile food fee, and any single figure would be wrong for most of the state. What is consistent is the structure: a plan review charge where the department requires plan review, an annual operating permit, a commissary arrangement, and the manager and handler credentials. Everything in the cost column below is set locally.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food service operating permit</th>
+                <td data-label="Issued by">Local health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Annual, set by each department. No statewide schedule exists.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Issued by">Local health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Paid at submission where required. Will County publishes its fee on the application.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary kitchen</th>
+                <td data-label="Issued by">Licensed commercial kitchen</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Private agreement, not a government fee. The kitchen must hold a valid license.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Certified Food Protection Manager</th>
+                <td data-label="Issued by">Accredited exam provider</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Course and exam are paid to a third party. Required supervision for the operation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Food handler training</th>
+                <td data-label="Issued by">ANSI-accredited provider</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">For staff working on the unit. Online providers set their own price.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">City business license</th>
+                <td data-label="Issued by">Municipality</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the health permit. Some cities add vending or parking rules.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>No Illinois statewide fee schedule exists</span>
+          <span>Read your department’s own application for the figures</span>
+        </div>
+      </div>
+
+      <p>To get the real number, ask for the mobile food service packet specifically, not the restaurant packet. Departments that license mobile units usually print the plan review fee and the annual permit fee on the application or the accompanying worksheet. If the person on the phone quotes a range, ask them to email the current fee schedule so the number you budget is the number you will pay.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Confirm which department permits you</h3><p>Use the IDPH directory, then check whether your base sits in a city with its own health department. Applying to the wrong agency is the most common wasted month in Illinois.</p></div></div>
+        <div class="step"><div><h3>Request the mobile food application and worksheet</h3><p>Ask what the department wants for a unit that prepares food on board versus one that only sells food prepared at the commissary. The packets differ.</p></div></div>
+        <div class="step"><div><h3>Submit plan review before construction or remodel</h3><p>Expect an equipment layout, an equipment list keyed to the drawing, mechanical, plumbing, and electrical drawings, and a room finish schedule. Drawings do not need an architect, but they must be legible.</p></div></div>
+        <div class="step"><div><h3>Secure the commissary and the agreement</h3><p>A licensed kitchen signs the agreement. The unit returns daily for cleaning and resupply, so distance matters as much as price.</p></div></div>
+        <div class="step"><div><h3>File the permit application</h3><p>For a commissary-prepared menu, the application typically travels with the commissary agreement and the vehicle registration. For food prepared on board, the department may ask for a proposal describing the operation and a worksheet.</p></div></div>
+        <div class="step"><div><h3>Pass the inspection before you open</h3><p>New units are inspected before operating. The permit is issued after a satisfactory inspection, not when the fee is paid.</p></div></div>
+        <div class="step"><div><h3>Add the manager credential and renew</h3><p>The operation must be supervised by a Certified Food Protection Manager, and staff need ANSI-accredited food handler training. Renewal follows the local cycle.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Illinois checklist</h2>
+      <ul class="checklist">
+        <li>Mobile food service application and worksheet</li>
+        <li>Signed commissary agreement with a licensed kitchen</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Menu, with every item the unit will sell</li>
+        <li>Equipment layout and equipment list keyed to the drawing</li>
+        <li>Mechanical, plumbing, and electrical drawings</li>
+        <li>Room finish schedule</li>
+        <li>Hand sink, warewashing, refrigeration, and hot holding</li>
+        <li>Potable water and wastewater tanks sized to the operation</li>
+        <li>Certified Food Protection Manager certificate</li>
+        <li>Food handler training certificates for staff</li>
+        <li>City business license, where required</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+      </ul>
+
+      <h2 id="rejected">Why Illinois applications stall</h2>
+      <ul>
+        <li><strong>Filing with the wrong agency.</strong> A city health department and the surrounding county department are separate authorities. Confirm before you pay anyone.</li>
+        <li><strong>No commissary, or an unlicensed one.</strong> The agreement has to come from a kitchen that already holds a valid license.</li>
+        <li><strong>Drawings without a finish schedule.</strong> Departments that review construction plans expect the schedules, not just a floor plan.</li>
+        <li><strong>The equipment list is not keyed to the drawing.</strong> Reviewers need to match each item to a location on the plan.</li>
+        <li><strong>The menu exceeds the equipment.</strong> A unit approved for a griddle and a warmer cannot start frying without a revision.</li>
+        <li><strong>No Certified Food Protection Manager.</strong> The operation needs that supervision, not just the fee paid.</li>
+        <li><strong>Opening before the inspection.</strong> The permit follows a satisfactory inspection, and serving first puts the opening date at risk.</li>
+        <li><strong>Assuming a neighboring county’s permit covers you.</strong> Ask each department in writing before you book the event.</li>
+      </ul>
+
+      <h2 id="local">Where Illinois departments differ</h2>
+      <p>Plan review is the clearest split. Will County asks for a proposal before construction or remodel, reviews drawings in the order received, and says the initial review generally takes 10 to 14 days; an expedited review is available at twice the usual fee and is completed in 7 days. Other departments run a shorter mobile-only review, and some fold it into the permit application.</p>
+      <p>Credentials are the second split. Will County requires the operation to be supervised by a Certified Food Protection Manager and requires food service workers on the vehicle to complete ANSI-accredited training and pass a nationally recognized exam. Confirm how your department applies both rules to a mobile unit, especially if the owner is the only person on board.</p>
+      <p>The third split is geography. In the Chicago area, a city with its own health department permits the trucks based inside it, while the county department covers the rest. Downstate, a single county department may cover several towns, and the commissary you choose can decide which one you deal with.</p>
+      <p><SourceLink href="https://willcountyhealth.org/mobile-vending/" label="Will County mobile food service" /> · <SourceLink href="https://willcountyhealth.org/food-establishment-licensing-and-permitting/" label="Will County plan review and permitting" /></p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> because the permit fee is local and modest, the commissary retainer and the manager credential are often the larger first-year costs. Price the commissary before you price the truck wrap.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>What is permitted</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Local differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/california/">California permits</a></li>
+          <li><a href="/permits/washington/">Washington permits</a></li>
+          <li><a href="/permits/texas/">Texas DSHS license</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/california/">California</a> and <a href="/permits/washington/">Washington</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

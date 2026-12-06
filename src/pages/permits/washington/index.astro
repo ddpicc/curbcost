@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Washington Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Washington sets no statewide food truck fee. Local health departments permit mobile units, and King County charges $630 to $1,260 a year by risk level.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Washington' },
+];
+
+const faqs = [
+  {
+    q: 'Does Washington issue a statewide food truck permit?',
+    a: 'No. Washington adopts the state Retail Food Code, but the local health jurisdiction permits and inspects the mobile food business. There is no statewide mobile food fee.',
+  },
+  {
+    q: 'How much is a King County mobile food permit?',
+    a: 'King County charges $630 a year for a Risk 1 mobile food unit, $1,008 for Risk 2, and $1,260 for Risk 3. Plan review is a separate fee, and the operating permit year runs from April 1 to March 31.',
+  },
+  {
+    q: 'How long does King County plan review take?',
+    a: 'King County says an initial plan review can take up to 8 to 10 weeks at current application volumes. The operating application and pre-operational inspection come after the plans are approved.',
+  },
+  {
+    q: 'Do I need a commissary in Washington?',
+    a: 'Yes. King County requires a signed Use of Commissary Agreement with an approved commissary kitchen, plus a Use of Restroom Agreement. Both are uploaded with the plan review application.',
+  },
+  {
+    q: 'I am permitted in another Washington county. Do I start over?',
+    a: 'You still need a King County permit, but you may skip the plan review fee by submitting the Mobile Approval by Reciprocity Checklist instead of a full plan review.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/washington/', image: '/og/washington.png', section: 'Washington permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="washington" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Washington"
+    title="Washington food truck permits: local health, local fees"
+    lede="Washington does not issue a statewide food truck permit. The local health jurisdiction permits the unit, and King County — the state’s largest — charges $630, $1,008, or $1,260 a year depending on risk. Plan review is separate, can take up to 8 to 10 weeks, and comes before the operating permit and the pre-operational inspection."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State food fee</dt><dd>None<small>Local health department</small></dd></dl>
+      <dl class="fact"><dt>King County, Risk 1</dt><dd>$630<small>Annual mobile food unit</small></dd></dl>
+      <dl class="fact"><dt>King County, Risk 3</dt><dd>$1,260<small>Annual, most complex menu</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>8–10 weeks<small>Up to, King County initial review</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits a Washington food truck</h2>
+      <p>Washington writes one Retail Food Code and hands enforcement to local health jurisdictions. That means the department that covers your base — not a state office — reviews your plans, inspects the unit, and sets the annual fee. King County, through Public Health – Seattle &amp; King County, is the largest of those departments and publishes both its process and its fee table.</p>
+      <p>“Mobile food business” is broad in King County: food carts, trailers, trucks, and food kiosks all fall under it. Owners must submit plans for review before construction, before a remodel, and before a change of ownership. A kiosk without permanent plumbing may need a variance, which is a separate conversation with the plans examiner.</p>
+      <p>Two fees are easy to confuse. Plan review is paid when you submit equipment floor plans, the equipment list, the menu, and the commissary paperwork. The operating permit fee is invoiced later, after plan review approval, and it is a separate charge.</p>
+      <p><SourceLink href="https://kingcounty.gov/en/dept/dph/certificates-permits-licenses/food-business-permits/mobile-food-business-permit" label="King County mobile food business permit" /></p>
+
+      <h2 id="costs">What King County charges</h2>
+      <p>The annual permit is priced by risk category, which reflects how complex the food operation is. A prepackaged or low-handling menu sits in Risk 1; a full cooking line sits in Risk 3. The county also publishes plan review fees by project type and a short list of add-on charges.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food unit permit, Risk 1</th>
+                <td data-label="Issued by">Public Health – Seattle &amp; King County</td>
+                <td data-label="Cost" class="num">$630</td>
+                <td data-label="Notes" class="note-cell">Annual. Lowest risk category.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food unit permit, Risk 2</th>
+                <td data-label="Issued by">Public Health – Seattle &amp; King County</td>
+                <td data-label="Cost" class="num">$1,008</td>
+                <td data-label="Notes" class="note-cell">Annual. Middle risk category.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food unit permit, Risk 3</th>
+                <td data-label="Issued by">Public Health – Seattle &amp; King County</td>
+                <td data-label="Cost" class="num">$1,260</td>
+                <td data-label="Notes" class="note-cell">Annual. Highest risk category.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review, new construction</th>
+                <td data-label="Issued by">Public Health – Seattle &amp; King County</td>
+                <td data-label="Cost" class="num">$1,008 base</td>
+                <td data-label="Notes" class="note-cell">Four-hour base fee, then $252 per hour after four hours.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review, changes to a mobile unit</th>
+                <td data-label="Issued by">Public Health – Seattle &amp; King County</td>
+                <td data-label="Cost" class="num">$504 base</td>
+                <td data-label="Notes" class="note-cell">Two-hour base fee, then $252 per hour after two hours.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Food worker card</th>
+                <td data-label="Issued by">Washington State Department of Health</td>
+                <td data-label="Cost" class="num">$10</td>
+                <td data-label="Notes" class="note-cell">King County fee schedule. Required for every employee.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>King County food fees through 2026 · read 2026-12-06</span>
+          <span>Plan review and operating fees are billed separately</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf" label="King County food establishment fee schedule" /></p>
+
+      <p>The permit year runs April 1 to March 31, and a first-year permit is prorated by start date: 100% before July 1, 75% before October 1, 50% before January 1, and 25% after that. Seasonal operators get a further discount based on how many months they actually run. Two smaller charges catch people out: a commissary change costs $25, and a late renewal adds 10% after 10 days, 20% after 31 days, and 30% after 60.</p>
+
+      <h2 id="steps">The King County sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Build final plans from the mobile plan guide</h3><p>The Mobile Food Unit Plan Review and Permitting Guide includes the checklist of what the plans must show. Start here, not with a builder’s sketch.</p></div></div>
+        <div class="step"><div><h3>Submit plan review in the Public Health Permit Center</h3><p>Upload the plans and the plan review application, plus a printed and signed Use of Commissary Agreement and Use of Restroom Agreement.</p></div></div>
+        <div class="step"><div><h3>Answer the reviewer and wait for approval</h3><p>Initial review can take up to 8 to 10 weeks at current volumes. When the plans are stamped, the examiner emails an approval letter.</p></div></div>
+        <div class="step"><div><h3>Apply to operate</h3><p>Submit the operating permit application using the approval letter. Processing takes several days; wait for the emailed invoice instead of filing twice.</p></div></div>
+        <div class="step"><div><h3>Pay the operating fee</h3><p>This is separate from the plan review fee. The invoice arrives by email after the application is processed.</p></div></div>
+        <div class="step"><div><h3>Schedule the pre-operational inspection</h3><p>Contact the plan reviewer at least one week ahead and submit the completed pre-operational checklist. The permit is issued after the inspection passes.</p></div></div>
+        <div class="step"><div><h3>Renew through the Permit Center</h3><p>Renewals run through the same portal. Ownership does not transfer: a new owner needs a new permit.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Washington checklist</h2>
+      <ul class="checklist">
+        <li>Final mobile food plans built from the county plan guide</li>
+        <li>Equipment list and menu</li>
+        <li>Use of Commissary Agreement, signed by an approved kitchen</li>
+        <li>Use of Restroom Agreement</li>
+        <li>Plan review approval letter</li>
+        <li>Completed pre-operational inspection checklist</li>
+        <li>Food Worker Card for every employee</li>
+        <li>Meat cutter license if you cut fresh beef, veal, lamb, or pork</li>
+        <li>MAST permit if you serve or supervise alcohol sales</li>
+        <li>Hand sink, warewashing, refrigeration, and potable water</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Washington business license and local business registration</li>
+      </ul>
+
+      <h2 id="rejected">Why Washington applications stall</h2>
+      <ul>
+        <li><strong>No commissary, or one that is not approved.</strong> King County publishes a search for approved commissary kitchens; use it before you sign a lease on a truck.</li>
+        <li><strong>The restroom agreement is missing.</strong> It is a separate document from the commissary agreement, and both are uploaded with the plan review application.</li>
+        <li><strong>The plans do not match the build.</strong> Review is against the stamped drawings. Changing equipment after approval means a plan revision.</li>
+        <li><strong>Opening before the pre-operational inspection.</strong> King County can close the business and charge fees, including 50% of the annual permit fee.</li>
+        <li><strong>Assuming a permit transfers with the truck.</strong> Operating permits are not transferable to new ownership.</li>
+        <li><strong>A kiosk without permanent plumbing.</strong> It may need a variance, which adds a step before plan approval.</li>
+        <li><strong>Renewing late.</strong> The late fee climbs from 10% to 30% of the annual permit, and a lapsed permit can require reinstatement at the full annual fee.</li>
+      </ul>
+
+      <h2 id="local">Where Washington differs by county</h2>
+      <p>Food permitting sits with local health jurisdictions, so the fee table above is King County’s, not the state’s. A truck based in Spokane, Tacoma, or Yakima pays whatever that department publishes, and the plan review queue is set locally too.</p>
+      <p>Cross-county work has one useful shortcut. If the unit is already permitted in another Washington county, King County will accept a Mobile Approval by Reciprocity Checklist and skip the plan review fee. You still apply for, pay for, and pass inspection under a King County operating permit.</p>
+      <p>City rules sit on top of the health permit. Seattle regulates outdoor dining and street use separately from food safety, and event organizers often ask for the health permit, the business license, and fire approval before they will book a truck.</p>
+
+      <div class="note mt-3">
+        <p><strong>Timing note:</strong> plan review is the long pole in King County, not the fee. If you want to serve by summer, the drawings need to be in during late winter.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/california/">California permits</a></li>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/permits/florida/">Florida MFDV license</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/california/">California</a> and <a href="/permits/illinois/">Illinois</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>
