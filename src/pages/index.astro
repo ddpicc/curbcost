@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CostCalculator from '../components/CostCalculator.astro';
 import FAQ from '../components/FAQ.astro';
 import { organizationLd, websiteLd, webApplicationLd, faqLd } from '../lib/seo';
-import { SITE } from '../lib/site';
 import { homeFigures } from '../lib/costModel';
-import { usd, usdRange } from '../lib/format';
+import { usd, usdRange, formatDate } from '../lib/format';
+import { permitStats } from '../lib/permitFees';
 
 // Every amount on this page comes from homeFigures, which runs the same
 // computeNumbers() call as the calculator. Do not add a hard-coded price here:
@@ -87,8 +87,8 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
           <a class="btn btn--ghost" href="/food-truck-startup-cost/">See the full breakdown</a>
         </div>
         <p class="hero__meta">
-          <span>Updated December 3, 2026</span>
-          <span>6 state fee schedules verified</span>
+          {permitStats.lastVerified && <span>Updated {formatDate(permitStats.lastVerified)}</span>}
+          <span>{permitStats.verified} state fee schedules verified</span>
           <span>No trackers, no uploads</span>
         </p>
       </div>
@@ -303,5 +303,5 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
 
   <FAQ items={faqs} />
 
-  <p class="sr-only">Site updated {SITE.lastUpdated}.</p>
+  {permitStats.lastVerified && <p class="sr-only">Site updated {permitStats.lastVerified}.</p>}
 </BaseLayout>

@@ -274,6 +274,21 @@ for (const line of csvRows) {
 }
 pass(`CSV integrity: ${csvRows.length} rows, ${verifiedRows} verified, all sourced`);
 
+// The homepage states how many state fee schedules are verified. That sentence
+// must come from permitStats, never a hard-coded number, so it cannot drift as
+// rows are verified. Compare what shipped against the CSV.
+const homeVerified = home.match(/([\d,]+)\s+state fee schedules verified/);
+if (!homeVerified) {
+  fail('Homepage is missing the "state fee schedules verified" count');
+} else {
+  const shown = Number(homeVerified[1].replaceAll(',', ''));
+  if (shown !== verifiedRows) {
+    fail(`Homepage says ${shown} state fee schedules verified but the CSV has ${verifiedRows} verified rows`);
+  } else {
+    pass(`Homepage verified count matches the CSV (${verifiedRows})`);
+  }
+}
+
 console.log('\nBuild verification');
 console.log('==================');
 for (const note of notes) console.log(`  ✓ ${note}`);
