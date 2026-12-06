@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Pennsylvania Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Pennsylvania charges $241 for a new mobile food facility license, or $103 for owner-operated units under 50 seats. The annual renewal is $82.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Pennsylvania' },
+];
+
+const faqs = [
+  {
+    q: 'Does Pennsylvania license food trucks at the state level?',
+    a: 'Yes, outside seven counties. The Department of Agriculture issues a Retail Food Facility License that covers mobile food facilities. Allegheny, Bucks, Chester, Delaware, Erie, Montgomery, and Philadelphia counties run their own health departments and license mobile units themselves.',
+  },
+  {
+    q: 'Do I pay $103 or $241 for a Pennsylvania food truck license?',
+    a: 'The $103 rate applies only to a new mobile food facility with fewer than 50 seats that is also owner operated. Every other new mobile unit pays $241. Ask the department to confirm which line your application falls on before you send a check.',
+  },
+  {
+    q: 'Does Pennsylvania charge for plan review?',
+    a: 'The Department of Agriculture states there is no fee for the plan review application process. The license fee is collected after an inspector completes a compliant on-site inspection of the unit.',
+  },
+  {
+    q: 'How long does a Pennsylvania food truck license take?',
+    a: 'Applications and plans must be submitted at least 60 days before you plan to sell food. The department says it reviews plans and notifies the applicant of approval or disapproval within 15 business days, then schedules the inspection.',
+  },
+  {
+    q: 'Do I need a commissary in Pennsylvania?',
+    a: 'A commissary may be required for storage, ware-washing, or food preparation. Where one is used, the mobile unit returns daily to clean, discharge wastewater, refill water and ice, and store food. A personal-use kitchen does not qualify.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/pennsylvania/', image: '/og/pennsylvania.png', section: 'Pennsylvania permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="pennsylvania" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Pennsylvania"
+    title="Pennsylvania food truck licenses: one state fee, seven county exceptions"
+    lede="Pennsylvania licenses mobile food facilities through the Department of Agriculture, and the fee is published: $241 for a new mobile unit, or $103 if it has fewer than 50 seats and the owner operates it. Seven counties run their own health departments and license food trucks instead, with their own fees and no reciprocity."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>New mobile license</dt><dd>$241<small>One-time, PDA-licensed counties</small></dd></dl>
+      <dl class="fact"><dt>Owner-operated rate</dt><dd>$103<small>Under 50 seats and owner operated</small></dd></dl>
+      <dl class="fact"><dt>Annual renewal</dt><dd>$82<small>Notice sent 45 days ahead</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>15 business days<small>PDA review, no plan review fee</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Pennsylvania food truck</h2>
+      <p>Pennsylvania is one of the easier states to price because the state publishes the number. The Department of Agriculture, through its Bureau of Food Safety and Laboratory Services, issues a Retail Food Facility License, and that license covers mobile food facilities: food trucks, stick stands, carts, and similar structures that are mobile by design.</p>
+      <p>The exception is geographic. Seven counties — Allegheny, Bucks, Chester, Delaware, Erie, Montgomery, and Philadelphia — operate their own county health departments. If your unit is licensed in one of them, you deal with the county, not the state, and you pay whatever that county charges.</p>
+      <p>The two systems do not recognize each other. A license from the Department of Agriculture is not a license in Philadelphia, and a Philadelphia license is not a license in the rest of the state. Plan your base accordingly, because the county you license in decides who inspects you, what you pay, and how you renew.</p>
+      <p><SourceLink href="https://www.pa.gov/agencies/pda/food/food-safety/retail-food/retail-food-facilities-and-restaurants" label="PDA retail food facilities and restaurants" /> · <SourceLink href="https://www.pa.gov/agencies/pda/food/food-safety/retail-food/fairs-and-other-temporary-events" label="PDA mobile food facilities and temporary events" /></p>
+
+      <h2 id="costs">What the license costs</h2>
+      <p>The published fee table separates mobile units from restaurants, which is why a food truck can price itself before it calls anyone. A new mobile food facility is $241. The reduced $103 line is narrow: the unit must have fewer than 50 seats and be owner operated. Both conditions, not either one.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">New mobile food facility license</th>
+                <td data-label="Issued by">PA Department of Agriculture</td>
+                <td data-label="Cost" class="num">$241</td>
+                <td data-label="Notes" class="note-cell">One-time. The standard rate for a new food truck, cart, or stick stand.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">New mobile, under 50 seats and owner operated</th>
+                <td data-label="Issued by">PA Department of Agriculture</td>
+                <td data-label="Cost" class="num">$103</td>
+                <td data-label="Notes" class="note-cell">Both conditions apply. A leased or corporate operation pays $241.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Annual renewal</th>
+                <td data-label="Issued by">PA Department of Agriculture</td>
+                <td data-label="Cost" class="num">$82</td>
+                <td data-label="Notes" class="note-cell">Renewal is cheaper than the first year. Notice arrives about 45 days before expiry.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Issued by">PA Department of Agriculture</td>
+                <td data-label="Cost" class="num">No fee</td>
+                <td data-label="Notes" class="note-cell">The department states there is no fee for the plan review application process.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">License in a county health department</th>
+                <td data-label="Issued by">County health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Allegheny, Bucks, Chester, Delaware, Erie, Montgomery, Philadelphia set their own fees.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>PDA fee table · read 2026-12-06</span>
+          <span>County health departments price separately</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.pa.gov/agencies/pda/food/food-safety/retail-food/fairs-and-other-temporary-events" label="PDA mobile food facility fee table" /></p>
+
+      <p>Read the table as a budget, not a quote. The license covers the year, and renewal at $82 is the number that repeats. What the table does not include is the commissary — a private agreement, not a government fee — or any local business license your municipality requires.</p>
+      <p>If you plan to work festivals, note that a temporary event license is a separate product from the annual mobile food facility license. A temporary event license is tied to a specific event and lasts no more than 14 days. It does not replace the annual license for a truck that operates all year.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The department publishes the order, and the first date is the one that catches people: all material must be submitted at least 60 days before you prepare or sell food.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Confirm the state is your licensor</h3><p>Check whether your base sits in Allegheny, Bucks, Chester, Delaware, Erie, Montgomery, or Philadelphia County. If it does, apply to the county health department instead.</p></div></div>
+        <div class="step"><div><h3>Submit the mobile food facility packet</h3><p>Use the Application Packet for Mobile Food Facilities, not the restaurant packet. Email is the department's preferred method for plan review submission.</p></div></div>
+        <div class="step"><div><h3>Wait for plan review</h3><p>The department reviews the plans and notifies you of approval or disapproval within 15 business days. There is no plan review fee. Incomplete packets delay or sink the review.</p></div></div>
+        <div class="step"><div><h3>Schedule the on-site inspection</h3><p>After approval, an inspector schedules an inspection of the mobile unit. The unit is checked against what you submitted.</p></div></div>
+        <div class="step"><div><h3>Pay the license fee and collect the license</h3><p>The fee is collected after a compliant inspection, and the license is issued then. Do not send money with the application packet.</p></div></div>
+        <div class="step"><div><h3>Renew annually</h3><p>Renewal happens yearly, with notice about 45 days before the expiration date. Renewals can be processed online with a business account.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Pennsylvania checklist</h2>
+      <ul class="checklist">
+        <li>Mobile food facility application packet</li>
+        <li>Menu, limited to what the unit can prepare and hold</li>
+        <li>Unit plans or drawings with equipment identified</li>
+        <li>Commissary agreement, if a commissary is used</li>
+        <li>Fresh water tank and wastewater tank sized to the operation</li>
+        <li>Hand sink, warewashing, refrigeration, and hot holding</li>
+        <li>Equipment that can be cleaned and sanitized</li>
+        <li>Proof the unit can move to fill water and dump wastewater</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Municipal business license, where required</li>
+      </ul>
+
+      <h2 id="rejected">Why Pennsylvania applications stall</h2>
+      <ul>
+        <li><strong>Applying to the wrong agency.</strong> The seven county health departments license independently. A state packet sent from Philadelphia is a wasted 60-day cycle.</li>
+        <li><strong>Submitting inside the 60-day window.</strong> The department asks for all material at least 60 days before food is prepared or sold. Later than that puts your opening date at risk.</li>
+        <li><strong>Claiming the $103 rate without meeting both conditions.</strong> Under 50 seats and owner operated. A leased operation or a corporate entity pays $241.</li>
+        <li><strong>A commissary that is a home kitchen.</strong> The department is explicit that a commissary may not be a personal-use kitchen and must be separated from private residential areas.</li>
+        <li><strong>A unit that cannot service its tanks.</strong> Mobile units must be able to move location to fill water tanks and dump wastewater tanks.</li>
+        <li><strong>Opening before the inspection.</strong> The license is issued after a compliant inspection, not when the packet is mailed.</li>
+        <li><strong>Assuming the license transfers.</strong> Licenses are non-transferable to another proprietor, facility, or location.</li>
+      </ul>
+
+      <h2 id="local">The seven counties that license their own trucks</h2>
+      <p>Allegheny, Bucks, Chester, Delaware, Erie, Montgomery, and Philadelphia counties each run a health department that licenses and inspects retail food facilities, mobile units included. Their fees are set locally and are not published in the Department of Agriculture table, so the state numbers in this guide do not apply to a truck based in one of them.</p>
+      <p>There is no reciprocity between the local health departments or between a county and the state. A truck licensed in Montgomery County is not licensed to operate in the PDA jurisdiction, and the reverse is also true. If you plan to serve across that line, ask both agencies what they require before you book events.</p>
+      <p>Outside those seven counties, the Department of Agriculture is the licensor for the whole state, which is why a truck can be based in one county and serve another without a second state license. Municipal business licenses, zoning, and parking rules still sit on top of the health license and are set city by city.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a first-year Pennsylvania truck pays the license fee once, but the 60-day plan review window is the real cost. Build the review and inspection into your opening date, not into the week before you launch.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>The seven counties</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/ohio/">Ohio permits</a></li>
+          <li><a href="/permits/michigan/">Michigan permits</a></li>
+          <li><a href="/permits/new-york/">New York permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/ohio/">Ohio</a> and <a href="/permits/michigan/">Michigan</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

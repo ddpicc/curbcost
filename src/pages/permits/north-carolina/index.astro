@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'North Carolina Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'North Carolina counties issue the food truck permit, but state law sets the $120 annual fee, with a $25 late fee and county plan review up to $250.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'North Carolina' },
+];
+
+const faqs = [
+  {
+    q: 'Who issues a North Carolina food truck permit?',
+    a: 'The county health department where the mobile unit’s base of operation is located. The county inspects the unit, reviews the plans, and issues the permit, but the annual permit fee itself is set by state law.',
+  },
+  {
+    q: 'How much is a North Carolina food truck permit?',
+    a: 'The annual permit fee is $120, set by G.S. 130A-248 and collected with the county permit. A county may also charge plan review, up to $250.',
+  },
+  {
+    q: 'What happens if I pay late in North Carolina?',
+    a: 'A $25 late fee applies after 45 days. Reinstating a lapsed permit costs $150. Both are set in the same statute as the annual fee.',
+  },
+  {
+    q: 'Can one North Carolina permit cover several counties?',
+    a: 'The permit is issued for the base of operation, so start with the county where the unit is based. If you plan to serve in other counties, ask each health department what it requires before you book the event.',
+  },
+  {
+    q: 'Does North Carolina require a commissary?',
+    a: 'Ask your county health department what it requires for your menu and unit. Commissary and servicing arrangements, plan review, and the pre-opening inspection are all handled at the county level, and the answers differ by department.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/north-carolina/', image: '/og/north-carolina.png', section: 'North Carolina permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="north-carolina" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · North Carolina"
+    title="North Carolina food truck permits: the county issues, the state prices"
+    lede="North Carolina splits the food truck permit in an unusual way. The county health department inspects the unit and issues the permit, but the annual fee is written into state law: $120, collected with the county permit. A county can add plan review of up to $250, and late payment brings a $25 fee after 45 days."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Issued by</dt><dd>County<small>Health department for the base</small></dd></dl>
+      <dl class="fact"><dt>Annual fee</dt><dd>$120<small>Set by G.S. 130A-248</small></dd></dl>
+      <dl class="fact"><dt>Late fee</dt><dd>$25<small>After 45 days</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>Up to $250<small>Where the county charges it</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">One permit, two levels of government</h2>
+      <p>In most states either the state or the county owns the food truck permit. North Carolina does something more precise: the county owns the inspection and the paperwork, and the state owns the price. The permit is issued by the county health department where the mobile unit's base of operation is located, and the annual fee is set by statute, G.S. 130A-248, then collected with the county permit.</p>
+      <p>That structure answers the first budgeting question before you call anyone. The $120 is not a county's guess or a negotiated number; it is the same statutory fee across North Carolina. What the county controls is everything around it: whether it charges for plan review, what the review requires, when the inspection happens, and what the unit has to show.</p>
+      <p>The county can charge plan review on top, up to $250. Some do, some do not, and the amount within that cap is set locally. Ask the department for its fee schedule before you submit, and ask specifically whether the plan review charge applies to a mobile unit or only to fixed facilities.</p>
+      <p><SourceLink href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-248.html" label="G.S. 130A-248, permit fees" /> · <SourceLink href="https://www.dph.ncdhhs.gov" label="NC Division of Public Health" /></p>
+
+      <h2 id="costs">What a North Carolina permit costs</h2>
+      <p>The fee structure is short enough to plan against: one annual permit fee, an optional plan review charge, and two penalties that only appear if the permit lapses or the renewal runs late.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Set by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Annual food truck permit</th>
+                <td data-label="Set by">State statute, collected by the county</td>
+                <td data-label="Cost" class="num">$120</td>
+                <td data-label="Notes" class="note-cell">G.S. 130A-248. The county issues the permit and collects the fee with it.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Set by">County health department</td>
+                <td data-label="Cost" class="num">Up to $250</td>
+                <td data-label="Notes" class="note-cell">Charged at the county's discretion, within the statutory cap.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Late fee</th>
+                <td data-label="Set by">State statute</td>
+                <td data-label="Cost" class="num">$25</td>
+                <td data-label="Notes" class="note-cell">Applies after 45 days.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Reinstatement</th>
+                <td data-label="Set by">State statute</td>
+                <td data-label="Cost" class="num">$150</td>
+                <td data-label="Notes" class="note-cell">For a lapsed permit. More than the permit itself.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary or servicing kitchen</th>
+                <td data-label="Set by">Private agreement</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Not a government fee. Confirm the arrangement your county requires.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Statutory fees · read 2026-12-06</span>
+          <span>County plan review and inspection are set locally</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_130A/GS_130A-248.html" label="G.S. 130A-248 annual permit fee" /></p>
+
+      <p>Compare the penalties with the fee. Letting a permit lapse costs $150 to reinstate, which is more than the $120 annual permit. Paying 46 days late costs $25. Neither is a budget line you plan for, and both are avoidable by renewing on the county's schedule rather than yours.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Start with the county, because the county is the agency that will actually inspect the truck. The state fee rides along with the county permit, so there is no separate state application to file.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Identify the county of your base of operation</h3><p>The permit follows the base, not the route. Confirm the county health department that covers the commissary or parking address where the unit lives.</p></div></div>
+        <div class="step"><div><h3>Ask for the mobile food unit packet and fee schedule</h3><p>Request the mobile packet specifically. Ask whether the county charges plan review, and how much within the $250 cap.</p></div></div>
+        <div class="step"><div><h3>Submit plans and the application</h3><p>Counties that review plans want the unit layout, equipment, and water and wastewater capacity. Confirm the format before you print drawings.</p></div></div>
+        <div class="step"><div><h3>Schedule the inspection</h3><p>The county inspects the unit and its servicing arrangements. Ask how far ahead inspections are booked so the date lands before your first event.</p></div></div>
+        <div class="step"><div><h3>Pay the $120 with the county permit</h3><p>The statutory fee is collected with the permit. Keep the receipt with the unit's paperwork.</p></div></div>
+        <div class="step"><div><h3>Renew on the county cycle</h3><p>Renewal is annual. If it slips past 45 days, the $25 late fee applies, and a lapsed permit costs $150 to reinstate.</p></div></div>
+      </div>
+
+      <h2 id="checklist">North Carolina checklist</h2>
+      <ul class="checklist">
+        <li>Mobile food unit application from the county</li>
+        <li>Menu for the foods prepared on board</li>
+        <li>Unit layout and equipment list</li>
+        <li>Fresh water and wastewater capacity</li>
+        <li>Hand sink and warewashing arrangement</li>
+        <li>Refrigeration and hot holding with thermometers</li>
+        <li>Servicing or commissary arrangement the county requires</li>
+        <li>Any manager certification your county asks for</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Local business license, where required</li>
+      </ul>
+
+      <h2 id="rejected">Why North Carolina applications stall</h2>
+      <ul>
+        <li><strong>Applying to the wrong county.</strong> The permit belongs to the county where the base of operation sits. A truck based in one county and inspected in another starts over.</li>
+        <li><strong>Assuming the fee is negotiated.</strong> The $120 is statutory. If a quoted number is higher, the difference is plan review or another local charge — ask which line it is.</li>
+        <li><strong>Missing the plan review question.</strong> A county that charges up to $250 for plan review changes the first-year cost. Ask before you budget.</li>
+        <li><strong>Letting the permit lapse.</strong> Reinstatement is $150, and operating without a valid permit puts the business at risk.</li>
+        <li><strong>Paying late.</strong> The $25 late fee starts after 45 days.</li>
+        <li><strong>Serving in another county without asking.</strong> The permit is issued for the base. Other counties may have their own requirements.</li>
+        <li><strong>Booking events before the inspection is scheduled.</strong> Counties do not publish a standard turnaround, so ask for the current queue.</li>
+      </ul>
+
+      <h2 id="local">Where North Carolina counties differ</h2>
+      <p>The state fee is uniform; the county layer is not. Plan review is the clearest split, because a county can charge up to $250 and some charge nothing for a mobile unit. The inspection schedule is the second: counties run their own queues, and no statewide turnaround is published.</p>
+      <p>Servicing arrangements are the third. Whether a unit must report to a commissary, how often, and what the agreement has to say are county decisions. A commissary that satisfies one department may not satisfy the next, so get the requirement in writing before you sign a kitchen lease.</p>
+      <p>Ask three questions of any North Carolina county before you pay: does it charge plan review for a mobile unit, what does it want in the servicing agreement, and how far out is the inspection calendar? The answers decide both your first-year cost and your opening date.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> the permit is $120, but plan review up to $250 and the commissary retainer usually cost more in year one. Price the county's plan review before you price the truck build.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Two levels</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/georgia/">Georgia permits</a></li>
+          <li><a href="/permits/pennsylvania/">Pennsylvania permits</a></li>
+          <li><a href="/permits/florida/">Florida MFDV license</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/georgia/">Georgia</a> and <a href="/permits/pennsylvania/">Pennsylvania</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

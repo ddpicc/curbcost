@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Michigan Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Michigan licenses food trucks as transitory food units: $159 a year, plus $197 first-year plan review and $90 inspections. The license year starts May 1.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Michigan' },
+];
+
+const faqs = [
+  {
+    q: 'What license does a Michigan food truck need?',
+    a: 'A food truck or trailer is licensed as a Transitory Food Unit, or TFU. The TFU is a temporary food establishment that can operate statewide without the 14-day limit, or a mobile food establishment that is not required to return to a commissary.',
+  },
+  {
+    q: 'How much does a Michigan food truck license cost?',
+    a: 'MDARD prices the TFU license at $159 a year. The first year adds a $197 plan review and a $90 paid inspection, and later years require two $90 paid inspections. If your local health department licenses the unit instead, that department sets the fee.',
+  },
+  {
+    q: 'Do I apply to MDARD or my local health department?',
+    a: 'It depends on where you first operate. If the first operating location is a state or county fair, apply to MDARD. Otherwise, contact the local health department for that location.',
+  },
+  {
+    q: 'Does a Michigan food truck need a commissary?',
+    a: 'A TFU is defined as a mobile food establishment that is not required to return to a commissary, so the daily-return rule does not apply to it. Confirm with your licensing agency what servicing and warewashing arrangements it expects for your menu.',
+  },
+  {
+    q: 'When does a Michigan food license expire?',
+    a: 'The food license year runs from May 1 to April 30. Applications for new establishments or a change of ownership must be submitted 30 days before the planned opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/michigan/', image: '/og/michigan.png', section: 'Michigan permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="michigan" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Michigan"
+    title="Michigan food truck licenses: the transitory food unit"
+    lede="Michigan does not license food trucks as restaurants on wheels. A truck or trailer is a Transitory Food Unit, a category built for units that move and do not report to a commissary every day. MDARD prices the license at $159 a year, with $197 plan review and $90 paid inspections on top, and the license year runs May 1 to April 30."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>TFU license</dt><dd>$159<small>Annual, MDARD fee schedule</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$197<small>First year only</small></dd></dl>
+      <dl class="fact"><dt>Paid inspection</dt><dd>$90<small>Each inspection, state-licensed units</small></dd></dl>
+      <dl class="fact"><dt>License year</dt><dd>May 1–April 30<small>Apply 30 days before opening</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">What Michigan calls a food truck</h2>
+      <p>Michigan's food licensing separates two ideas that other states blur. A food establishment is licensed by the Michigan Department of Agriculture and Rural Development. Food service — the hot-food, seated-restaurant side — is licensed by the local health department. A food truck lands in the first bucket through a category called the Transitory Food Unit.</p>
+      <p>The department defines a TFU as a temporary food establishment licensed to operate throughout the state without the 14-day limit, or a mobile food establishment that is not required to return to a commissary. That second clause is the one that matters for a truck: the TFU category exists for units that carry their own water, wastewater, and warewashing rather than reporting to a commissary kitchen every day.</p>
+      <p>Michigan also licenses a separate Mobile Food Establishment for grocery-style sales from a vehicle, where the unit returns to a commissary at least every 24 hours. That is a different product from a hot-food truck and is priced differently. If you are cooking and selling from the window, the TFU is the category you want to discuss.</p>
+      <p><SourceLink href="https://www.michigan.gov/mdard/licensing/food/food-establishment-license/fees-and-schedule" label="MDARD food establishment fees and schedule" /></p>
+
+      <h2 id="costs">What the TFU costs</h2>
+      <p>MDARD publishes the fee schedule by license type, which makes the first year easy to add up. The license is annual. Plan review is a one-time charge in the first year. Paid inspections recur, and the department says later years require two of them.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Transitory Food Unit license</th>
+                <td data-label="Issued by">MDARD</td>
+                <td data-label="Cost" class="num">$159</td>
+                <td data-label="Notes" class="note-cell">Annual. The license year runs May 1 to April 30.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Issued by">MDARD</td>
+                <td data-label="Cost" class="num">$197</td>
+                <td data-label="Notes" class="note-cell">First year only. The unit is reviewed before it operates.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Paid inspection</th>
+                <td data-label="Issued by">MDARD</td>
+                <td data-label="Cost" class="num">$90</td>
+                <td data-label="Notes" class="note-cell">One in the first year; two per year after that.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">License from a local health department</th>
+                <td data-label="Issued by">Local health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Food service licenses are set by the local department. Ask for its schedule.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>MDARD fee schedule · read 2026-12-06</span>
+          <span>All food licensing fees are non-refundable</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.michigan.gov/mdard/licensing/food/food-establishment-license/fees-and-schedule" label="MDARD TFU license fees" /></p>
+
+      <p>Add the first year up before you decide it is cheap: $159 for the license, $197 for plan review, and $90 for the first paid inspection is the real opening bill from MDARD. From the second year the pattern settles into the annual license plus two $90 inspections. All of these fees are non-refundable by statute.</p>
+
+      <h2 id="steps">Who you apply to, and in what order</h2>
+      <p>The decision point is the first place you operate, not where you live. MDARD says that if the first operating location is a state or county fair, you contact MDARD; otherwise you contact the local health department for that location.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Decide which agency licenses you</h3><p>State or county fair first? MDARD. Anywhere else? The local health department for that location. Confirm before you submit anything.</p></div></div>
+        <div class="step"><div><h3>Submit the application and plan review</h3><p>New establishments and changes of ownership apply at least 30 days before the planned opening date. Plan review is part of the first year.</p></div></div>
+        <div class="step"><div><h3>Pass plan review</h3><p>The review produces the standard operating procedures the unit must carry. Equipment and layout are checked before the license is issued.</p></div></div>
+        <div class="step"><div><h3>Pay the license fee and the first inspection</h3><p>Fees are non-refundable once paid, so settle the licensing agency question first.</p></div></div>
+        <div class="step"><div><h3>Notify MDARD of each location, in writing</h3><p>If MDARD licenses the TFU, the holder must notify the department in writing of each location where food will be served, with the dates and hours, before serving there.</p></div></div>
+        <div class="step"><div><h3>Carry the paperwork on the unit</h3><p>The vehicle must have the food establishment license, the associated sticker, and the standard operating procedures from the approved plan review on hand.</p></div></div>
+        <div class="step"><div><h3>Renew into the next license year</h3><p>The year ends April 30. Renewal keeps the same unit licensed; a new owner needs a new license.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Michigan checklist</h2>
+      <ul class="checklist">
+        <li>Food establishment license application</li>
+        <li>Plan review packet for the unit</li>
+        <li>Menu for the foods actually prepared on board</li>
+        <li>Equipment layout and equipment list</li>
+        <li>Fresh water and wastewater capacity for the menu</li>
+        <li>Hand sink and warewashing arrangement</li>
+        <li>Refrigeration and hot holding with thermometers</li>
+        <li>Standard operating procedures from plan review</li>
+        <li>License and sticker carried on the vehicle</li>
+        <li>Written notice to MDARD for each location, where MDARD licenses the unit</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Local business license, where required</li>
+      </ul>
+
+      <h2 id="rejected">Why Michigan applications stall</h2>
+      <ul>
+        <li><strong>Applying to the wrong agency.</strong> The fair rule decides whether MDARD or the local health department licenses you. Guess wrong and the packet starts over.</li>
+        <li><strong>Confusing the two mobile categories.</strong> The grocery-style Mobile Food Establishment that reports to a commissary every 24 hours is not the hot-food TFU. Choosing the wrong one changes the requirements.</li>
+        <li><strong>Filing inside 30 days of opening.</strong> Applications are due at least 30 days before the planned opening date.</li>
+        <li><strong>No plan review.</strong> A first-year TFU needs plan review, and the approved procedures have to travel with the unit.</li>
+        <li><strong>Serving at a new location without notice.</strong> An MDARD-licensed TFU must notify the department in writing of each location, with dates and hours, before serving.</li>
+        <li><strong>Buying a licensed truck and assuming the license follows.</strong> Food establishment licenses are not transferable to new owners or new locations, and a new owner must apply, be inspected, and go through plan review where it applies.</li>
+        <li><strong>Missing the license year.</strong> The year runs May 1 to April 30, not from your opening date.</li>
+      </ul>
+
+      <h2 id="local">Where Michigan differs by location</h2>
+      <p>Michigan is a split state. MDARD licenses food establishments, including TFUs, but food service licenses are determined by the local health department. A truck that sells only packaged food and a truck that cooks a full menu can end up in different systems with different fees, so the first question to ask is which license the local department thinks your operation needs.</p>
+      <p>The TFU's statewide feature is the practical advantage. The category is licensed to operate throughout Michigan without the 14-day limit that applies to a temporary food establishment, which is why a truck can follow a circuit of fairs, festivals, and regular stops without buying a new temporary permit for each one. That flexibility is what the $159 license buys; the $90 inspections are the price of keeping it.</p>
+      <p>City and county rules still sit underneath. Business licenses, zoning, and where a truck may park are set locally and are not part of the MDARD license.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> the first Michigan year carries three MDARD charges — $159 license, $197 plan review, and a $90 inspection — before you cook anything. From year two it is the $159 license plus two $90 inspections.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>The TFU</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Local differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/pennsylvania/">Pennsylvania permits</a></li>
+          <li><a href="/permits/ohio/">Ohio permits</a></li>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/pennsylvania/">Pennsylvania</a> and <a href="/permits/ohio/">Ohio</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

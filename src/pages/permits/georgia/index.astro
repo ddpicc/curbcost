@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Georgia Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Georgia sets no statewide food truck fee. The county board of health where the unit is based sets the price, and other counties must authorize the truck.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Georgia' },
+];
+
+const faqs = [
+  {
+    q: 'Does Georgia have a statewide food truck permit fee?',
+    a: 'No. Georgia sets no state fee for a mobile food unit. The county board of health where the unit’s base of operation is located issues the permit, and that county sets the amount and the renewal.',
+  },
+  {
+    q: 'What is a base of operation in Georgia?',
+    a: 'It is the single permitted location a mobile unit operates from. Georgia requires each mobile unit to work from one base of operation under the active managerial control of one permit holder. Two permit holders cannot share a base.',
+  },
+  {
+    q: 'Can I serve in more than one Georgia county?',
+    a: 'The permit comes from the county of origin, and another county can require authorization before you vend there. That county may charge an administrative fee capped at its cost. Ask each county before you book an event.',
+  },
+  {
+    q: 'What documents does a Georgia mobile food unit application require?',
+    a: 'A menu, at least two photographs of the unit, a detailed drawing with equipment labeled, manufacturer specification sheets, notarized residency verification, proof of compliance with zoning and fire, a location form, a toilet use agreement, and a property use agreement.',
+  },
+  {
+    q: 'Do I have to tell Georgia when my vending location changes?',
+    a: 'Yes. The application requires you to notify the health department of jurisdiction at least 7 days before any change in vending locations.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/georgia/', image: '/og/georgia.png', section: 'Georgia permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="georgia" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Georgia"
+    title="Georgia food truck permits: the county of origin decides"
+    lede="Georgia has no state food truck fee and no state permit. The county board of health where the unit's base of operation sits issues the permit, sets the price, and inspects the truck under the state food service rules. Serving another county takes an authorization from that county, which may charge a fee capped at its cost."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>County board of health</small></dd></dl>
+      <dl class="fact"><dt>County permit</dt><dd>Varies<small>Set by the county of origin</small></dd></dl>
+      <dl class="fact"><dt>Base of operation</dt><dd>One per unit<small>Under one permit holder</small></dd></dl>
+      <dl class="fact"><dt>Location change</dt><dd>7 days<small>Notice before moving</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">What Georgia permits</h2>
+      <p>Georgia regulates food service through Chapter 511-6-1 of the state rules, which the Department of Public Health revised in February 2025 to adopt the 2022 FDA Food Code. The state writes the code and the mobile food unit application; the county health department does the permitting and the inspecting.</p>
+      <p>The mobile food unit permit is issued by the local health authority — the county health department — where the unit's base of operation is located. The state application is explicit that the permit belongs to that county, not to the state and not to wherever the truck happens to sell.</p>
+      <p>Georgia's definition of a mobile food unit comes with a condition that shapes everything else: the unit must operate from a single base of operation under the active managerial control of one permit holder. A unit may not share a base with, or operate from a base owned or controlled by, a different permit holder. The unit and its base must be held under the same ownership and managerial authority.</p>
+      <p>The menu is tied to the base, too. Everything the truck prepares and serves must appear on the menu submitted with the base of operation's plans. You cannot add an item at the window that the base was never approved to support.</p>
+      <p><SourceLink href="https://dph.georgia.gov/document/document/dph-mobile-food-unit-permit-application-pdf/download" label="Georgia mobile food unit permit application" /> · <SourceLink href="https://dph.georgia.gov/environmental-health/food-service" label="Georgia DPH food service" /></p>
+
+      <h2 id="costs">What it costs, and why there is no number</h2>
+      <p>Georgia publishes no statewide mobile food unit fee, and a single figure would mislead. The permit is priced by the county board of health, which sets its own amount and its own renewal. What the state does publish is the structure: one permit per unit, one base of operation, and an authorization for each additional county where you vend.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food unit permit</th>
+                <td data-label="Issued by">County board of health</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Issued by the county where the base of operation is located. Amount set locally.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Base of operation permit</th>
+                <td data-label="Issued by">County board of health</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">The base is permitted as a food service establishment in its own right.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Issued by">County board of health</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Some counties charge it, some fold it into the permit. Ask before you submit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Authorization in another county</th>
+                <td data-label="Issued by">That county's health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">A county may charge an administrative fee capped at its cost.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary or base kitchen</th>
+                <td data-label="Issued by">Private agreement</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Not a government fee. The base has to hold a food service permit.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>No Georgia statewide fee schedule exists</span>
+          <span>Read the county's own application for the amount</span>
+        </div>
+      </div>
+
+      <p>To get the number, call the county health department that covers your base and ask for the mobile food unit packet. Ask two questions in the same call: what the permit costs for a unit with your menu, and whether the county charges plan review separately. Those two answers are your county-level budget.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Georgia's application is detailed, and most of the work happens before the county sees the truck. A separate application is required for each mobile unit.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Secure the base of operation first</h3><p>The base must be a permitted food service establishment under your ownership and managerial control. The unit cannot share a base with another permit holder.</p></div></div>
+        <div class="step"><div><h3>Confirm the menu against the base plans</h3><p>Every food the unit prepares or serves must be on the menu submitted with the base's plans. Adding items later means revising the base paperwork.</p></div></div>
+        <div class="step"><div><h3>Assemble the unit documents</h3><p>Photographs, a labeled drawing, equipment specification sheets, and the water, wastewater, and sink details the form asks for.</p></div></div>
+        <div class="step"><div><h3>File with the county of origin</h3><p>Submit to the local health authority where the base is located. The county reviews, inspects, and issues the mobile food unit permit.</p></div></div>
+        <div class="step"><div><h3>Register the business</h3><p>The application states that all food vendors must be registered with the city or county business license office.</p></div></div>
+        <div class="step"><div><h3>Notify before each location change</h3><p>The health department of jurisdiction must be told at least 7 days before a change in vending locations.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Georgia checklist</h2>
+      <ul class="checklist">
+        <li>Menu for everything the unit prepares and serves</li>
+        <li>At least two photographs: exterior and interior</li>
+        <li>Detailed drawing with all equipment labeled</li>
+        <li>Manufacturer specification sheets for all equipment</li>
+        <li>Original notarized verification of residency</li>
+        <li>Proof of compliance with zoning, fire, and other agencies</li>
+        <li>Mobile food unit location form</li>
+        <li>Toilet use agreement</li>
+        <li>Property use agreement</li>
+        <li>Base of operation permit and address</li>
+        <li>Vehicle license number and VIN</li>
+        <li>City or county business license</li>
+      </ul>
+
+      <h2 id="rejected">Why Georgia applications stall</h2>
+      <ul>
+        <li><strong>A base that is not permitted, or not yours.</strong> The base must be a permitted establishment under the same permit holder's ownership and managerial authority.</li>
+        <li><strong>Sharing a base.</strong> Georgia prohibits a unit from operating from a base owned or controlled by a different permit holder.</li>
+        <li><strong>A menu that outruns the base plans.</strong> Only foods listed on the menu submitted with the base plans may be prepared and served.</li>
+        <li><strong>Missing drawings or specification sheets.</strong> The county reviews the unit on paper before it inspects it in person.</li>
+        <li><strong>Residency verification not notarized.</strong> The application asks for an original, notarized form with a supporting secure document.</li>
+        <li><strong>No toilet or property use agreement.</strong> Both are required documents, not optional extras.</li>
+        <li><strong>Moving without notice.</strong> Vending location changes need 7 days' notice to the health department of jurisdiction.</li>
+        <li><strong>Assuming the county of origin permit covers the state.</strong> Other counties authorize the unit separately.</li>
+      </ul>
+
+      <h2 id="local">Where Georgia counties differ</h2>
+      <p>Every number in this guide is local because Georgia has no state fee to anchor against. A unit based in one county can pay a very different amount from an identical unit based one county over, and the renewal schedule follows the same local rule.</p>
+      <p>Cross-county work is the second difference. A unit permitted in its county of origin needs authorization in each other county where it serves, and that county may charge an administrative fee capped at its cost. The cap means the fee should not become a profit center, but it does mean you should ask before booking a market across the line.</p>
+      <p>The third is plan review. Some counties charge for it, some include it in the permit, and the documents they want can differ in detail even though the state application is the same form. Call the county you will actually deal with, not the one nearest your route.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> in Georgia the permit amount is a phone call away, but the base of operation is the real constraint. Price the permitted kitchen first — without a valid base, the unit cannot be permitted at all.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>What is permitted</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/north-carolina/">North Carolina permits</a></li>
+          <li><a href="/permits/florida/">Florida MFDV license</a></li>
+          <li><a href="/permits/ohio/">Ohio permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/north-carolina/">North Carolina</a> and <a href="/permits/ohio/">Ohio</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

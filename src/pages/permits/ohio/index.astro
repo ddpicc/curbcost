@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Ohio Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Ohio sets no statewide food truck fee. The health district where the business is based licenses the mobile operation, and the license works statewide.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Ohio' },
+];
+
+const faqs = [
+  {
+    q: 'Does Ohio have a statewide food truck license?',
+    a: 'No. A mobile food service operation is licensed by the board of health of the health district where the business is headquartered. The license is recognized statewide, but the fee is set by that local board.',
+  },
+  {
+    q: 'How much is an Ohio food truck license?',
+    a: 'There is no single state figure. The local board of health sets the fee under R.C. 3717.45, within the categories of OAC 3701-21-02.1. Ask your health district for its current schedule before you budget.',
+  },
+  {
+    q: 'Why does it matter which health district licenses me?',
+    a: 'Because that district sets the fee and does the inspections. Ohio has city and general health districts, and the one covering your business address is your licensing authority for the year.',
+  },
+  {
+    q: 'Can I operate my Ohio truck in another county?',
+    a: 'Yes. The mobile food service operation license is recognized statewide. Local rules about where you may vend, parking, and business licensing can still differ from place to place.',
+  },
+  {
+    q: 'How long does an Ohio food truck license take?',
+    a: 'Ohio does not publish a statewide turnaround. Plan review and inspection are scheduled by the health district, so ask yours for the current calendar before you set an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/ohio/', image: '/og/ohio.png', section: 'Ohio permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="ohio" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Ohio"
+    title="Ohio food truck licenses: your health district, your fee"
+    lede="Ohio licenses mobile food service operations at the local level. The board of health for the health district where the business is headquartered issues the license, sets the fee under state law, and inspects the unit. The license is recognized statewide, so one district's approval lets the truck work across Ohio."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>Local board of health</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>Health district<small>Where the business is based</small></dd></dl>
+      <dl class="fact"><dt>Valid</dt><dd>Statewide<small>One license, any Ohio county</small></dd></dl>
+      <dl class="fact"><dt>Renewal</dt><dd>Annual<small>On the district's cycle</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses an Ohio food truck</h2>
+      <p>Ohio does not issue a state food truck license. The Ohio Department of Health sets the food safety code and supports the local departments that enforce it — its Food Safety Program describes its role as technical assistance, training, and program evaluation, and says plainly that the local health department is the agency responsible for licensing and inspecting food service operations in its jurisdiction.</p>
+      <p>The license is a mobile food service operation license. It is issued by the board of health of the health district where the business is headquartered, which is the detail that decides your fee, your inspector, and your renewal date. Ohio has both city and general health districts, so two trucks parked a mile apart can deal with different boards.</p>
+      <p>The payoff for that local structure is portability. The license is recognized statewide, so a truck licensed by its home district can work events in other counties without buying a second license. What does not travel is everything else: city rules on where a truck may vend, parking, and local business licensing.</p>
+      <p><SourceLink href="https://odh.ohio.gov/know-our-programs/food-safety-program" label="Ohio Department of Health food safety program" /></p>
+
+      <h2 id="costs">What it costs, and how the fee is set</h2>
+      <p>Ohio publishes no statewide food truck fee, and any single number would be wrong somewhere in the state. The fee is set by the licensing board under R.C. 3717.45, within the categories established by OAC 3701-21-02.1. That means the board has a statutory framework to work inside, but the amount is still local.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food service operation license</th>
+                <td data-label="Issued by">Local board of health</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Set under R.C. 3717.45 within the OAC 3701-21-02.1 categories. Annual.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Issued by">Local board of health</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Some districts charge it, some fold it into the license. Ask before you submit plans.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary or servicing kitchen</th>
+                <td data-label="Issued by">Private agreement</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Not a government fee. The kitchen must be licensed.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Food protection manager certification</th>
+                <td data-label="Issued by">Accredited provider</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Course and exam are paid to the provider. Confirm the level your district requires.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">City or county business license</th>
+                <td data-label="Issued by">Municipality</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the food license. Some cities add vending rules.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>No Ohio statewide fee schedule exists</span>
+          <span>Read the health district's own schedule for the amount</span>
+        </div>
+      </div>
+
+      <p>To get the number, call the health district that covers your business address and ask for the mobile food service operation license fee. Ask for the schedule in writing or by email, because the same conversation often includes a plan review charge and an inspection schedule that are not part of the headline license fee.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The order follows the local board's process, but the questions are the same everywhere in Ohio.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Identify your health district</h3><p>Use the district that covers the business's headquarters, not the district where you happen to park first. That decision fixes the licensing authority for the year.</p></div></div>
+        <div class="step"><div><h3>Ask for the mobile packet and fee schedule</h3><p>Request the mobile food service operation packet, the current license fee, and whether plan review is a separate charge.</p></div></div>
+        <div class="step"><div><h3>Submit plans for review</h3><p>Expect to show the unit layout, equipment, and water and wastewater capacity. Some districts review before construction; ask which stage applies to your build.</p></div></div>
+        <div class="step"><div><h3>Arrange servicing and commissary</h3><p>Confirm what your district requires for warewashing, water, and wastewater, and where those tasks happen when the truck is not at an event.</p></div></div>
+        <div class="step"><div><h3>Pass the district's inspection</h3><p>The district inspects the unit as part of licensing. Ask how far the inspection calendar runs.</p></div></div>
+        <div class="step"><div><h3>Pay the local fee and hold the license</h3><p>The board collects the fee and issues the license, which is valid statewide for the license year.</p></div></div>
+        <div class="step"><div><h3>Renew annually and report changes</h3><p>Renewal runs through the licensing district. A change of ownership generally means a new application, not a transferred license.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Ohio checklist</h2>
+      <ul class="checklist">
+        <li>Mobile food service operation application</li>
+        <li>Unit layout and equipment list</li>
+        <li>Menu for the foods prepared on board</li>
+        <li>Fresh water and wastewater capacity</li>
+        <li>Hand sink and warewashing arrangement</li>
+        <li>Refrigeration and hot holding with thermometers</li>
+        <li>Servicing or commissary agreement</li>
+        <li>Food protection manager certification</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Vehicle registration and insurance</li>
+        <li>City or county business license, where required</li>
+      </ul>
+
+      <h2 id="rejected">Why Ohio applications stall</h2>
+      <ul>
+        <li><strong>Applying in the wrong district.</strong> The license belongs to the district where the business is headquartered. A district covering only your first event will tell you to go home.</li>
+        <li><strong>Assuming the state publishes the fee.</strong> It does not. Asking the wrong agency wastes a week; ask the district that will license you.</li>
+        <li><strong>Missing plan review.</strong> A district that reviews plans will not license a unit that was built without review. Confirm the stage before construction.</li>
+        <li><strong>No licensed commissary.</strong> Where a kitchen is part of the plan, an unlicensed kitchen will not support the application.</li>
+        <li><strong>Opening before the inspection.</strong> The district inspects the unit as part of licensing; serving first puts the opening date at risk.</li>
+        <li><strong>Buying a licensed truck.</strong> A change of ownership generally requires a new application. Do not budget on inheriting the seller's license.</li>
+        <li><strong>Confusing the food license with city permission.</strong> The statewide food license does not settle where you may vend. Cities and event organizers set that separately.</li>
+      </ul>
+
+      <h2 id="local">Why one Ohio district charges more than the next</h2>
+      <p>The licensing framework is state law, but the number is local. Each board of health sets its fee under R.C. 3717.45 within the categories of OAC 3701-21-02.1, and districts differ in how they apply those categories to a mobile unit, whether they charge plan review, and how they schedule inspections.</p>
+      <p>The statewide reach of the license is the compensation. Once a truck is licensed by its home district, it can serve events in other Ohio counties without a second food license. That is a genuine advantage over states where each county permits the truck separately, and it is the main reason to get the headquarters district right the first time.</p>
+      <p>City layers sit underneath. Business licensing, parking, and vending rules are municipal decisions, and event organizers often ask for the food license, a business license, and fire approval before they will book a truck.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> the license fee is one line. Plan review, a commissary retainer, and the manager certification usually add more in the first year than the license itself, so ask the district for all three before you commit.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>District differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/michigan/">Michigan permits</a></li>
+          <li><a href="/permits/pennsylvania/">Pennsylvania permits</a></li>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/michigan/">Michigan</a> and <a href="/permits/pennsylvania/">Pennsylvania</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

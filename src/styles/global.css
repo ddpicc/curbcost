@@ -2686,6 +2686,30 @@ th[aria-sort] .th-sort svg {
   box-shadow: inset 0 -2px 0 var(--orange);
 }
 
+/* State guides get their own block: twelve states plus the three Arizona
+   city and county guides would make the Costs column a long thin list. */
+.footer-states {
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(243 239 230 / 0.15);
+}
+
+.footer-states__list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .footer-states__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 2.5rem;
+  }
+}
+
+@media (min-width: 820px) {
+  .footer-states {
+    grid-column: 1 / -1;
+  }
+}
+
 .site-footer__bottom {
   display: flex;
   flex-wrap: wrap;
