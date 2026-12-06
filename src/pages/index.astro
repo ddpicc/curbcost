@@ -303,5 +303,5 @@ const jsonLd = [organizationLd(), websiteLd(), webApplicationLd(), faqLd(faqs)];
 
   <FAQ items={faqs} />
 
-  {permitStats.lastVerified && <p class="sr-only">Site updated {permitStats.lastVerified}.</p>}
+  {permitStats.lastVerified && <p class="sr-only">Site updated {formatDate(permitStats.lastVerified)}.</p>}
 </BaseLayout>

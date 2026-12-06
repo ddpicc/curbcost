@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { SITE_URL } from '../site.config.mjs';
+import { readLatestVerifiedDate } from '../src/lib/permit-fees-csv.mjs';
 
 const DIST = 'dist';
 
@@ -173,6 +174,24 @@ if (!fs.existsSync(sitemapPath)) {
   }
   if (locs.some((loc) => loc.includes('/og/'))) fail('Sitemap contains OG images');
   if (locs.length === EXPECTED_PAGES.length) pass(`${locs.length} URLs in sitemap`);
+
+  // Sitemap dates must equal the newest verified_date in the CSV; a hand-typed
+  // lastmod silently goes stale every time a state is verified.
+  const csvLatest = readLatestVerifiedDate();
+  const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
+  if (!csvLatest) {
+    if (lastmods.length > 0) fail('Sitemap carries lastmod values but no CSV row is verified');
+  } else if (lastmods.length === 0) {
+    fail(`Sitemap has no lastmod values (CSV latest verified_date is ${csvLatest})`);
+  } else {
+    const expected = new Date(csvLatest).toISOString();
+    const wrong = lastmods.filter((value) => value !== expected);
+    if (wrong.length > 0) {
+      fail(`Sitemap lastmod ${wrong[0]} != CSV latest verified_date ${expected} (${wrong.length}/${lastmods.length} entries)`);
+    } else {
+      pass(`Sitemap lastmod matches the CSV latest verified_date (${expected})`);
+    }
+  }
 }
 
 // robots.txt
