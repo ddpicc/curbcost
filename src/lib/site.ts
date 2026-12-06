@@ -10,7 +10,7 @@ export const SITE = {
   // Empty until the domain mailbox is live. Pages render the address only
   // when this is set, so no placeholder can reach the public build.
   email: (import.meta.env.PUBLIC_CONTACT_EMAIL || '').trim(),
-  lastUpdated: '2026-12-03',
+  lastUpdated: '2026-12-06',
   locale: 'en-US',
 };
 

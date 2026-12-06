@@ -6,7 +6,7 @@ import SourceLink from '../../components/SourceLink.astro';
 import LastVerified from '../../components/LastVerified.astro';
 import { datasetLd, breadcrumbLd } from '../../lib/seo';
 import { permitStats } from '../../lib/permitFees';
-import { SITE } from '../../lib/site';
+import { formatDate } from '../../lib/format';
 
 const title = 'Food Truck Permit Cost by State (2026)';
 const description =
@@ -54,7 +54,7 @@ const examples = [
       <span class="badge badge--verified">{permitStats.verified} verified</span>
       <span class="badge badge--pending">{permitStats.pending} verifying</span>
       <span class="badge badge--neutral badge--plain">{permitStats.total} jurisdictions</span>
-      <LastVerified date={SITE.lastUpdated} />
+      {permitStats.lastVerified && <LastVerified date={formatDate(permitStats.lastVerified)} />}
     </div>
   </PageHero>
 
