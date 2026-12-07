@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Connecticut Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Connecticut sets no statewide food truck fee. Food service licenses come from the local health department, and requirements vary from town to town.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Connecticut' },
+];
+
+const faqs = [
+  {
+    q: 'Does Connecticut issue a state food truck license?',
+    a: 'No. The Department of Public Health tells food service operators to contact the local health department serving their town. Requirements and procedures vary from town to town, and the license, fee and term are handled locally.',
+  },
+  {
+    q: 'How much does a Connecticut food truck license cost?',
+    a: 'No statewide fee is published. Each town sets its own license fee, and plan review and any additional permits can add to it. Ask the local health department for its current fee schedule before budgeting.',
+  },
+  {
+    q: 'What rules does a Connecticut food truck follow?',
+    a: 'The state adopted the FDA Food Code on February 17, 2023, through sections 19a-36h-1 to 19a-36h-7 of the regulations. Plan review and inspection follow that code, and the local health department applies it to your unit.',
+  },
+  {
+    q: 'Do I need a separate license for each town?',
+    a: 'A food service license is issued for a town by its local health department. Vending in another town generally means dealing with that town’s health department, so confirm the border rule before you book events across town lines.',
+  },
+  {
+    q: 'Do I need extra licenses to sell ice cream or baked goods?',
+    a: 'Possibly. The Department of Public Health notes that additional licenses for baking or frozen desserts come from the Food Division of the Department of Consumer Protection, which is separate from the health license.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/connecticut/', image: '/og/connecticut.png', section: 'Connecticut permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="connecticut" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Connecticut"
+    title="Connecticut food truck licenses: a town-by-town license"
+    lede="Connecticut has no state food truck license and no statewide fee. A food truck is licensed as a food service establishment by the local health department for the town, and the state’s own guidance warns that requirements and procedures vary from town to town. The state sets the code; your town sets the license."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>No statewide food service fee</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>Local health dept.<small>The town where you operate</small></dd></dl>
+      <dl class="fact"><dt>Fee</dt><dd>Varies<small>Set by the town</small></dd></dl>
+      <dl class="fact"><dt>Code</dt><dd>FDA Food Code<small>Adopted February 17, 2023</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Connecticut food truck</h2>
+      <p>Connecticut licenses food trucks as food service establishments, and the license comes from the town. The Department of Public Health’s Food Protection Program says it plainly: to obtain a food service license, contact the local health department serving your town. The same page adds the warning that matters more than any fee: specific requirements and procedures may vary from town to town.</p>
+      <p>The state’s job is the rulebook. On February 17, 2023, Connecticut adopted the FDA Food Code through sections 19a-36h-1 to 19a-36h-7 of the state regulations, replacing the older state food code. Plan review, inspection and the license conditions now follow that national model, with the local health department applying it.</p>
+      <p>For a truck, that means the town’s sanitarian is the person who reads your plans, inspects the build and decides what the license allows. Two trucks with identical equipment can face different paperwork in neighboring towns, because the town writes its own procedure inside the state code.</p>
+      <p><SourceLink href="https://portal.ct.gov/dph/food-protection-program/food-service-licensing" label="CT DPH food service licensing" /> · <SourceLink href="https://portal.ct.gov/dph/food-protection-program/regulations" label="CT food regulations and the 2023 Food Code adoption" /></p>
+
+      <h2 id="costs">What a Connecticut license costs</h2>
+      <p>No state fee is published, because there is no state food service license to charge for. The town sets the license fee, and the other charges around it are local or belong to another agency.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Food service license</th>
+                <td data-label="Issued by">Local health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">One town’s fee schedule. Term and renewal are local too.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Issued by">Local health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">The town reviews plans before construction or renovation. Asked for before you build.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Baking or frozen dessert license</th>
+                <td data-label="Issued by">Department of Consumer Protection</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate agency and separate license from the health permit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Fire marshal approval</th>
+                <td data-label="Issued by">Local fire marshal</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Propane, suppression and cooking equipment are usually checked outside the health license.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Vending or parking permission</th>
+                <td data-label="Issued by">Town or property owner</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Where a truck may stand is a local decision, separate from the food license.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>No state food service fee</span>
+          <span>Town schedules and separate agencies</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://portal.ct.gov/dph/food-protection-program/licensing-and-complaints" label="CT DPH licensing and complaints" /></p>
+
+      <p>Read the table as a list of calls, not a quote. The license fee is one line; plan review may or may not be charged separately; the fire marshal and the town’s vending rules sit outside the health department. A first-year budget that counts only the license will miss the rest.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Connecticut publishes less of a fixed sequence than other states, which is why the first step is a conversation.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Find the local health department for the town</h3><p>If you do not know which department serves the town, the Food Protection Program will tell you at (860) 509-7297. Start there before you buy or build.</p></div></div>
+        <div class="step"><div><h3>Ask for the town’s requirements in writing</h3><p>Fee, term, plan review, inspection and any vending rules. The state says procedures vary, so the town’s answer is the only one that counts.</p></div></div>
+        <div class="step"><div><h3>Submit plans before construction or renovation</h3><p>The state points operators to the FDA plan review guidelines for the information local departments may request. Layout, equipment, plumbing and finishes are the core.</p></div></div>
+        <div class="step"><div><h3>Settle water, wastewater and handwashing</h3><p>A truck that cannot carry and dispose of its own water needs a base the town approves. Hand sinks and restroom access are part of the plan, not an afterthought.</p></div></div>
+        <div class="step"><div><h3>Pass the pre-opening inspection</h3><p>The local sanitarian inspects the finished unit against the approved plans and the Food Code before the license is issued.</p></div></div>
+        <div class="step"><div><h3>Add the fire and vending approvals</h3><p>The fire marshal checks propane and suppression; the town or property owner decides where the truck may stand. Neither is the health license.</p></div></div>
+        <div class="step"><div><h3>Renew on the town’s schedule</h3><p>The license term is local. Put the renewal date on the calendar when the license arrives, not when it expires.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Connecticut checklist</h2>
+      <ul class="checklist">
+        <li>Plans showing layout, equipment and finishes</li>
+        <li>Menu and food handling procedures</li>
+        <li>Water supply and tank capacity</li>
+        <li>Wastewater holding and disposal plan</li>
+        <li>Hand sinks and restroom arrangement</li>
+        <li>Base or commissary agreement, if the unit is not self-contained</li>
+        <li>Fire extinguisher and suppression paperwork</li>
+        <li>Propane cylinder and appliance documentation</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Zoning or vending permission for the spot</li>
+        <li>Department of Consumer Protection license, if frozen desserts or baking are involved</li>
+      </ul>
+
+      <h2 id="rejected">Why Connecticut applications stall</h2>
+      <ul>
+        <li><strong>Looking for a state license.</strong> There is no state food service license for a truck. The town issues it.</li>
+        <li><strong>Buying the truck before calling the town.</strong> Plan review comes before construction, and a build that ignores the town’s requirements is expensive to change.</li>
+        <li><strong>Choosing a spot first.</strong> Where a truck may vend is a local zoning and permission question that sits outside the health license.</li>
+        <li><strong>Assuming the next town will accept the license.</strong> Each town runs its own licensing, so a border route needs a plan for each side.</li>
+        <li><strong>Missing the Department of Consumer Protection.</strong> Frozen desserts and baking carry a separate license from a different agency.</li>
+        <li><strong>Skipping the fire marshal.</strong> Propane and cooking equipment are checked separately, and an event can refuse a truck without that sign-off.</li>
+        <li><strong>No base for water and waste.</strong> A unit that cannot service itself on board needs an approved place to do it.</li>
+      </ul>
+
+      <h2 id="local">Where Connecticut is a town-by-town system</h2>
+      <p>Connecticut has no county government layer between the state and the town, so the local health department is the licensing office. That makes the town the unit of everything: the fee, the plan review, the inspection and the renewal.</p>
+      <p>The practical questions are the same in every town, and worth asking in one call: what is the license fee and term, what does plan review require, does the town want a base or servicing area, who inspects fire and propane, and where may the truck legally stand? The answers decide whether a route is viable before a single permit is filed.</p>
+      <p>Two more agencies sit beside the health department. The Department of Consumer Protection licenses baking and frozen dessert operations, and the local fire marshal handles propane and suppression. A truck that sells ice cream or bakes on board should ask about both at the start.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Connecticut first year is the town license, plan review, fire approval and any vending permission, plus the equipment work the plan review asks for. Get the town’s fee schedule and its plan review list before pricing the build.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Town differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/massachusetts/">Massachusetts permits</a></li>
+          <li><a href="/permits/new-york/">New York permits</a></li>
+          <li><a href="/permits/pennsylvania/">Pennsylvania permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/massachusetts/">Massachusetts</a> and <a href="/permits/new-york/">New York</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

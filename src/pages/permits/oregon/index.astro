@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Oregon Food Truck License Cost & Requirements (2026)';
+const description =
+  'Oregon sets no statewide food cart fee. Local public health authorities license mobile units, and Multnomah County charges $760 a year for classes 1 to 3.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Oregon' },
+];
+
+const faqs = [
+  {
+    q: 'Does Oregon issue a state food cart license?',
+    a: 'No. A mobile unit license application goes to the local public health authority for the area. The Oregon Health Authority writes the rules, but the licensing, plan review and fees are handled locally.',
+  },
+  {
+    q: 'How much is an Oregon food cart license?',
+    a: 'It varies by county. Multnomah County lists $760 a year for cart classes 1, 2 and 3 and $920 for class 4, with plan review at $790. Other counties set their own schedules.',
+  },
+  {
+    q: 'Do Oregon food carts need a commissary?',
+    a: 'Not always. Unlike many states, Oregon does not mandate a commissary kitchen. An operator can show the unit is self-sufficient, able to do all preparation, dishwashing and storage on board, with everything integral to the unit.',
+  },
+  {
+    q: 'When does an Oregon cart need plan review?',
+    a: 'A new unit, a unit being constructed or remodeled, and a change of ownership where the cart has been out of service need plan review. The review happens locally before construction begins.',
+  },
+  {
+    q: 'How long does an Oregon license take?',
+    a: 'No statewide turnaround is published. Plan review and inspections run on the county’s calendar, so ask the local public health authority how far out it is scheduling.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/oregon/', image: '/og/oregon.png', section: 'Oregon permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="oregon" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Oregon"
+    title="Oregon food cart licenses: the county issues the license"
+    lede="Oregon has no state food cart license and no statewide fee. The Oregon Health Authority writes the mobile unit rules, but the license application goes to the local public health authority for your area, and plan review happens locally before construction. Fees vary by county."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>No statewide cart license</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>Local authority<small>Your county public health office</small></dd></dl>
+      <dl class="fact"><dt>Multnomah license</dt><dd>$760<small>Classes 1–3; $920 for class 4</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$790<small>Multnomah County</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses an Oregon food cart</h2>
+      <p>Oregon licenses food carts as mobile food units, and the license comes from the county. The Oregon Health Authority publishes the rules and the forms, then hands the work to the local public health authority: a mobile unit license application is submitted to the local authority for the area, and facilities under construction or remodel complete plan review locally before construction begins.</p>
+      <p>That is not the Department of Agriculture. ODA licenses food processors and warehouses; a cart that cooks and sells to the public is licensed through environmental health at the county. Operators who call the state agriculture office first lose a week.</p>
+      <p>The rule that surprises people from other states is what Oregon does not require. The Oregon Health Authority states that, unlike many states, it does not mandate a commissary kitchen for mobile food units. An operator can instead show the unit is self-sufficient — able to do all food preparation, dishwashing and storage on board. Everything must be integral to the unit, and the menu must stay within the capacity approved at plan review.</p>
+      <p><SourceLink href="https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/FOODSAFETY/Pages/mobile.aspx" label="Oregon Health Authority mobile unit information" /></p>
+
+      <h2 id="costs">What an Oregon food cart costs</h2>
+      <p>There is no state fee, and the county schedules are not uniform. Multnomah County publishes a full schedule that shows what the lines look like.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State mobile unit license</th>
+                <td data-label="Issued by">Oregon Health Authority</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">No statewide license or fee. Counties license.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Cart license, classes 1–3</th>
+                <td data-label="Issued by">Multnomah County</td>
+                <td data-label="Cost" class="num">$760</td>
+                <td data-label="Notes" class="note-cell">Annual, one calendar year.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Cart license, class 4</th>
+                <td data-label="Issued by">Multnomah County</td>
+                <td data-label="Cost" class="num">$920</td>
+                <td data-label="Notes" class="note-cell">Annual. The higher class covers more complex operations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Issued by">Multnomah County</td>
+                <td data-label="Cost" class="num">$790</td>
+                <td data-label="Notes" class="note-cell">Rush review is $2,380. Paid before the packet is reviewed.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary license</th>
+                <td data-label="Issued by">Multnomah County</td>
+                <td data-label="Cost" class="num">$720</td>
+                <td data-label="Notes" class="note-cell">Only if the cart uses one. Warehouse license is $630.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Multnomah County schedule · read 2026-12-07</span>
+          <span>Other counties set their own fees</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://multco.us/services/food-cart-license" label="Multnomah County food cart license and fees" /></p>
+
+      <p>The Multnomah numbers are an example of structure, not a state rate. They show that the license, the plan review and any commissary or warehouse license are priced separately, and that a rush review costs about three times the standard one. A cart that needs a commissary pays for that license as well as its own.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Oregon puts plan review before construction, and the county runs the order.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Call the county before you buy or build</h3><p>The state recommends contacting the local environmental health office before purchasing or building a unit. Even a commercially built cart may not meet the rules.</p></div></div>
+        <div class="step"><div><h3>Decide whether the cart is self-sufficient</h3><p>If everything can be done on board, the commissary question changes. If not, line up a commissary or warehouse and the agreements that go with it.</p></div></div>
+        <div class="step"><div><h3>Submit the plan review packet</h3><p>New units, remodels and changes of ownership go through plan review. The packet includes plans, the menu and the equipment schedule.</p></div></div>
+        <div class="step"><div><h3>File the supporting agreements</h3><p>Commissary or warehouse agreement, restroom usage agreement and wastewater disposal agreement are separate forms where they apply.</p></div></div>
+        <div class="step"><div><h3>Pay the plan review fee</h3><p>The review fee is paid with the packet. Construction may begin after the approval letter.</p></div></div>
+        <div class="step"><div><h3>Schedule the pre-opening inspection</h3><p>When construction is finished, book the inspection and pay the license fee. The license is issued after the cart passes.</p></div></div>
+        <div class="step"><div><h3>Post the license and renew by December 31</h3><p>The license runs for one calendar year. Post it inside the cart with the commissary, warehouse and fire permits.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Oregon checklist</h2>
+      <ul class="checklist">
+        <li>Unit on wheels, movable at all times</li>
+        <li>No permanent connection to water, sewer or electricity</li>
+        <li>Built-in fresh water and grey water tanks</li>
+        <li>Integral equipment for preparation, dishwashing and storage</li>
+        <li>Menu within the capacity approved at plan review</li>
+        <li>Handwashing system that meets the rules</li>
+        <li>Commissary or warehouse agreement, if used</li>
+        <li>Restroom usage agreement, where required</li>
+        <li>Wastewater disposal agreement</li>
+        <li>Food worker cards for everyone working the cart</li>
+        <li>Fire marshal approval for propane and cooking equipment</li>
+        <li>Zoning or sidewalk vending permission for the spot</li>
+      </ul>
+
+      <h2 id="rejected">Why Oregon applications stall</h2>
+      <ul>
+        <li><strong>Buying the cart before calling the county.</strong> A commercially built cart can still fail the rules. The state says to call first for that reason.</li>
+        <li><strong>Assuming a commissary is mandatory.</strong> It is not, but self-sufficiency has to be real: all preparation, dishwashing and storage on board and integral.</li>
+        <li><strong>Permanent utility hookups.</strong> A cart cannot have a permanent connection to water, sewer or electricity.</li>
+        <li><strong>A menu beyond the approved capacity.</strong> Plan review approves a capacity, and the menu has to stay inside it.</li>
+        <li><strong>Building before plan review.</strong> Construction or remodel waits for the local approval letter.</li>
+        <li><strong>Forgetting the separate agreements.</strong> Commissary, restroom and wastewater forms are part of the packet where they apply.</li>
+        <li><strong>Letting the license lapse.</strong> The license is annual and renews by December 31, not on your opening anniversary.</li>
+      </ul>
+
+      <h2 id="local">Where Oregon is a county system</h2>
+      <p>Multnomah County shows how the pieces fit. The county licenses carts, trailers, trucks, drive-through coffee stands and kiosks, and every cart must remain on wheels. A new cart or a major remodel goes through plan review before construction; a change of ownership on a cart out of service for more than a year goes through it too. The license runs for one calendar year and renews by December 31.</p>
+      <p>The county also lists the other agencies a cart may need: zoning and planning, building codes, the fire marshal for propane, the city or county for sidewalk vending, and the wastewater authority for grease and discharge. None of those are the health license, and all of them can stop an opening.</p>
+      <p>Outside Multnomah, the fees and forms change, and the state says the license application and plan review process and fees may vary. The county environmental health office is the first call in every case.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> an Oregon first year is plan review plus the annual license, and a commissary or warehouse license if the cart uses one. In Multnomah that is $790 for review and $760 for a class 1 to 3 license, before any commissary license at $720.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/washington/">Washington permits</a></li>
+          <li><a href="/permits/california/">California permits</a></li>
+          <li><a href="/permits/minnesota/">Minnesota permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/washington/">Washington</a> and <a href="/permits/california/">California</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

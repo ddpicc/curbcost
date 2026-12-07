@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Missouri Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Missouri does not issue a state food truck permit. Your local public health agency reviews the application, inspects the unit and sets its own license fee.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Missouri' },
+];
+
+const faqs = [
+  {
+    q: 'Does Missouri issue a state food truck permit?',
+    a: 'No. The Department of Health and Senior Services states that it does not issue permits. The Missouri Food Code requires an application and a preopening inspection, and the local public health agency in the area completes that process.',
+  },
+  {
+    q: 'How much is a Missouri food truck permit?',
+    a: 'No state fee is published because the state does not issue the permit. Local public health agencies may charge permitting fees, and the amount varies by jurisdiction. Ask the agency for the area you plan to serve.',
+  },
+  {
+    q: 'Do I need a permit in every area I operate?',
+    a: 'The state tells mobile unit owners to check with the local health department in each area they intend to operate. A permit from one jurisdiction is not a guarantee of acceptance in another.',
+  },
+  {
+    q: 'What equipment does a Missouri mobile unit need?',
+    a: 'A safe water supply, wastewater collection and disposal, cooking and cooling equipment and adequate food storage. The Food Code also requires a sewage holding tank sized 15% larger than the water supply tank.',
+  },
+  {
+    q: 'How long does a Missouri permit take?',
+    a: 'Nothing is published statewide. Applications, plan review and preopening inspections run on the local agency’s calendar, so ask the agency in your area for its current schedule.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/missouri/', image: '/og/missouri.png', section: 'Missouri permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="missouri" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Missouri"
+    title="Missouri food truck permits: local agencies license the truck"
+    lede="Missouri has no state food truck permit. The Department of Health and Senior Services writes the Food Code and supports local agencies, but the application, the preopening inspection, the license and its fee all belong to the local public health agency for the area where the truck operates."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State permit</dt><dd>None<small>DHSS does not issue permits</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>Local agency<small>The public health agency for the area</small></dd></dl>
+      <dl class="fact"><dt>Fee</dt><dd>Varies<small>Set by the local agency</small></dd></dl>
+      <dl class="fact"><dt>Inspection</dt><dd>Before opening<small>Application and preopening inspection</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits a Missouri food truck</h2>
+      <p>Missouri splits food safety between the state and local agencies. The Department of Health and Senior Services sets statewide standards, provides guidance and training, and supports the local public health agencies that do the routine inspections and everyday enforcement. Restaurants, grocery stores, caterers, mobile food vendors and concession stands all sit under that local layer.</p>
+      <p>The department’s own retail food FAQ answers the permit question directly: no, DHSS does not issue permits. The Missouri Food Code requires an application and a preopening inspection for a new food establishment, and the local public health agency in the area completes both. Some local jurisdictions also have their own food ordinances and may adopt stricter rules, including operational permits the state code does not require.</p>
+      <p>For a truck, that makes the local agency the licensing office. The state Food Code is the baseline; the county or city health department is where you apply, where the inspector comes from and where the bill is set.</p>
+      <p><SourceLink href="https://health.mo.gov/business-professionals/food-safety/retail-food-safety" label="Missouri DHSS retail food safety" /></p>
+
+      <h2 id="costs">What a Missouri permit costs</h2>
+      <p>There is no state number, and no single local number that covers the state. Local agencies may charge permitting fees, and the amount is set jurisdiction by jurisdiction.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State food truck permit</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">The department does not issue permits for retail food establishments.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Local food establishment permit</th>
+                <td data-label="Issued by">Local public health agency</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Application, preopening inspection and fee are handled locally.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review or menu review</th>
+                <td data-label="Issued by">Local public health agency</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Some agencies review plans or menus; ask what yours requires.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary or servicing base</th>
+                <td data-label="Issued by">Private agreement</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Required where the unit cannot handle cleaning, waste, water and storage itself.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Local business license</th>
+                <td data-label="Issued by">City or county</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the health permit in many jurisdictions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>No state permit fee</span>
+          <span>Local agency sets the fee</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://health.mo.gov/business-professionals/food-safety/retail-food-safety" label="DHSS retail food FAQ" /></p>
+
+      <p>Because the fee is local, the useful question is not “what does Missouri charge” but “what does this agency charge, and what does its application ask for.” The answer can differ between a city health department and a county one a few miles away.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The state Food Code sets the shape, and the local agency runs it.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Find the local public health agency</h3><p>Use the agency for the area where the truck will operate. DHSS publishes a local agency finder; start there rather than with the state office.</p></div></div>
+        <div class="step"><div><h3>Ask what the application requires</h3><p>Packet, menu, equipment list, plan drawings, water and wastewater details. Requirements vary, and some agencies have ordinances stricter than the state code.</p></div></div>
+        <div class="step"><div><h3>Submit the application and fee</h3><p>The Missouri Food Code requires an application before the preopening inspection. Pay whatever the agency charges with it.</p></div></div>
+        <div class="step"><div><h3>Prepare the unit to the code</h3><p>Safe water, wastewater collection and disposal, cooking and cooling equipment, adequate storage. The code details tank sizing and servicing-area protection.</p></div></div>
+        <div class="step"><div><h3>Pass the preopening inspection</h3><p>The local agency inspects the unit before it opens. Fix what the inspector lists before the follow-up.</p></div></div>
+        <div class="step"><div><h3>Post the permit and open</h3><p>The permit is issued after the inspection. Keep it with the unit, and keep the commissary agreement where you can show it.</p></div></div>
+        <div class="step"><div><h3>Check the next area before you go</h3><p>Mobile unit owners are told to check with the local health department in each area they intend to operate. Do that before booking the event.</p></div></div>
+      </div>
+
+      <h2 id="requirements">What the Missouri Food Code expects on the truck</h2>
+      <p>The state FAQ lists the minimum: a safe water supply, wastewater collection and disposal, cooking and cooling equipment and adequate food storage. The Food Code adds detail that shows up in inspections. A mobile food establishment’s sewage holding tank must be sized 15% larger in capacity than the water supply tank and sloped to a drain with a shut-off valve.</p>
+      <p>Servicing areas get their own rule. Outdoor servicing areas must have overhead protection, except where water loading or sewage discharge happens through a closed hose system. Floors and surfaces in servicing areas must be smooth, nonabsorbent and cleanable.</p>
+      <p>Every operator also needs an employee illness policy. Section 8-304.11 of the Food Code requires one, covering transmission, symptom reporting, personal hygiene and proper attire.</p>
+      <p><SourceLink href="https://health.mo.gov/sites/health/files/media/pdf/2025/11/missourifoodcode_0.pdf" label="Missouri Food Code" /></p>
+
+      <h2 id="rejected">Why Missouri applications stall</h2>
+      <ul>
+        <li><strong>Waiting for a state permit.</strong> DHSS does not issue one. Starting with the state office wastes the weeks before opening.</li>
+        <li><strong>Using one county’s answer for another.</strong> Fees, packets and local ordinances differ. Ask the agency for the area you will actually serve.</li>
+        <li><strong>Undersized waste tanks.</strong> The code requires the holding tank to be 15% larger than the water tank. A matched pair fails.</li>
+        <li><strong>No servicing plan.</strong> A unit that cannot clean, dump and refill on board needs an approved base, and the base has its own surface and overhead rules.</li>
+        <li><strong>Missing the illness policy.</strong> Section 8-304.11 is a documented requirement, not a suggestion.</li>
+        <li><strong>Assuming local rules match the state code.</strong> Some jurisdictions adopt stricter ordinances and add operational permits.</li>
+        <li><strong>Booking across the state first.</strong> Each area’s health department is a separate conversation, and some will not accept another jurisdiction’s permit.</li>
+      </ul>
+
+      <h2 id="local">Where Missouri is a local permit</h2>
+      <p>Missouri has one Food Code and many licensing offices. The state code is the floor; counties and cities can adopt stricter rules, charge their own fees and require their own operational permits. A truck based in one county and working three others is dealing with four agencies, not one.</p>
+      <p>The questions to ask are consistent: what is the permit fee, what goes in the application, does the agency want plans or a menu review, is a commissary or servicing base required, and how far out is the inspection calendar? Getting those five answers from each area is the difference between a route that works and a summer of cancelled events.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Missouri first year is the local permit fee, any plan or menu review, a commissary agreement if the unit needs one, and whatever the city charges for a business license. None of it comes from Jefferson City.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#requirements"><span class="side-num">04</span>Unit requirements</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Local differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/minnesota/">Minnesota permits</a></li>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/permits/ohio/">Ohio permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/minnesota/">Minnesota</a> and <a href="/permits/illinois/">Illinois</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

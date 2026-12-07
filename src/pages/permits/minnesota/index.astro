@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Minnesota Food Truck License Cost & Requirements (2026)';
+const description =
+  'Minnesota charges $455 a year to license a mobile food unit at MDH, plus a $50 annual hospitality fee. Plan review for a new unit costs $700.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Minnesota' },
+];
+
+const faqs = [
+  {
+    q: 'How much does a Minnesota food truck license cost?',
+    a: 'A mobile food unit licensed by MDH pays $300 base fee plus $150 for the mobile food unit category plus a $5 technology fee, which is $455. The $50 statewide hospitality fee is separate, so the annual total is $505.',
+  },
+  {
+    q: 'Does every food truck pay the $50 hospitality fee?',
+    a: 'Yes. The statute applies it to every licensed mobile food unit and food cart in the state, including units licensed by a delegated local agency. MDH-licensed units pay it with the license fee; locally licensed units pay it by July 1 each year.',
+  },
+  {
+    q: 'Who licenses a Minnesota food truck?',
+    a: 'Either MDH or a delegated local agency. The menu and the location of operation decide which one, so check the licensing jurisdiction before you submit plans.',
+  },
+  {
+    q: 'Do Minnesota food carts need a commissary?',
+    a: 'A food cart that lacks an approved three-compartment sink must have a separate licensed facility, or an agreement with one, for warewashing. A servicing area is needed for cleaning, waste, water and food loading that the cart cannot do itself.',
+  },
+  {
+    q: 'How long does a Minnesota license take?',
+    a: 'No agency publishes a license turnaround. Plan review must be approved before construction, and the pre-opening inspection comes after the build. Ask your licensing agency for its current schedule.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/minnesota/', image: '/og/minnesota.png', section: 'Minnesota permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="minnesota" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Minnesota"
+    title="Minnesota food truck licenses: two fees and a plan review"
+    lede="Minnesota prices a food truck in layers. The license is $300 base plus $150 for the mobile food unit plus a $5 technology fee — $455 — and every licensed unit also pays a $50 statewide hospitality fee, for $505 a year. A new unit adds $700 for plan review."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual license</dt><dd>$455<small>$300 base + $150 unit + $5 tech</small></dd></dl>
+      <dl class="fact"><dt>Hospitality fee</dt><dd>$50<small>Every licensed unit, every year</small></dd></dl>
+      <dl class="fact"><dt>Annual total</dt><dd>$505<small>$455 + $50</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$700<small>New mobile food unit</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Minnesota food truck</h2>
+      <p>Minnesota licenses food trucks as food and beverage service establishments. The state Department of Health’s Food, Pools, and Lodging Services unit licenses some of them directly; delegated city and county agencies license the rest. Which agency you deal with depends on the menu and the location of operation, so the first step is to check the licensing jurisdiction, not to fill in a form.</p>
+      <p>The state draws a line between two kinds of mobile business. A mobile food unit is a vehicle-mounted unit, motorized or trailered, that operates no more than 21 days a year at any one place, or longer with the regulatory authority’s approval. A food cart is a nonmotorized vehicle the operator propels, and it must be a single self-contained unit.</p>
+      <p>Both are licensed establishments with the same fee line for licensing purposes, but they carry different support requirements. A cart without an approved three-compartment sink needs a separate licensed facility, or an agreement with one, for warewashing. A unit that cannot do everything on board needs a servicing area: a base for vehicle and equipment cleaning, waste discharge, refilling water and ice, and loading food.</p>
+      <p><SourceLink href="https://www.health.state.mn.us/communities/environment/food/license/index.html" label="MDH food business licensing" /> · <SourceLink href="https://www.health.state.mn.us/communities/environment/food/license/delegation.html" label="MDH licensing jurisdiction" /></p>
+
+      <h2 id="costs">What a Minnesota license costs</h2>
+      <p>The statute sets the state fees, and the department publishes them in one table effective July 1, 2025. The license is a sum, not a single line, and the hospitality fee sits on top of it.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Set by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Base fee</th>
+                <td data-label="Set by">Minn. Stat. 157.16</td>
+                <td data-label="Cost" class="num">$300</td>
+                <td data-label="Notes" class="note-cell">Annual, every food and beverage establishment.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food unit or food cart</th>
+                <td data-label="Set by">Minn. Stat. 157.16</td>
+                <td data-label="Cost" class="num">$150</td>
+                <td data-label="Notes" class="note-cell">The category fee added to the base.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Technology fee</th>
+                <td data-label="Set by">Minn. Stat. 157.16</td>
+                <td data-label="Cost" class="num">$5</td>
+                <td data-label="Notes" class="note-cell">Per licensed activity, initial and renewal.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">License subtotal</th>
+                <td data-label="Set by">MDH-licensed unit</td>
+                <td data-label="Cost" class="num">$455</td>
+                <td data-label="Notes" class="note-cell">$300 + $150 + $5.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Statewide hospitality fee</th>
+                <td data-label="Set by">Minn. Stat. 157.16 subd. 3a</td>
+                <td data-label="Cost" class="num">$50</td>
+                <td data-label="Notes" class="note-cell">Every licensed unit, including locally licensed ones.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review, new unit</th>
+                <td data-label="Set by">MDH fee table</td>
+                <td data-label="Cost" class="num">$700</td>
+                <td data-label="Notes" class="note-cell">Remodel plan review is $400.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>FPLS fee table · effective July 1, 2025</span>
+          <span>License $455 + hospitality $50 = $505</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.health.state.mn.us/communities/environment/food/docs/license/licfees.pdf" label="MDH FPLS plan review and license fees" /> · <SourceLink href="https://www.revisor.mn.gov/statutes/cite/157.16" label="Minn. Stat. 157.16" /></p>
+
+      <p>One more line needs a reading. The statute requires a food establishment to pay the highest applicable category fee, so a unit whose menu is classed medium or high risk can be assessed the Category 2 fee of $430 or the Category 3 fee of $670 instead of the $150 mobile unit line. Ask the licensing agency which category your menu falls into before you treat $505 as final.</p>
+      <p>The penalty for skipping the license is its own set of numbers: an unlicensed mobile food unit adds $100 to the license fee, an unlicensed food cart adds $200 for up to 30 days, and any establishment operating more than 30 days without a license adds $450.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Plan review comes first, and construction waits for the approval report.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Confirm who licenses you</h3><p>MDH or a delegated local agency, based on the menu and where you will operate. Everything after this depends on that answer.</p></div></div>
+        <div class="step"><div><h3>Submit plans and the plan review fee</h3><p>New mobile food units pay $700; extensive remodels pay $400. Plans must be submitted and approved before construction begins.</p></div></div>
+        <div class="step"><div><h3>Get the approval report</h3><p>MDH sends a license application with the approval report. Construction may begin only after the report arrives.</p></div></div>
+        <div class="step"><div><h3>Submit the license application and fees</h3><p>$300 base, $150 mobile unit category, $5 technology fee, and the $50 hospitality fee where MDH licenses the unit.</p></div></div>
+        <div class="step"><div><h3>Pass the pre-opening inspection</h3><p>MDH schedules a final inspection. If the unit meets the requirements, approval to open is given at that inspection.</p></div></div>
+        <div class="step"><div><h3>Post the license</h3><p>The original license must be posted in a conspicuous place at the establishment.</p></div></div>
+        <div class="step"><div><h3>Renew annually</h3><p>The license is annual. Renewal repeats the license fee, the $5 technology fee and the $50 hospitality fee.</p></div></div>
+      </div>
+
+      <h2 id="commissary">Food carts, servicing areas and warewashing</h2>
+      <p>A food cart is the tighter case. It must be a single self-contained unit, and if it does not have an approved three-compartment sink installed, it needs a separate licensed facility or an agreement with one for warewashing. If the cart uses no multiuse utensils, the warewashing requirement drops away.</p>
+      <p>A servicing area covers what the cart cannot do: cleaning the vehicle and equipment, emptying liquid or solid waste, refilling water tanks or ice bins, and loading food. Food cannot be prepared or stored in a home, and water must come from an approved source such as a public supply or commercially bottled water.</p>
+
+      <h2 id="rejected">Why Minnesota applications stall</h2>
+      <ul>
+        <li><strong>Budgeting $455 and forgetting the $50.</strong> The hospitality fee is separate and applies to every licensed unit.</li>
+        <li><strong>Building before plan review.</strong> Construction may begin only after the approval report. Work done early may have to be redone.</li>
+        <li><strong>Assuming the $150 line is the whole category fee.</strong> The highest applicable category can be $430 or $670 for a medium- or high-risk menu.</li>
+        <li><strong>Buying a cart with no warewashing plan.</strong> Without an approved three-compartment sink, the cart needs a licensed facility agreement.</li>
+        <li><strong>Prepping at home.</strong> Food cannot be prepared or stored in a home, and the inspection looks for it.</li>
+        <li><strong>Missing the 21-day rule.</strong> Staying at one place longer than 21 days a year needs the regulatory authority’s approval.</li>
+        <li><strong>Letting the license lapse.</strong> Operating unlicensed adds $100 for a mobile unit, $200 for a food cart up to 30 days, or $450 after 30 days.</li>
+      </ul>
+
+      <h2 id="local">Where Minnesota splits between state and local</h2>
+      <p>Some cities and counties license food establishments under delegation from MDH. If yours does, the license fee is set locally and the application goes to that agency, but the $50 hospitality fee still goes to the state, due by July 1 each year. MDH-licensed units pay it at the same time as the license fee.</p>
+      <p>The menu matters as much as the address. A cart that sells only prepackaged food and a cart that cooks a full menu can land in different fee categories and different licensing offices. Ask both questions — who licenses this address, and which category this menu falls into — before pricing the year.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Minnesota first year is $700 for plan review, $455 for the license and $50 for the hospitality fee, plus any category uplift and the cost of a servicing area or warewashing agreement. The repeating number after that is $505.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#commissary"><span class="side-num">04</span>Carts and servicing</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>State vs local</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/permits/michigan/">Michigan permits</a></li>
+          <li><a href="/permits/missouri/">Missouri permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/illinois/">Illinois</a> and <a href="/permits/michigan/">Michigan</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

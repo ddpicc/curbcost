@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Massachusetts Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Massachusetts sets no statewide food truck fee. Each mobile food establishment needs a local board of health permit in every town where it operates.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Massachusetts' },
+];
+
+const faqs = [
+  {
+    q: 'Does Massachusetts issue a statewide food truck permit?',
+    a: 'No. A mobile food establishment is permitted by the local board of health for each municipality where it operates. The state sets the food code through the Department of Public Health, but the permit, the fee and its term come from the town.',
+  },
+  {
+    q: 'How much does a Massachusetts food truck permit cost?',
+    a: 'There is no statewide fee. Each local board of health sets its own. Cambridge, for example, lists a Mobile Food Server permit at $200 on its sanitary fee schedule, but that number does not carry to another town.',
+  },
+  {
+    q: 'Can one permit cover several towns?',
+    a: 'No. The state guidance is explicit that each mobile food establishment needs a separate permit from the local board of health for each facility and from each municipality where it intends to operate. A Boston permit does not license a truck in Somerville.',
+  },
+  {
+    q: 'Do Massachusetts food trucks need a commissary?',
+    a: 'Not always. The local board of health may require a servicing area — a base the unit returns to for cleaning, waste discharge, refilling tanks and loading food. If the unit cannot handle those tasks on board, expect the board to require one.',
+  },
+  {
+    q: 'How long does a Massachusetts permit take?',
+    a: 'No agency publishes a turnaround. Permit length is whatever the local board of health approves, and plan review runs on each board’s own schedule. Ask the board in the town where you plan to start.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/massachusetts/', image: '/og/massachusetts.png', section: 'Massachusetts permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="massachusetts" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Massachusetts"
+    title="Massachusetts food truck permits: one per town"
+    lede="Massachusetts has no state food truck license. The Division of Food Protection writes the retail food code, but every permit is issued by the local board of health in the town where the truck sells. A truck that works three towns needs three permits, and each board sets its own fee and term."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>No statewide MFE permit</small></dd></dl>
+      <dl class="fact"><dt>Permits per truck</dt><dd>One per town<small>Each municipality where it operates</small></dd></dl>
+      <dl class="fact"><dt>Fee</dt><dd>Varies<small>Set by the local board of health</small></dd></dl>
+      <dl class="fact"><dt>Plans</dt><dd>Required<small>Approved before you operate</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">What Massachusetts permits, and who issues it</h2>
+      <p>Massachusetts permits food trucks as mobile food establishments under the Retail Food Code. The definition is wide: an operation run from a movable motor-driven or propelled vehicle, a portable structure or a watercraft that can change location. That covers a truck, a trailer and a cart, and it covers the coffee cart as squarely as the barbecue rig.</p>
+      <p>The permit is local. Each mobile food establishment must have a separate permit from the local board of health for each mobile facility and from each municipality where it intends to operate. The permit may be issued for any period of time the board approves, and it should state the dates, the locations and any restrictions on the operation.</p>
+      <p>That structure is why two trucks with the same build can pay different amounts and run on different calendars. The state sets standards; the town sets the paperwork, the price and the calendar.</p>
+      <p><SourceLink href="https://www.mass.gov/info-details/mobile-food-establishment-questions-and-answers" label="Massachusetts mobile food establishment questions and answers" /></p>
+
+      <h2 id="costs">What a Massachusetts permit costs</h2>
+      <p>There is no state number to quote. The fee is a local decision, and the brief is worth reading for what a town can charge for: the permit itself, plan review, fire inspection and any vending license the town adds.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food establishment permit</th>
+                <td data-label="Issued by">Local board of health</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">One permit per facility per municipality. Term set by the board.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile Food Server permit, Cambridge</th>
+                <td data-label="Issued by">Cambridge Inspectional Services</td>
+                <td data-label="Cost" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">One city’s sanitary fee schedule, not a state rate.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Hawker and Peddler License</th>
+                <td data-label="Issued by">MA Division of Standards or the municipality</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Required for selling goods from place to place, including many trucks.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Ice Cream Truck Vendor permit</th>
+                <td data-label="Issued by">Municipal permitting authority</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Only for ice cream and prepackaged food sold from an ice cream truck.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Retail Seafood Truck permit</th>
+                <td data-label="Issued by">Division of Marine Fisheries</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Whole fish and live lobster or crab only. No shellfish, processing or shucking.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>No state MFE fee · local schedules</span>
+          <span>Cambridge figure is an example only</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.cambridgema.gov/inspection/foodandsanitarypermits/Fees" label="Cambridge sanitary fee schedule" /> · <SourceLink href="https://www.mass.gov/info-details/mobile-food-establishment-questions-and-answers" label="state list of additional permits" /></p>
+
+      <p>The $200 Cambridge figure is useful as a shape, not a budget. It tells you a town can price a mobile food server on its own schedule while the truck permit, the fire inspection and the vending license sit alongside it. Ask each board what it charges before you count on a number.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The state publishes the order, and it starts with the town list, not the truck.</p>
+      <div class="steps">
+        <div class="step"><div><h3>List every town you will work</h3><p>Each municipality is a separate permit. A route across three towns is three applications, three plan reviews and three fees, even if the truck never changes.</p></div></div>
+        <div class="step"><div><h3>Call each board of health before you build</h3><p>The state asks operators to contact the board before construction or renovation. Ask what plans it wants and whether it will require a servicing area.</p></div></div>
+        <div class="step"><div><h3>Submit plans and specifications</h3><p>The board approves plans that show the menu, the layout, the equipment types and the volume of food to be stored and prepared. The code allows the board to ask for more or to restrict the menu to what the unit can handle.</p></div></div>
+        <div class="step"><div><h3>Settle the servicing area question</h3><p>If the board requires a base, the base is inspected with the unit before the permit is issued. A base in another town may need its permit copied or a letter from its own board.</p></div></div>
+        <div class="step"><div><h3>Show water, restrooms and handwashing</h3><p>Water can come from bottled containers, a portable tank, an onboard tank or a hose to an approved source. Hand sinks must be within 25 feet of vendors handling exposed food, and restrooms must be available along the route.</p></div></div>
+        <div class="step"><div><h3>Pass the inspections and pay</h3><p>The health inspection is the core; some towns add a fire inspection and a vending license. The permit is issued with dates, locations and restrictions written on it.</p></div></div>
+        <div class="step"><div><h3>Repeat in the next town</h3><p>Nothing transfers. A new town means a new application, a new review and a new fee, and the term may not line up with the first town’s.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Massachusetts checklist</h2>
+      <ul class="checklist">
+        <li>Plans showing layout, equipment and finishes</li>
+        <li>Menu, with anything the unit cannot prepare or hold cut</li>
+        <li>Equipment list and specification sheets</li>
+        <li>Water supply plan and tank sizes</li>
+        <li>Hand sink within 25 feet of exposed food handling</li>
+        <li>Restroom arrangement for the route</li>
+        <li>Servicing area agreement, if the board requires one</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire extinguisher and suppression paperwork</li>
+        <li>Hawker and Peddler License, where the town asks for it</li>
+        <li>Ice cream truck or seafood truck permit, if either applies</li>
+      </ul>
+
+      <h2 id="rejected">Why Massachusetts applications stall</h2>
+      <ul>
+        <li><strong>Assuming one permit covers the state.</strong> The permit is per facility and per municipality. A route needs a permit in every town on it.</li>
+        <li><strong>Building before the plans are approved.</strong> The board reviews the layout and equipment first. Changes after the build cost more than changes on paper.</li>
+        <li><strong>Missing the servicing area requirement.</strong> A board can require a base for cleaning, waste, water and food loading, and it inspects that base with the unit.</li>
+        <li><strong>A hand sink out of reach.</strong> The 25-foot rule is written into the state guidance, and a sink across the truck fails it.</li>
+        <li><strong>Forgetting the vending license.</strong> The food permit is not the peddler license, and some towns require both before a truck can sell.</li>
+        <li><strong>A menu the unit cannot support.</strong> Boards can restrict the menu to what the equipment and storage can actually handle.</li>
+        <li><strong>Assuming the permit term is a year.</strong> The board sets the term, and it may not match your opening date or the next town’s.</li>
+      </ul>
+
+      <h2 id="local">Where Massachusetts is a town-by-town system</h2>
+      <p>Cambridge shows how much sits under one permit. A mobile food truck is inspected by the Cambridge Fire Department and by Inspectional Services, with a peddler truck inspection form signed at both. The truck must be parked on private property while vending, with a letter from the property owner naming the dates, the times and the truck. The packet then goes to the License Commission with the state hawker and peddler license and the truck registration.</p>
+      <p>Cambridge then splits the permission in two. An annual food permit plus an annual vending license covers one designated location; selling somewhere else needs a temporary food service permit and a one-day license for each instance. That is a city rule, not a state one, but it is the kind of rule that decides whether a route works.</p>
+      <p>Other towns will differ on fee, term, plan review and whether they want a servicing area. The practical move is to call the board in each town on the route, ask the same five questions, and price the answers before booking events.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Massachusetts first year is a stack of local bills, not one state fee. Count the permit in each town, the plan review, any vending license and any servicing area, then add the equipment work the board asks for.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Town differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/connecticut/">Connecticut permits</a></li>
+          <li><a href="/permits/new-york/">New York permits</a></li>
+          <li><a href="/permits/pennsylvania/">Pennsylvania permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/connecticut/">Connecticut</a> and <a href="/permits/new-york/">New York</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>
