@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Colorado Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Colorado charges $481 for a full-service mobile unit license, rising to $567 on January 1, 2027. Prepackaged-only units pay $338 and plan review adds $155.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Colorado' },
+];
+
+const faqs = [
+  {
+    q: 'How much is a Colorado food truck license?',
+    a: 'A full-service mobile unit is $481 a year from September 1, 2025, and the fee rises to $567 for licenses effective January 1, 2027, then $682 in 2028. A unit that only sells prepackaged food pays $338 now, $394 from 2027 and $475 from 2028.',
+  },
+  {
+    q: 'Who issues a Colorado food truck license?',
+    a: 'Usually your local public health agency. CDPHE itself licenses retail food establishments, mobile units included, in only 11 counties: Clear Creek, Dolores, Gilpin, Moffat, Ouray, Park (except the City of Aspen), Rio Blanco and San Juan. Anywhere else, contact the local public health agency for that area.',
+  },
+  {
+    q: 'Why does the fee go up in 2027?',
+    a: 'Senate Bill 25-285 set a graduated increase in retail food license fees after fees had stayed flat since 2015. The schedule runs $481, $567 and $682 for a full-service mobile unit, with the steps on January 1, 2027 and January 1, 2028.',
+  },
+  {
+    q: 'Can a Denver-licensed food truck operate statewide?',
+    a: 'Yes. A mobile unit with a valid and current Denver Retail Food License may operate in other Colorado counties without a second retail food license, if the owner gives each county a copy of the license at least 14 days before operating there. Local ordinances and inspections still apply.',
+  },
+  {
+    q: 'How long does a Colorado food truck license take?',
+    a: 'No agency publishes a total license turnaround. CDPHE says it responds to submitted plans within 14 days of receipt, which is a plan review response window, not a promise of when you can open. Ask the office that licenses you for its current schedule.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/colorado/', image: '/og/colorado.png', section: 'Colorado permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="colorado" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Colorado"
+    title="Colorado food truck licenses: one state fee, rising in 2027"
+    lede="Colorado fixes the mobile unit license fee in state law, so the number is the same across the state: $481 a year for a full-service unit, stepping to $567 on January 1, 2027 and $682 in 2028. Prepackaged-only units pay less. Who collects it depends on where you operate, because CDPHE itself licenses only 11 counties."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Full-service unit</dt><dd>$481<small>Annual, since 9/1/2025</small></dd></dl>
+      <dl class="fact"><dt>From 1/1/2027</dt><dd>$567<small>$682 from 1/1/2028</small></dd></dl>
+      <dl class="fact"><dt>Prepackaged only</dt><dd>$338<small>$394 from 2027</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$155<small>Plus hourly review, capped at $580</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Colorado food truck</h2>
+      <p>Colorado licenses food trucks, push-carts and trailers as retail food establishments. A mobile unit is its own licensing category with its own fee line. A truck also needs a Colorado sales tax license from the Department of Revenue; the health license alone does not make it legal to sell.</p>
+      <p>The agency that issues the license depends on the county. CDPHE's Retail Food Program licenses and inspects mobile food units in only 11 counties: Clear Creek, Dolores, Gilpin, Moffat, Ouray, Park except the City of Aspen, Rio Blanco and San Juan. Everywhere else, including the Front Range and the Denver metro, the local public health agency licenses the unit and collects the fee.</p>
+      <p>The fee itself is not a local decision. Senate Bill 25-285 set one statewide schedule for retail food licenses, mobile units included, with increases graduated over three years. A truck in Arapahoe County and a truck in Mesa County pay the same license amount.</p>
+      <p><SourceLink href="https://cdphe.colorado.gov/dehs/rf" label="CDPHE retail food program" /> · <SourceLink href="https://cdphe.colorado.gov/dehs/rf/licensing" label="CDPHE licensing and the 11 counties" /></p>
+
+      <h2 id="costs">What the license costs, and when it rises</h2>
+      <p>Colorado has two mobile unit categories. A full-service unit — one that cooks and serves a full menu — pays the top rate; a unit selling only prepackaged food pays the lower line. The dates matter more than the headline: a license effective on or after January 1, 2027 costs more than most guides still quote.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile unit, full service</th>
+                <td data-label="Issued by">CDPHE or local public health agency</td>
+                <td data-label="Cost" class="num">$481</td>
+                <td data-label="Notes" class="note-cell">Annual. $567 from 1/1/2027, $682 from 1/1/2028.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile unit, prepackaged food only</th>
+                <td data-label="Issued by">CDPHE or local public health agency</td>
+                <td data-label="Cost" class="num">$338</td>
+                <td data-label="Notes" class="note-cell">Annual. $394 from 1/1/2027, $475 from 1/1/2028.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review application</th>
+                <td data-label="Issued by">CDPHE</td>
+                <td data-label="Cost" class="num">$155</td>
+                <td data-label="Notes" class="note-cell">Paid with the packet. Review time is invoiced separately and capped at $580.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review, local agency</th>
+                <td data-label="Issued by">Local public health agency</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Local agencies run their own review and set their own charge. Ask for it in writing.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Sales tax license</th>
+                <td data-label="Issued by">Colorado Department of Revenue</td>
+                <td data-label="Cost" class="num">Required</td>
+                <td data-label="Notes" class="note-cell">Needed to operate a retail food establishment. Separate from the health license.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>State fee schedule · SB 25-285</span>
+          <span>Steps up 1/1/2027 and 1/1/2028</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://files.arapahoeco.gov/Public%20Health/Health%20Protection_Response/Environmental%20Health/RFE%20Fee%20Change%20Schedule_With%20Effective%20Dates_FNL_ENG%2020250828_v2.pdf" label="Retail food fee schedule with effective dates" /></p>
+
+      <p>Read the dates, not just the amount. A truck licensed in December 2026 pays $481 for that license year; a renewal that lands on or after January 1, 2027 falls under the $567 line. Budgeting on $481 for a truck you plan to launch in 2027 will leave you short.</p>
+      <p>Plan review is a separate bill. CDPHE charges a $155 application fee to submit, then invoices the actual review time when the plans are approved, capped at $580. That is the department's process for the counties it licenses; local agencies may charge differently, so ask before you submit drawings.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The order is set by CDPHE for the counties it licenses, and the logic carries to local agencies even where the forms differ.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Find out which agency licenses you</h3><p>If you will operate in one of the 11 CDPHE counties, the state is your licensing agency. Otherwise, contact the local public health agency for the county where the unit will operate.</p></div></div>
+        <div class="step"><div><h3>Submit the mobile unit plan review packet</h3><p>CDPHE asks for the mobile unit packet, not the fixed-location one, plus the $155 application fee. Check payable to CDPHE when you go through the state.</p></div></div>
+        <div class="step"><div><h3>Wait for the plan review response</h3><p>CDPHE says it responds to plans within 14 days of receipt. Incomplete plans or an unpaid application fee delay approval. That window is about the plans, not the whole license.</p></div></div>
+        <div class="step"><div><h3>Pay the review invoice and the license fee</h3><p>Once plans are approved, CDPHE invoices the review cost, capped at $580, and the license fee. A license application that did not come with the original submission is sent with the approval letter.</p></div></div>
+        <div class="step"><div><h3>Get the sales tax license</h3><p>The Department of Revenue sales tax license is required for every retail food establishment in Colorado. It runs alongside the health license, not after it.</p></div></div>
+        <div class="step"><div><h3>Clear the invoices and collect the permit</h3><p>The permit is issued once outstanding invoices are paid. CDPHE says construction or operation can begin when the plan approval letter arrives.</p></div></div>
+        <div class="step"><div><h3>Renew annually</h3><p>The license renews each year. Check the effective date on the renewal against the fee schedule before you budget the next one.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Colorado checklist</h2>
+      <ul class="checklist">
+        <li>Mobile unit plan review packet</li>
+        <li>Menu and food handling procedures</li>
+        <li>Facility floor plan and equipment layout</li>
+        <li>Equipment list by manufacturer and model number</li>
+        <li>Manufacturer specification sheets for each item</li>
+        <li>Mechanical diagrams: plumbing, lighting, electrical, ventilation</li>
+        <li>Interior finish schedule, with samples where asked</li>
+        <li>No home-use equipment anywhere in the unit</li>
+        <li>$155 plan review application fee, where CDPHE reviews</li>
+        <li>Colorado sales tax license from the Department of Revenue</li>
+        <li>Local business license, where the city requires one</li>
+      </ul>
+
+      <h2 id="rejected">Why Colorado applications stall</h2>
+      <ul>
+        <li><strong>Submitting to the wrong agency.</strong> CDPHE licenses 11 counties. A packet sent to the state from a Front Range county is a wasted review cycle, and the local agency will ask for its own paperwork.</li>
+        <li><strong>Using the fixed-location packet.</strong> CDPHE publishes separate plan review packets for fixed locations and mobile units. The mobile unit packet is the one that matches a truck.</li>
+        <li><strong>Home-use equipment.</strong> The department states that equipment designated for home use is not acceptable. A residential refrigerator or a household fryer fails review.</li>
+        <li><strong>An incomplete packet.</strong> The department warns that incomplete or incorrect plans, or an unpaid application fee, may delay final approval.</li>
+        <li><strong>Ignoring the sales tax license.</strong> The health permit does not cover sales tax registration. Both are required before you sell.</li>
+        <li><strong>Budgeting on $481 after 2026.</strong> The fee steps to $567 for licenses effective January 1, 2027 and $682 in 2028.</li>
+        <li><strong>Assuming Denver reciprocity is automatic.</strong> A Denver-licensed unit can work statewide, but the owner has to give each county a copy of the license at least 14 days before operating there.</li>
+      </ul>
+
+      <h2 id="local">Where Colorado is not one system</h2>
+      <p>Colorado has one fee schedule and dozens of licensing agencies. The 11 counties CDPHE licenses are mostly rural and mountain counties. Everywhere else, a local public health agency reviews plans, inspects the unit and collects the state fee, and local practice on plan review, commissary arrangements and inspection scheduling varies by agency.</p>
+      <p>Denver is the exception that matters for trucks that travel. A mobile unit with a valid and current Denver Retail Food License may operate in other counties without additional retail food licensing, provided the owner gives each county a copy of that license at least 14 days before operating there. Local ordinances, zoning and inspections still apply. Trucks licensed outside Denver need Denver's reciprocal licensing process instead.</p>
+      <p>Underneath sit the city layers: a local business license, zoning and parking rules, and event requirements. None are part of the retail food license or priced on the state schedule.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> the license is the smallest line in a Colorado first year. Plan review adds $155 up front and up to $580 when invoiced, and the license itself steps up on January 1, 2027. Ask the licensing agency for its plan review charge before you price the build.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Local differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/virginia/">Virginia permits</a></li>
+          <li><a href="/permits/tennessee/">Tennessee permits</a></li>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/virginia/">Virginia</a> and <a href="/permits/tennessee/">Tennessee</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

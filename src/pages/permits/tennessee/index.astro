@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Tennessee Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Tennessee charges a $210 state permit fee each year, and the county adds its own local fee. State rules also require a commissary base of operation.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Tennessee' },
+];
+
+const faqs = [
+  {
+    q: 'How much is a Tennessee food truck permit?',
+    a: 'The state permit fee is $210 a year. The county health department that issues the permit also charges its own local fee, set locally, so the total depends on the county. Ask your county for both numbers before you budget.',
+  },
+  {
+    q: 'Who issues a Tennessee food truck permit?',
+    a: 'The county health department. The Department of Health Food Safety Program sets the statewide food service rules and the permit standard, and the county issues the permit after an inspection shows the unit complies.',
+  },
+  {
+    q: 'Do Tennessee food trucks need a commissary?',
+    a: 'Yes. State rule 1200-23-1-.02 requires mobile food units to operate from a commissary or other fixed food service establishment, to use that facility for all supplies, and to be cleaned and serviced there as often as necessary.',
+  },
+  {
+    q: 'What happens if I open before I apply?',
+    a: 'State rule 1200-23-1-.04 assesses a late penalty on an initial or new permit application received more than 30 days after the unit first opened or operated. Renewals filed late carry a late penalty too.',
+  },
+  {
+    q: 'How long does a Tennessee food truck permit take?',
+    a: 'No agency publishes a turnaround. Inspections are scheduled by the county health department, so ask yours how far out its calendar runs before you set an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/tennessee/', image: '/og/tennessee.png', section: 'Tennessee permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="tennessee" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Tennessee"
+    title="Tennessee food truck permits: a state fee and a county fee"
+    lede="Tennessee splits the cost of a food truck permit. The state sets an annual permit fee of $210, and the county health department that issues the permit charges its own local fee on top. State rules also require the unit to work from a commissary, which is a cost most truck budgets miss."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State permit fee</dt><dd>$210<small>Annual, set by statute</small></dd></dl>
+      <dl class="fact"><dt>County fee</dt><dd>Varies<small>Set by the county</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>County<small>Health department, after inspection</small></dd></dl>
+      <dl class="fact"><dt>Commissary</dt><dd>Required<small>Rule 1200-23-1-.02</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits a Tennessee food truck</h2>
+      <p>Tennessee's rules define a mobile food unit simply: a food service establishment designed to be readily movable. The Tennessee Department of Health's Food Safety Program sets the statewide rulebook; the county health department does the application, the inspection and the issuing.</p>
+      <p>The rule is explicit about when the permit can be issued: after an inspection of the proposed facility shows it complies with the rules, and on a completed application with the applicable fees. No paper permit is issued ahead of an inspection.</p>
+      <p>Two limits catch buyers of existing trucks. A permit cannot be transferred from one location or person to another, so a new owner needs a new application. The rule also counts a change in the corporation that owns the establishment as a change of ownership — unless the federal tax identification number stays the same.</p>
+      <p><SourceLink href="https://www.tn.gov/health/health-program-areas/food-safety.html" label="Tennessee Department of Health food safety program" /> · <SourceLink href="https://publications.tnsosfiles.com/rules/1200/1200-23/1200-23-01.pdf" label="Rules of the Tennessee Department of Health, chapter 1200-23-1" /></p>
+
+      <h2 id="costs">What a Tennessee permit costs</h2>
+      <p>The fee has two layers, and only one is the same everywhere. The state permit fee is $210 a year. The county adds a local fee of its own, set locally, so trucks in neighboring counties can pay different totals.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Set or issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State food service permit</th>
+                <td data-label="Set or issued by">State fee, county issues the permit</td>
+                <td data-label="Cost" class="num">$210</td>
+                <td data-label="Notes" class="note-cell">Annual. Rule 1200-23-1-.04 sets fees as provided by statute.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">County local fee</th>
+                <td data-label="Set or issued by">County health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Charged on top of the state fee. Ask your county for its schedule.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Late penalty</th>
+                <td data-label="Set or issued by">Set by statute</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Applies to late renewals and to new applications filed more than 30 days after opening.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary base of operation</th>
+                <td data-label="Set or issued by">Private agreement</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Not a government fee, but a licensing requirement. The commissary must itself comply with the rules.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>State fee · T.C.A. Title 68, Chapter 14, Part 3</span>
+          <span>County fee set locally</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://publications.tnsosfiles.com/rules/1200/1200-23/1200-23-01.pdf" label="Rule 1200-23-1-.04, fees" /></p>
+
+      <p>The late penalty is the number to understand before you cook. Tennessee assesses it on a renewal filed after the deadline and on an initial application received more than 30 days after the unit first opened. Opening first and applying later is not a free grace period.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The rule sets the order, and everything starts at the county health department.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Get the application from the county</h3><p>A person planning to operate a food service establishment must obtain a written application, on the form the Commissioner provides, through the local county health department. That happens before you operate, not after.</p></div></div>
+        <div class="step"><div><h3>Submit a completed application with the fees</h3><p>The permit is issued on a completed application with the applicable fees. A new application is required for a facility that has never been permitted, for a change of ownership, and after a permit is revoked.</p></div></div>
+        <div class="step"><div><h3>Pass an inspection of the proposed facility</h3><p>The permit depends on an inspection showing the facility complies with the food service rules. The county schedules that inspection, and the county sets its own calendar.</p></div></div>
+        <div class="step"><div><h3>Post the permit where the inspector designates</h3><p>State law requires the permit to be posted in a conspicuous manner, and the rule defines that as the place the inspector designates at the time of inspection. You do not choose the spot.</p></div></div>
+        <div class="step"><div><h3>Open from a compliant commissary</h3><p>The commissary or fixed food service establishment you use as a base must itself be built and operated to the regulations. The state permit depends on that base, not just the truck.</p></div></div>
+        <div class="step"><div><h3>Renew before the deadline</h3><p>The permit renews annually. A late renewal draws the statutory late penalty, and a revoked permit needs a new application.</p></div></div>
+        <div class="step"><div><h3>File a new application if ownership changes</h3><p>Permits do not transfer between people or locations. A sale of the business, or of the corporation that owns it, triggers a new application unless the federal tax identification number is unchanged.</p></div></div>
+      </div>
+
+      <h2 id="commissary">The commissary rule</h2>
+      <p>Tennessee requires a commissary outright. Rule 1200-23-1-.02 states that mobile food units shall operate from a commissary or other fixed food service establishment, use that facility for all supplies, and be cleaned and serviced there as often as necessary.</p>
+      <p>The requirement reaches the base as well as the truck: the commissary or fixed establishment used as the base must be constructed and operated in compliance with the food service regulations. A convenient but unlicensed kitchen will not support the permit.</p>
+      <p>The rule also describes the servicing area at the base. It must have at least overhead protection for supplying, cleaning and servicing, and a place to flush and drain liquid waste separate from the water servicing and loading areas. The surface must be smooth and nonabsorbent, clean and graded to drain. Wastewater tanks are flushed and drained during servicing, and the waste goes to a sewage disposal system under the rules. Ask your county how it applies those requirements to your site.</p>
+
+      <h2 id="rejected">Why Tennessee applications stall</h2>
+      <ul>
+        <li><strong>Opening before applying.</strong> An application received more than 30 days after the unit first operated draws the statutory late penalty, and operating without a permit is a separate problem.</li>
+        <li><strong>Assuming $210 is the whole cost.</strong> The county adds its own local fee. Budget the total the county quotes, not the state number.</li>
+        <li><strong>No commissary.</strong> The rule requires a commissary or fixed food service establishment as the base of operation, and it has to comply with the regulations itself.</li>
+        <li><strong>Buying a permitted truck.</strong> Permits do not transfer to a new owner. The buyer starts a new application, inspection included.</li>
+        <li><strong>Relying on a corporation change argument.</strong> The rule looks at the federal tax identification number. A new corporation without that continuity is a change of ownership.</li>
+        <li><strong>Posting the permit in the wrong place.</strong> The inspector designates where the permit goes, and the rule forbids covering it up or moving it afterward.</li>
+        <li><strong>Missing the renewal.</strong> A late renewal carries a late penalty, and the county, not the state, is the office that handles it.</li>
+      </ul>
+
+      <h2 id="local">Where Tennessee is a county permit</h2>
+      <p>Tennessee has one rulebook and 95 counties issuing permits under it. The state standard — the definition, the inspection-before-permit sequence, the commissary requirement, the posting rule — does not change at the county line. What changes is the local fee, the application packet, and the inspection calendar.</p>
+      <p>That makes the county the only place to get a real number. Ask three questions before committing to a location: what is the local fee on top of the $210 state fee, what goes in the application packet, and how far out is the inspection calendar? Asking first avoids the two surprises — the local fee and the wait for a date.</p>
+      <p>Plan review is handled differently from county to county, and no statewide processing time is published. Treat the schedule question as part of the quote: both counties charge a local fee, but only one may fit an opening date next month.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> the first Tennessee year carries the $210 state fee, the county's local fee, and a commissary agreement the rule requires. Ask for the local fee and the inspection timeline in one call, then price the commissary before the build.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#commissary"><span class="side-num">04</span>The commissary rule</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/virginia/">Virginia permits</a></li>
+          <li><a href="/permits/georgia/">Georgia permits</a></li>
+          <li><a href="/permits/ohio/">Ohio permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/virginia/">Virginia</a> and <a href="/permits/georgia/">Georgia</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

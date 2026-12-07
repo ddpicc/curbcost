@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Virginia Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Virginia charges $40 a year for a mobile food unit permit and $40 for plan review on a new or remodeled unit. The permit is a sticker for the unit.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Virginia' },
+];
+
+const faqs = [
+  {
+    q: 'How much is a Virginia food truck permit?',
+    a: 'The annual permit fee is $40, paid to the local health department. A new, remodeled or change-of-ownership unit also pays a separate $40 plan review fee before the permit application goes in.',
+  },
+  {
+    q: 'Who issues a Virginia mobile food unit permit?',
+    a: 'The local health department for the jurisdiction where the unit is based. The Virginia Department of Health sets the fee and the food regulations; the district does the plan review, the inspection and the issuing.',
+  },
+  {
+    q: 'What does the Virginia permit look like?',
+    a: 'VDH issues mobile food unit permits as a sticker, and the sticker has to be prominently displayed on the unit. It is not a paper certificate for a binder.',
+  },
+  {
+    q: 'Do I need a commissary in Virginia?',
+    a: 'It depends on the locality and the unit. Some localities have ordinances requiring a commissary for every mobile food unit. In places without one, a commissary is required when the operator cannot show the unit is fully self-contained.',
+  },
+  {
+    q: 'How long does a Virginia food truck permit take?',
+    a: 'VDH publishes no approval timeline. The permit application is due at least 30 days before opening, and that is a filing deadline for you, not a processing promise. Ask your local health department for its current plan review and inspection schedule.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/virginia/', image: '/og/virginia.png', section: 'Virginia permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="virginia" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Virginia"
+    title="Virginia food truck permits: $40 for the license, $40 for the plans"
+    lede="Virginia licenses mobile food units through the local health district, and the state sets the price: $40 a year for the permit, plus $40 for plan review on a new or remodeled unit. The permit arrives as a sticker that has to be displayed on the truck. What changes from district to district is the paperwork, the commissary rule and the fire safety review."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual permit</dt><dd>$40<small>Paid to the local health district</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$40<small>New or remodeled unit</small></dd></dl>
+      <dl class="fact"><dt>Issued as</dt><dd>Sticker<small>Displayed on the unit</small></dd></dl>
+      <dl class="fact"><dt>Filing deadline</dt><dd>30 days<small>Before you open</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">What Virginia calls a food truck</h2>
+      <p>Virginia permits food trucks as mobile food units. The definition is broad: a restaurant mounted on wheels — a pushcart, trailer, truck, van or even a boat — that is readily movable during operation. The whole operation has to travel with it: equipment must be integral to the unit or attached to it, not set up beside it.</p>
+      <p>The permit comes from the local health department, not from Richmond. VDH's Office of Environmental Health Services writes the regulations and sets the fee; the district where the unit is based handles plan review, inspection and paperwork. Districts need not use identical forms, so the same $40 permit can be a slightly different process two counties over.</p>
+      <p>VDH issues mobile food unit permits as a sticker, and the sticker must be prominently displayed on the unit. That is the document an inspector or an event organizer will ask to see.</p>
+      <p><SourceLink href="https://www.vdh.virginia.gov/environmental-health/mobile-food-units/" label="VDH mobile food units" /> · <SourceLink href="https://www.vdh.virginia.gov/environmental-health/food-safety-in-virginia/" label="VDH food safety program" /></p>
+
+      <h2 id="costs">What a Virginia permit costs</h2>
+      <p>Virginia is cheap to license a truck in, but a first year charges the fee twice: once for plan review and once for the permit. They are separate applications with separate $40 payments, both to the local health department.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Paid to</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Annual mobile food unit permit</th>
+                <td data-label="Paid to">Local health department</td>
+                <td data-label="Cost" class="num">$40</td>
+                <td data-label="Notes" class="note-cell">Annual. The VDH permit form states the annual permit fee as $40.00.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Paid to">Local health department</td>
+                <td data-label="Cost" class="num">$40</td>
+                <td data-label="Notes" class="note-cell">For a new or remodeled unit, including a mobile food unit, and for a change of ownership.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary or servicing kitchen</th>
+                <td data-label="Paid to">Private agreement</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Not a government fee. Whether you need one at all depends on your locality and your unit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Certified Food Protection Manager</th>
+                <td data-label="Paid to">Accredited provider</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Course and exam are paid to the provider. The certificate is attached to the application where it applies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>VDH fee · read 2026-12-06</span>
+          <span>Local health department collects both charges</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.vdh.virginia.gov/environmental-health/food-safety-in-virginia/foodapplication" label="VDH applying for a food permit" /> · <SourceLink href="https://ris.dls.virginia.gov/uploads/12VAC5/forms/4Food%20Establishment%20Permit%20Application%20Form%20(eff.%2010%202026)-20261006101626.pdf" label="VDH food establishment permit application form" /></p>
+
+      <p>The $40 fee is set by the state and the same in every district; the district decides what it asks around it. Plan review is where the work sits, and where a first-time operator loses time. A complete plan review comes before the permit application, and a used truck new to the district is not exempt.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>VDH publishes the order, and it is strict: plan review first, the permit application second, and the inspection before the permit is issued.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Find your local health department</h3><p>Use the department for the jurisdiction where the establishment is located. Districts differ on forms and on local policies, so confirm the process with yours before you fill anything in.</p></div></div>
+        <div class="step"><div><h3>File the plan review application and pay $40</h3><p>Mobile food units go through plan review on a new unit, a remodel, or a change of ownership. The $40 goes to the local health department with the application.</p></div></div>
+        <div class="step"><div><h3>Make the changes the reviewer asks for</h3><p>VDH describes this as making any plan modifications needed for approval. Getting the drawings right at this stage is cheaper than changing a built-out truck.</p></div></div>
+        <div class="step"><div><h3>Submit the permit application and pay $40</h3><p>Once plan review is approved, file the foodservice permit application with the second $40 at least 30 days before opening. That date is a filing deadline, not a processing time.</p></div></div>
+        <div class="step"><div><h3>Request the pre-opening inspection</h3><p>VDH asks the operator to request an inspection of the facility before opening. The unit is checked against the approved plans and the food regulations.</p></div></div>
+        <div class="step"><div><h3>Display the sticker</h3><p>The permit is issued when the unit is complete and the inspection is in compliance. It comes as a sticker that must be prominently displayed on the unit.</p></div></div>
+        <div class="step"><div><h3>Renew annually</h3><p>The permit is annual. Renewal runs through the local health department on its own schedule; confirm the date with your district rather than assuming it follows your opening anniversary.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Virginia plan review packet</h2>
+      <p>VDH lists what a plan review application should contain. It is written for food establishments generally; on a mobile unit, the floor plan does the work of a building plan.</p>
+      <ul class="checklist">
+        <li>Scaled floor plans showing room layout, storage, lighting, plumbing and fixed equipment</li>
+        <li>The proposed location of all kitchen equipment</li>
+        <li>Electrical, mechanical and plumbing schedules for new construction or expansion</li>
+        <li>Site plan for new construction, including outside equipment such as dumpsters or a grease trap</li>
+        <li>Equipment list with manufacturer specification sheets</li>
+        <li>Proposed menu</li>
+        <li>Certified Food Protection Manager credentials</li>
+        <li>Commissary agreement, where the unit uses one</li>
+        <li>Written employee health policy, where the application asks for it</li>
+        <li>Vehicle identification number for the unit</li>
+        <li>Onsite sewage system paperwork, if the base uses a private system</li>
+      </ul>
+
+      <h2 id="rejected">Why Virginia applications stall</h2>
+      <ul>
+        <li><strong>Filing the permit application inside 30 days.</strong> It is due at least 30 days before opening; later puts your opening date at risk.</li>
+        <li><strong>Skipping plan review on a used truck.</strong> A new owner, a remodel or a new unit goes through plan review. A truck that was permitted for someone else does not carry its review with it.</li>
+        <li><strong>Using another district's form.</strong> Some localities have their own forms and policies. A form copied from a neighboring county can be the wrong one.</li>
+        <li><strong>No commissary agreement when one is required.</strong> If the locality requires a commissary, or the unit is not fully self-contained, the agreement is part of the packet.</li>
+        <li><strong>Missing manager certification.</strong> The plan review asks for Certified Food Protection Manager credentials, and the permit application asks whether the establishment has one and for the certificate.</li>
+        <li><strong>Treating the sticker as optional.</strong> The permit must be prominently displayed on the unit. An unposted permit is an easy citation.</li>
+        <li><strong>Forgetting the fire safety checklist.</strong> Mobile food establishment fire safety requirements sit with the Department of Fire Programs, separately from the health permit.</li>
+      </ul>
+
+      <h2 id="local">Where Virginia is a local permit</h2>
+      <p>The fee is uniform and the rulebook state-wide, but the experience varies by district. Commissaries are the clearest example. Some localities require one for every mobile food unit by local ordinance; where none exists, a commissary is required when the operator cannot show the unit is fully self-contained. The state lists the work a commissary can cover: prep that needs more room than the truck, storage, washing equipment in a three-compartment sink, restocking, and filling or emptying the water tanks.</p>
+      <p>The same truck can be self-sufficient in one county and need a commissary agreement in the next, so the commissary cost is a local variable. No single number belongs in a Virginia budget without the district's answer.</p>
+      <p>Fire safety is a second layer: since 2018, fire safety requirements specific to mobile food establishments sit with the Department of Housing and Community Development, and the Department of Fire Programs publishes a mobile food preparation vehicle checklist. That review sits beside the health permit.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a new Virginia unit pays $40 for plan review and $40 for the annual permit, plus a commissary agreement if your district or unit requires one. Ask the district two questions before signing a kitchen lease: does it require a commissary, and what does plan review expect from the drawings?</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>The MFU</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Plan review packet</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Local differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/tennessee/">Tennessee permits</a></li>
+          <li><a href="/permits/north-carolina/">North Carolina permits</a></li>
+          <li><a href="/permits/georgia/">Georgia permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/tennessee/">Tennessee</a> and <a href="/permits/north-carolina/">North Carolina</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>
