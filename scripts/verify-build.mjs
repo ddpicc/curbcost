@@ -31,6 +31,8 @@ const EXPECTED_PAGES = [
   '/permits/minnesota/',
   '/permits/missouri/',
   '/permits/oregon/',
+  '/permits/maryland/',
+  '/permits/new-jersey/',
   '/permits/arizona/phoenix/',
   '/permits/arizona/mesa/',
   '/permits/arizona/maricopa-county/',

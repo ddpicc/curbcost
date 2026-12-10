@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Maryland Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'Maryland sets no statewide food truck fee. The county health department where your base sits sets the price; one county charges $200 to $450.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Maryland' },
+];
+
+const faqs = [
+  {
+    q: 'Does Maryland issue a state food truck license?',
+    a: 'No. The Maryland Department of Health licenses food processing plants, milk and dairy operations through its Office of Food Protection, but its own licensing page sends retail food to the local health department. A food truck is retail food, so the license comes from the county.',
+  },
+  {
+    q: 'Which county issues a Maryland food truck license?',
+    a: 'The county health department where the unit’s base of operation is located. That county’s health board issues the license and sets both the fee and the renewal terms. A truck based in Baltimore County is licensed there, not by the state and not by the county where it happens to park.',
+  },
+  {
+    q: 'How much does a Maryland food truck license cost?',
+    a: 'There is no state fee. Counties set their own schedules. Somerset County’s 2026 application charges $450 at the high priority level, $350 at moderate and $200 at low priority, which shows how a county can price by risk. Ask your own county for its current schedule.',
+  },
+  {
+    q: 'Can a Maryland truck work more than one county?',
+    a: 'Only with a mobile reciprocity license. A unit licensed in its base county needs that additional license for each other county it operates in, and the county may not charge more than $300 for it under Health-General §21-304(f).',
+  },
+  {
+    q: 'How long does a Maryland license take?',
+    a: 'No statewide turnaround is published, because counties run their own intake and inspections. Confirm current scheduling with the county health department where you will be based before you plan an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/maryland/', image: '/og/maryland.png', section: 'Maryland permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="maryland" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Maryland"
+    title="Maryland food truck licenses: the county sets the price"
+    lede="Maryland has no state food truck license and no statewide fee. The Department of Health writes the food rules, but its own licensing page sends retail food to the local health department. The county where your base of operation sits issues the license, sets the fee and sets the renewal."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>No statewide truck license</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>County health dept<small>Where the base of operation sits</small></dd></dl>
+      <dl class="fact"><dt>Somerset, 2026</dt><dd>$450<small>High priority; $350 moderate, $200 low</small></dd></dl>
+      <dl class="fact"><dt>Reciprocity cap</dt><dd>$300<small>Other counties; Health-General §21-304(f)</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Maryland food truck</h2>
+      <p>Maryland separates food businesses by what they do. The Maryland Department of Health, through its Office of Food Protection, licenses food processing plants, milk producers, dairy plants and warehouses, and it publishes the fees and the application steps for each of those categories. Retail food is not on that list. The same page tells retail food operators to contact the local health department.</p>
+      <p>That single line decides the whole application. A food truck sells retail food to the public, so it is licensed by the county health department where the unit’s base of operation is located. The county health board issues the license, and the county sets the fee and the renewal terms. The state writes standards; the county runs the counter.</p>
+      <p>The county that matters is your base county, not the county with the busiest lunch crowd. A truck that keeps its commissary and paperwork in one county and sells in three others is licensed at home first.</p>
+      <p><SourceLink href="https://health.maryland.gov/phpa/OEHFP/OFPCHS/Pages/FoodLicensePermit.aspx" label="Maryland Department of Health licenses and permits" /></p>
+
+      <h2 id="costs">What a Maryland food truck license costs</h2>
+      <p>There is no state number to quote, so the honest answer is the county schedule. Somerset County’s 2026 application is a verified example, and it prices the license by priority level rather than by vehicle type.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State food truck license</th>
+                <td data-label="Issued by">Maryland Department of Health</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">No state-set fee. Retail food licensing goes to the county.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">County license, high priority</th>
+                <td data-label="Issued by">Somerset County</td>
+                <td data-label="Cost" class="num">$450</td>
+                <td data-label="Notes" class="note-cell">2026 application. Highest of the three priority levels.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">County license, moderate priority</th>
+                <td data-label="Issued by">Somerset County</td>
+                <td data-label="Cost" class="num">$350</td>
+                <td data-label="Notes" class="note-cell">2026 application. Middle priority level.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">County license, low priority</th>
+                <td data-label="Issued by">Somerset County</td>
+                <td data-label="Cost" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">2026 application. Lowest priority level.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile reciprocity license</th>
+                <td data-label="Issued by">Each other county</td>
+                <td data-label="Cost" class="num">Up to $300</td>
+                <td data-label="Notes" class="note-cell">A county may not charge more than $300. Health-General §21-304(f).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Somerset County 2026 application · verified 2026-12-06</span>
+          <span>Other counties set their own fees</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://health.maryland.gov/phpa/OEHFP/OFPCHS/Pages/FoodLicensePermit.aspx" label="Maryland Department of Health licenses and permits" /> · the Somerset figures come from the county’s 2026 license application.</p>
+
+      <p>Read the Somerset numbers as a shape, not a state rate. A county can price by risk level, and the spread is wide enough that the same truck could pay less than half at the low end.</p>
+
+      <h2 id="reciprocity">Working more than one county</h2>
+      <p>Maryland does not make a truck re-license from scratch in every county, but it does not let one license travel for free either. A unit licensed in its base county needs a mobile reciprocity license for each other county where it operates. The statute caps what a county may charge for that license at $300, which is a ceiling rather than a rate: a county can charge less, and the county you call will tell you what it actually charges.</p>
+      <p>The practical effect is a two-part budget. The base county license is priced on that county’s schedule, which in Somerset ranges from $200 to $450. Each additional county adds a reciprocity license of no more than $300. A route across four counties is one base license plus three reciprocity licenses, and the base county is the one where the commissary or the paperwork lives.</p>
+      <p>In Maryland the base county is a decision worth making deliberately: the county with the base of operation is the one that inspects and renews you.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The county runs the order. Start with the health department, not the truck.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Pick the base county</h3><p>The license is issued where the base of operation sits. Decide that before you sign a commissary agreement or a lease, because it sets the fee schedule and the inspector.</p></div></div>
+        <div class="step"><div><h3>Call that county’s health department</h3><p>Ask for the retail food license packet, the current fee schedule, the priority classification and how far out inspections are being scheduled. The state publishes no turnaround, so this call is the only reliable answer.</p></div></div>
+        <div class="step"><div><h3>Submit the application and plans</h3><p>The county’s packet covers the unit, the menu, the water and wastewater arrangements and the base of operation. Requirements differ by county, so use the packet you were sent rather than a copy from another county.</p></div></div>
+        <div class="step"><div><h3>Pay the fee for your priority level</h3><p>The fee follows the classification the county assigns. In Somerset that is $450, $350 or $200 depending on priority.</p></div></div>
+        <div class="step"><div><h3>Pass the inspection</h3><p>The county inspects the unit and, where it applies, the base of operation. Fixes found at inspection are cheaper than fixes found after an event booking.</p></div></div>
+        <div class="step"><div><h3>Add reciprocity for other counties</h3><p>For each county beyond the base, apply for the mobile reciprocity license. Budget up to $300 per county, and confirm the actual charge with that county.</p></div></div>
+        <div class="step"><div><h3>Renew annually</h3><p>The license renews every year. The county sets the renewal process, so put the date in the calendar at issuance rather than at the first reminder.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Maryland checklist</h2>
+      <ul class="checklist">
+        <li>Base of operation named, with a commissary or support agreement</li>
+        <li>County retail food application, complete</li>
+        <li>Menu and food process description for the priority classification</li>
+        <li>Unit layout and equipment specifications</li>
+        <li>Fresh and grey water tank capacities</li>
+        <li>Handwashing sink and warewashing arrangement</li>
+        <li>Wastewater disposal plan</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire suppression and extinguisher paperwork</li>
+        <li>Reciprocity applications for every other county on the route</li>
+        <li>Renewal date recorded at issuance</li>
+      </ul>
+
+      <h2 id="rejected">Why Maryland applications stall</h2>
+      <ul>
+        <li><strong>Calling the state first.</strong> The Department of Health licenses processors and dairy plants. Retail food goes to the county, and a state call only adds a week.</li>
+        <li><strong>Treating one county’s fee as the state rate.</strong> Somerset’s $200 to $450 spread is a county schedule. Another county may price differently and classify differently.</li>
+        <li><strong>Forgetting reciprocity.</strong> Selling in a second county without the mobile reciprocity license is the most common compliance gap on a multi-county route.</li>
+        <li><strong>Choosing the base county late.</strong> The base county sets the inspector, the fee and the renewal. Changing it later means a new application.</li>
+        <li><strong>Planning an opening date without asking about scheduling.</strong> No statewide turnaround is published, and inspection queues are local.</li>
+      </ul>
+
+      <h2 id="local">Where Maryland is a county system</h2>
+      <p>Somerset County shows the mechanics plainly. Its 2026 application asks the operator to declare a priority level and prices the license accordingly: $450 at high priority, $350 at moderate, $200 at low. The county, not the state, decides which level a unit lands in, which is why the same truck can be quoted two different numbers by two counties.</p>
+      <p>The reciprocity rule sits on top of that. Health-General §21-304(f) lets a county charge for a mobile reciprocity license but caps the charge at $300, so a truck can plan a multi-county route with a known ceiling.</p>
+      <p>The practical move is a single call to the base county with four questions: what priority level will this unit be, what is the fee at that level, what does the packet require, and how far out are inspections. Then a second call to each county on the route for its reciprocity charge.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Maryland first year is one base county license plus one reciprocity license per additional county. At Somerset’s high priority level that is $450 for the base, and up to $300 for each county beyond it.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#reciprocity"><span class="side-num">03</span>Multi-county</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/new-jersey/">New Jersey permits</a></li>
+          <li><a href="/permits/pennsylvania/">Pennsylvania permits</a></li>
+          <li><a href="/permits/virginia/">Virginia permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/new-jersey/">New Jersey</a> and <a href="/permits/pennsylvania/">Pennsylvania</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

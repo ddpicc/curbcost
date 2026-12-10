@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'New Jersey Food Truck Permit Cost & Requirements (2026)';
+const description =
+  'New Jersey sets no statewide food truck fee. Each municipal board of health licenses retail food under N.J.A.C. 8:24 and sets the price by local ordinance.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'New Jersey' },
+];
+
+const faqs = [
+  {
+    q: 'Does New Jersey issue a state food truck license?',
+    a: 'No. The Department of Health’s Public Health and Food Protection Program writes the retail food rules, but its own contact table sends the “Food Truck” line to “Your Local Health Department”. The license comes from the municipality, not the state.',
+  },
+  {
+    q: 'Who issues a New Jersey food truck license?',
+    a: 'The municipal board of health licenses the retail food establishment under N.J.A.C. 8:24. The fee is set by local ordinance, so it is a town-by-town decision rather than a state schedule.',
+  },
+  {
+    q: 'How much does a New Jersey food truck license cost?',
+    a: 'The state sets no fee, and town schedules differ, so the only honest answer is that it varies. Ask the board of health in the town where you will operate for its current retail food fee and its renewal terms.',
+  },
+  {
+    q: 'Are Turnpike and Parkway rest stops different?',
+    a: 'Yes. State-property sites such as the Turnpike and Parkway service areas are handled through the NJDOH Retail Food Project rather than the municipal board of health, so the application path and the fee arrangement are different from a town license.',
+  },
+  {
+    q: 'How long does a New Jersey license take?',
+    a: 'No statewide turnaround is published. Each municipal board of health runs its own intake, plan review and inspection, so ask the town you are applying in how far out it is scheduling.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/new-jersey/', image: '/og/new-jersey.png', section: 'New Jersey permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="new-jersey" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · New Jersey"
+    title="New Jersey food truck licenses: your town issues it"
+    lede="New Jersey has no state food truck license and no statewide fee. The Department of Health writes the retail food rules, but its own contact table points the food truck line at your local health department. The municipal board of health licenses the unit and the town sets the price by ordinance."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>No statewide truck license</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>Municipal board<small>Board of health in your town</small></dd></dl>
+      <dl class="fact"><dt>Fee</dt><dd>Varies<small>Set by local ordinance</small></dd></dl>
+      <dl class="fact"><dt>State sites</dt><dd>NJDOH project<small>Turnpike and Parkway service areas</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a New Jersey food truck</h2>
+      <p>New Jersey is a home-rule state for retail food, and the licensing follows. The Department of Health, through its Public Health and Food Protection Program, publishes the retail food rules. It does not issue the license. Its own contact table lists a row for food trucks and points that row at “Your Local Health Department”, which is about as direct as a state agency gets about who holds the pen.</p>
+      <p>The licensing authority is the municipal board of health. A food truck is a retail food establishment, and the board licenses it under N.J.A.C. 8:24. The fee is set by local ordinance, which means the price is a town decision, not a state schedule. The state rules set sanitation standards, not prices.</p>
+      <p>That split is the thing to hold on to when you budget. Two trucks with identical builds can be quoted different amounts in two towns a few miles apart. The state rulebook tells the inspector what to check; the town tells you what the check costs.</p>
+      <p><SourceLink href="https://www.nj.gov/health/ceohs/phfpp/retailfood/" label="NJDOH Public Health and Food Protection Program, retail food" /></p>
+
+      <h2 id="costs">What a New Jersey food truck license costs</h2>
+      <p>There is no state fee to quote, and there is no verified municipal figure to hand you. Rather than print an average that would be wrong in most of the state, this page says what is true: the fee varies by town, and the board of health in the town where you will operate is the only source for it.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State food truck license</th>
+                <td data-label="Issued by">NJ Department of Health</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">No state-set fee. The state writes standards; towns license.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Retail food license</th>
+                <td data-label="Issued by">Municipal board of health</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Licensed under N.J.A.C. 8:24. Fee set by local ordinance.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Renewal</th>
+                <td data-label="Issued by">Municipal board of health</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">The term and the renewal fee come from the town, not the state.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">State-property site, e.g. Turnpike or Parkway service area</th>
+                <td data-label="Issued by">NJDOH Retail Food Project</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">A separate path from a town license. Confirm the arrangement with the project.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>No state fee · municipal schedules</span>
+          <span>No county amounts verified · ask your town</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.nj.gov/health/ceohs/phfpp/retailfood/" label="NJDOH retail food program" /></p>
+
+      <p>When you call, ask four things and write the answers down: the retail food fee for a mobile unit, the renewal term and fee, what the packet requires, and whether the town wants plan review before the unit is built. Those answers turn a vague “it varies” into a number you can budget.</p>
+
+      <h2 id="state-sites">State-property sites are a separate path</h2>
+      <p>The one clear exception to the town rule is state property. Service areas on the Turnpike and the Parkway, and similar state-owned locations, are handled through the NJDOH Retail Food Project rather than the municipal board of health. If your plan is to park at a rest stop rather than on a Main Street lot, the application you need is not the one your town issues, and the fee arrangement is different too.</p>
+      <p>That matters before you buy, not after. An operator who assumes the town license covers a rest stop ends up with a permit that does not apply to the spot.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Because the town runs the process, the sequence starts with the town.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Decide which town you will operate in</h3><p>The license is municipal. A town you only drive through does not license you; the town where you set up and sell does.</p></div></div>
+        <div class="step"><div><h3>Call that board of health</h3><p>Ask for the retail food packet, the fee for a mobile unit, the renewal term, and whether plan review comes before construction. Ask how far out inspections are scheduled.</p></div></div>
+        <div class="step"><div><h3>Confirm the site is not state property</h3><p>If the spot is a Turnpike or Parkway service area or another state-owned site, the NJDOH Retail Food Project handles it instead. Settle that before filing with the town.</p></div></div>
+        <div class="step"><div><h3>Submit the packet and plans</h3><p>The town’s packet covers the unit, the menu, water and wastewater, and the base of operation. Use the packet the town sends, since requirements are local.</p></div></div>
+        <div class="step"><div><h3>Pay the local fee</h3><p>The fee is whatever the ordinance sets. There is no state schedule to check it against, so keep the town’s written fee schedule with your records.</p></div></div>
+        <div class="step"><div><h3>Pass inspection and post the license</h3><p>The board inspects the unit and issues the license.</p></div></div>
+        <div class="step"><div><h3>Renew on the town’s cycle</h3><p>Renewal terms vary by municipality. Record the date the town gives you at issuance, because it will not necessarily be twelve months from your opening.</p></div></div>
+      </div>
+
+      <h2 id="checklist">New Jersey checklist</h2>
+      <ul class="checklist">
+        <li>Town chosen, and its board of health contacted</li>
+        <li>Written fee schedule and renewal term from that town</li>
+        <li>Confirmation that the site is not state property</li>
+        <li>Retail food application packet, complete</li>
+        <li>Menu and food process description</li>
+        <li>Unit layout and equipment specifications</li>
+        <li>Fresh and grey water tank capacities</li>
+        <li>Handwashing and warewashing arrangement</li>
+        <li>Base of operation or commissary agreement</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Renewal date recorded at issuance</li>
+      </ul>
+
+      <h2 id="rejected">Why New Jersey applications stall</h2>
+      <ul>
+        <li><strong>Waiting for a state license.</strong> The Department of Health does not issue one for a food truck. Its contact table routes the question to the town, and time spent at the state level is time lost.</li>
+        <li><strong>Assuming a neighbouring town’s fee applies.</strong> Fees are set by local ordinance. A quote from one town is not a quote from yours.</li>
+        <li><strong>Treating the state code as a price list.</strong> N.J.A.C. 8:24 sets sanitation standards. It does not set the fee, and an inspector cannot quote one from it.</li>
+        <li><strong>Filing with the town for a state-owned site.</strong> Turnpike and Parkway service areas go through the NJDOH Retail Food Project. The wrong application is a denial with a delay attached.</li>
+        <li><strong>Building before plan review.</strong> Some towns review plans before construction. Ask first, because a rebuild costs more than a redraw.</li>
+        <li><strong>Assuming an annual renewal.</strong> The term is local and varies. Put the town’s date in the calendar at issuance.</li>
+      </ul>
+
+      <h2 id="local">Where New Jersey is a municipal system</h2>
+      <p>The pattern across the state is the same even though the numbers are not. The state health department writes and updates the retail food rules, publishes guidance for operators, and keeps the contact table that sends food truck questions to local health departments. Each municipality then licenses the establishment, sets its fee by ordinance and runs its own inspections.</p>
+      <p>For an operator, that means the useful research is a short list of towns rather than a state summary. Pick the towns you will actually sell in, call each board of health, and collect the same four answers from each: fee, renewal term, packet requirements and plan review timing. Where a town cannot answer on the phone, ask for the fee schedule in writing.</p>
+      <p>The exception is worth keeping separate in your notes. If a location is state property, the NJDOH Retail Food Project is the contact, and the town license conversation does not apply to that spot.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a New Jersey first year is a local fee with no state anchor, so do not carry a number over from another town or another state. Get the written schedule from the board of health in the town where you will operate, and add the renewal on the term it gives you.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#state-sites"><span class="side-num">03</span>State sites</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>Town differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/maryland/">Maryland permits</a></li>
+          <li><a href="/permits/pennsylvania/">Pennsylvania permits</a></li>
+          <li><a href="/permits/new-york/">New York permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/maryland/">Maryland</a> and <a href="/permits/pennsylvania/">Pennsylvania</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>
