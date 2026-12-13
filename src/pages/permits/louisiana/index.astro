@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Louisiana Food Truck Permit Cost & Rules (2026)';
+const description =
+  'Louisiana charges $150 for a first retail food permit from the parish sanitarian. Mobile units use the restaurant schedule and one permit covers the state.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Louisiana' },
+];
+
+const faqs = [
+  {
+    q: 'How much is a Louisiana food truck permit?',
+    a: 'The first retail food permit is $150. A mobile unit is charged on the same schedule as a restaurant, bar, meat market or seafood market, so a one-truck operation pays the first-permit rate. Additional permits held by the same operator drop to $112.50 each for the second through fourth, then $75 each.',
+  },
+  {
+    q: 'Who issues the permit?',
+    a: 'The State Sanitarian in the parish, working for the Louisiana Department of Health’s Office of Public Health. Plans review and permit issuance both run through that parish office.',
+  },
+  {
+    q: 'Do I need a new permit in every parish?',
+    a: 'No second permit fee is charged. A mobile unit permitted in one parish may operate in another without paying again: the sanitarian in the new parish inspects the vehicle, verifies that the fee was paid in the original parish, and issues a permit to operate without an additional fee.',
+  },
+  {
+    q: 'How long is a Louisiana retail food permit valid?',
+    a: 'The published fee schedule does not state a validity period, so this guide does not assume one. Ask the parish sanitarian how long the permit runs and when it has to be renewed before you plan the year around it.',
+  },
+  {
+    q: 'Is there a separate plan review for a new mobile unit?',
+    a: 'Yes, the department runs a plans-review step for new establishments and substantial renovations, and it publishes a mobile food establishment plans review questionnaire. Ask the parish sanitarian what the current submittal and fee requirements are for your unit.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/louisiana/', image: '/og/louisiana.png', section: 'Louisiana permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="louisiana" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Louisiana"
+    title="Louisiana food truck permits: $150 from the parish sanitarian"
+    lede="Louisiana licenses food trucks as retail food establishments. A first permit is $150, issued by the State Sanitarian in the parish where the unit operates, and a mobile unit is charged on the same schedule as a restaurant. One permit covers the state: moving into another parish means an inspection and a verification, not a second fee."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>First permit</dt><dd>$150<small>Retail food permit</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>Parish sanitarian<small>LDH Office of Public Health</small></dd></dl>
+      <dl class="fact"><dt>Second to fourth</dt><dd>$112.50<small>Each, same operator</small></dd></dl>
+      <dl class="fact"><dt>Fifth and beyond</dt><dd>$75<small>Each, same operator</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits a Louisiana food truck</h2>
+      <p>Louisiana runs retail food permitting through the Office of Public Health at the Department of Health, and the work happens in the parish. The department’s new-business guidance tells applicants to provide their documents to the State Sanitarians in the parish where they plan to operate; the same office handles plans review and permit issuance. There is no separate statewide food truck license to buy.</p>
+      <p>The fee schedule treats a mobile unit as a retail food establishment. Its mobile unit section says the charge is the same as the schedule for restaurants, bars, meat markets, seafood markets and similar establishments. In practice, that means the truck is not a special category with its own rate. It sits inside the general retail food ladder, and the ladder is what decides the bill.</p>
+      <p>One structural point saves operators money. The schedule states that a mobile unit permitted in one parish does not need another permit with additional fees to operate in another parish. Louisiana issues one state permit, and the parish offices coordinate.</p>
+      <p><SourceLink href="https://ldh.la.gov/assets/oph/Center-EH/sanitarian/RetailFoodPermitFeeSchedule2013Rev12-30-2013.pdf" label="LDH retail food permit fee schedule" /> · <SourceLink href="https://ldh.la.gov/page/for-new-businesses" label="LDH retail food for new businesses" /></p>
+
+      <h2 id="costs">What a Louisiana permit costs</h2>
+      <p>The schedule is short. It prices permits by how many the same operator holds, not by what kind of vehicle is being licensed.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">First retail food permit</th>
+                <td data-label="Issued by">Parish sanitarian</td>
+                <td data-label="Cost" class="num">$150</td>
+                <td data-label="Notes" class="note-cell">A one-truck operator pays this rate.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Second through fourth permit</th>
+                <td data-label="Issued by">Parish sanitarian</td>
+                <td data-label="Cost" class="num">$112.50 each</td>
+                <td data-label="Notes" class="note-cell">Same operator, additional establishments.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Fifth permit and beyond</th>
+                <td data-label="Issued by">Parish sanitarian</td>
+                <td data-label="Cost" class="num">$75 each</td>
+                <td data-label="Notes" class="note-cell">Same operator, each permit after the fourth.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile unit</th>
+                <td data-label="Issued by">Parish sanitarian</td>
+                <td data-label="Cost" class="num">Same schedule</td>
+                <td data-label="Notes" class="note-cell">Charged as a restaurant, bar, meat market or seafood market.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Operating in a second parish</th>
+                <td data-label="Issued by">Second parish sanitarian</td>
+                <td data-label="Cost" class="num">No additional permit fee</td>
+                <td data-label="Notes" class="note-cell">The new parish inspects and verifies payment in the original parish.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">City occupational license</th>
+                <td data-label="Issued by">City or parish</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Some parishes or cities require their own application before issuing it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Retail food permit fee schedule</span>
+          <span>Rates follow permit count, not vehicle class</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://ldh.la.gov/assets/oph/Center-EH/sanitarian/RetailFoodPermitFeeSchedule2013Rev12-30-2013.pdf" label="Retail Food Permit Fee Schedule, LDH" /></p>
+
+      <p>The ladder is easy to misread. “Second through fourth permit” does not mean a second truck is charged less because it is a different kind of vehicle. It means the second, third and fourth permits held by one operator cost $112.50 each, and every permit after the fourth costs $75. A five-permit operator pays $150, then $112.50 three times, then $75 once. A single-truck operator pays $150 and never touches the other lines.</p>
+      <p>The mobile unit line confirms where a truck sits: same as the restaurant schedule.</p>
+
+      <h2 id="parishes">Operating in more than one parish</h2>
+      <p>Louisiana’s cross-parish rule is the most useful thing on the schedule for a truck that travels. A mobile unit permitted in one parish does not need another permit with additional fees to operate in another parish. The steps are administrative, not financial.</p>
+      <p>Contact the sanitarian in the parish where you want to operate and ask to have the vehicle inspected. After approval, and after that sanitarian verifies the fee was paid in the original parish, a permit to operate is issued without an additional fee. The schedule adds a caveat: in some parishes or cities, another application may be necessary before the city occupational license is issued, so the health permit can be settled while a municipal step is still open.</p>
+      <p>Keep the original parish paperwork where you can produce it: the second parish is verifying a payment made somewhere else.</p>
+
+      <h2 id="term">The term is not on the schedule</h2>
+      <p>The published fee schedule prices permits but does not state how long one stays valid. This guide will not fill that gap with an assumption, because a renewal date guessed wrong is a closure notice. Ask the parish sanitarian, in writing if you can, how long the permit runs and when renewal is due, then put that date on the calendar the day the permit arrives.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Louisiana’s process runs through one office, so the sequence starts with the parish rather than a state form.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Call the State Sanitarian in the parish</h3><p>Start with the parish where the truck will be based. Ask for the retail food application, the plans-review requirements and the current fee for a first permit.</p></div></div>
+        <div class="step"><div><h3>Submit the plans-review material</h3><p>New establishments and substantial renovations go through plans review. The department publishes a mobile food establishment plans review questionnaire and a pre-opening checklist; ask the sanitarian which documents apply to your unit.</p></div></div>
+        <div class="step"><div><h3>Complete the application</h3><p>Name the operator, the unit and the operating address or commissary. The permit belongs to that establishment, so the details have to match the truck as built.</p></div></div>
+        <div class="step"><div><h3>Have the vehicle inspected</h3><p>The sanitarian inspects the unit before the permit is issued. Fix anything on the pre-opening checklist before that visit rather than after it.</p></div></div>
+        <div class="step"><div><h3>Pay the first-permit fee</h3><p>A first retail food permit is $150. The mobile unit is charged on the restaurant schedule, so a single truck pays the first-permit rate rather than a separate truck rate.</p></div></div>
+        <div class="step"><div><h3>Add other parishes by verification</h3><p>For a second parish, contact its sanitarian, arrange the vehicle inspection, and let the office verify the fee paid in the original parish. No additional permit fee is charged for that move.</p></div></div>
+        <div class="step"><div><h3>Check the city layer</h3><p>Ask whether the city or parish requires its own application or occupational license. That step sits outside the health permit and can run on its own timeline.</p></div></div>
+      </div>
+
+      <h2 id="rejected">Why Louisiana applications stall</h2>
+      <ul>
+        <li><strong>Assuming a second parish means a second $150.</strong> The schedule says no additional permit fee; the new parish inspects and verifies the original payment instead.</li>
+        <li><strong>Reading the $112.50 tier as a truck discount.</strong> It is a second-permit rate for the same operator, not a cheaper class of vehicle.</li>
+        <li><strong>Skipping plans review.</strong> New units go through it, and the department publishes a questionnaire specifically for mobile food establishments.</li>
+        <li><strong>Guessing the renewal date.</strong> The fee schedule does not state a validity period. Ask the parish sanitarian and record the answer.</li>
+        <li><strong>Forgetting the city occupational license.</strong> Some parishes or cities require another application before issuing it, separately from the health permit.</li>
+        <li><strong>Arriving in a new parish without the original receipt.</strong> The verification step depends on proof that the fee was paid where the unit was first permitted.</li>
+      </ul>
+
+      <h2 id="local">Where Louisiana is a parish system</h2>
+      <p>Louisiana has 64 parishes, and the State Sanitarian in each one is the local face of the same state department. That makes the fee uniform in structure, since the schedule is published by LDH, while the paperwork and the inspection calendar stay local. A truck that works one parish deals with one office; a truck that works four deals with four.</p>
+      <p>The questions to ask each parish are consistent: what does plans review require for this unit, when can the vehicle be inspected, what proof of the original payment do you need, and does the city require its own occupational license. Getting those answers before the route is booked is cheaper than getting them at the first event.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Louisiana first year is the $150 first retail food permit, the plans-review step for a new unit, and any city occupational license. A second truck under the same ownership joins the $112.50 tier; a second parish adds inspection and verification, not another permit fee.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#parishes"><span class="side-num">03</span>Second parish</a></li>
+          <li><a href="#term"><span class="side-num">04</span>Permit term</a></li>
+          <li><a href="#steps"><span class="side-num">05</span>Application order</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>Parish differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/texas/">Texas permits</a></li>
+          <li><a href="/permits/alabama/">Alabama permits</a></li>
+          <li><a href="/permits/georgia/">Georgia permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/texas/">Texas</a> and <a href="/permits/alabama/">Alabama</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

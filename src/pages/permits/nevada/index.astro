@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Nevada Food Truck Permit Cost & Rules (2026)';
+const description =
+  'Nevada sets no state food truck fee. Clark County’s health district charges $335 a year for a mobile food service permit, and plan review adds $658.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Nevada' },
+];
+
+const faqs = [
+  {
+    q: 'Does Nevada issue a state food truck permit?',
+    a: 'No. Nevada has no state retail food permit for a food truck and no state fee. The local health district issues the permit and sets the charge, and each district publishes its own fee schedule.',
+  },
+  {
+    q: 'How much is a food truck permit in Clark County?',
+    a: 'The Southern Nevada Health District fee schedule effective July 1, 2026 lists mobile food service at $335 a year. A self-service truck selling only prepackaged food is also $335. Plan review for mobile food service is a separate $658.',
+  },
+  {
+    q: 'What is the difference between the two $335 lines?',
+    a: 'Line 1083 covers mobile food service, a truck that prepares and serves food. Line 1081 covers a self-service, prepackaged food truck. They are separate permit categories that happen to carry the same annual charge on the current schedule.',
+  },
+  {
+    q: 'Is plan review charged every year?',
+    a: 'The $658 is a plan review fee, not the annual permit. It applies when the district reviews plans for a new mobile food service unit or a remodel, separately from the yearly permit charge.',
+  },
+  {
+    q: 'How long does a Nevada permit take?',
+    a: 'No statewide turnaround is published because licensing is local. Plan review and the pre-opening inspection run on the health district’s calendar, so ask the district how far out it is scheduling when you submit.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/nevada/', image: '/og/nevada.png', section: 'Nevada permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="nevada" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Nevada"
+    title="Nevada food truck permits: the health district licenses, not the state"
+    lede="Nevada does not issue a state retail food permit and charges no state fee. The local health district licenses the truck, inspects it and sets the price. In Clark County that is the Southern Nevada Health District, where mobile food service runs $335 a year and plan review adds $658."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>No state retail food permit</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>Local health district<small>The district for your county</small></dd></dl>
+      <dl class="fact"><dt>Clark County</dt><dd>$335<small>Mobile food service, annual</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$658<small>Clark County, separate fee</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Nevada food truck</h2>
+      <p>Nevada splits public health by county, and food truck licensing follows that map. There is no state retail food permit to apply for and no state fee; the health district that serves the county issues the permit, inspects the unit and publishes the fee. Clark County, where Las Vegas sits, is licensed by the Southern Nevada Health District. Other counties use their own district and their own schedule.</p>
+      <p>For a truck, the practical consequence is that the first call is local. The state health department is not the licensing office, and asking it for a Nevada food truck permit produces a referral, not an application. The district’s environmental health division is where the paperwork, the plan review and the annual permit live.</p>
+      <p>Clark County also shows how the fee schedule is organized. It lists permit categories by establishment type, then lists plan review fees separately with an FPR prefix. A mobile food service unit appears in both places: once as an annual permit and once as a plan review item, which is why the annual charge and the review charge should never be added together as if they were the same bill.</p>
+      <p><SourceLink href="https://media.southernnevadahealthdistrict.org/download/eh/2022/fees/SNHD-Environmental-Health-Fee-Schedule-Effective-20220701b.pdf" label="SNHD Environmental Health Fee Schedule, effective 07/01/2026" /> · <SourceLink href="https://www.southernnevadahealthdistrict.org/programs/environmental-health/" label="Southern Nevada Health District environmental health" /></p>
+
+      <h2 id="costs">What a Nevada permit costs</h2>
+      <p>Nevada has no state number to quote. Clark County’s schedule is the clearest published example, and it is effective July 1, 2026.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State retail food permit</th>
+                <td data-label="Issued by">—</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">No state agency issues the truck permit or sets a state fee.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food service, Clark County</th>
+                <td data-label="Issued by">Southern Nevada Health District</td>
+                <td data-label="Cost" class="num">$335</td>
+                <td data-label="Notes" class="note-cell">Annual permit, line 1083 on the schedule.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Self-service prepackaged food truck, Clark County</th>
+                <td data-label="Issued by">Southern Nevada Health District</td>
+                <td data-label="Cost" class="num">$335</td>
+                <td data-label="Notes" class="note-cell">Annual permit, line 1081. A separate category at the same rate.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review, mobile food service</th>
+                <td data-label="Issued by">Southern Nevada Health District</td>
+                <td data-label="Cost" class="num">$658</td>
+                <td data-label="Notes" class="note-cell">Line 5083. Charged for plan review, separate from the annual permit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Permit in another county</th>
+                <td data-label="Issued by">That county’s health district</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Each district publishes its own schedule.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">City or county business license</th>
+                <td data-label="Issued by">City or county</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the health district permit.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>SNHD schedule · effective 07/01/2026</span>
+          <span>Other districts set their own fees</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://media.southernnevadahealthdistrict.org/download/eh/2022/fees/SNHD-Environmental-Health-Fee-Schedule-Effective-20220701b.pdf" label="Southern Nevada Health District fee schedule" /></p>
+
+      <p>The two $335 lines are the part operators misread. Line 1083 is mobile food service, a truck that prepares and serves food. Line 1081 is a self-service truck selling only prepackaged food. They are distinct categories on the schedule with the same annual charge, so a prepackaged-only operator is not exempt from licensing, and a cooking truck is not charged more than a prepackaged one on this schedule.</p>
+
+      <h2 id="clark">How the Clark County numbers fit together</h2>
+      <p>A new mobile food service unit in Clark County meets two charges, not one. The plan review line is $658, and the annual mobile food service permit is $335. The review fee is tied to the plan review of a new unit or a remodel; the permit fee is the yearly charge to operate.</p>
+      <p>Budget the first year as both, and the years after as the annual permit unless the unit is rebuilt or substantially changed. The schedule lists one annual fee for the category and keeps plan review on its own line; confirm with the district whether a renewal is billed the same way.</p>
+      <p>The rest of the schedule confirms the structure: plan review items carry the FPR prefix and sit in their own numbering range, while annual permits sit in the permit range.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Nevada’s process is district by district. The order below is the one the fee structure implies, and each step should be confirmed with your district.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Call the health district for the county</h3><p>Ask which permit category fits the truck, what the plan review packet requires, and what the current annual fee is. In Clark County, name mobile food service or self-service prepackaged explicitly.</p></div></div>
+        <div class="step"><div><h3>Submit plans and pay the review fee</h3><p>In Clark County the mobile food service plan review is $658. Plans go in before construction, so a build that starts early may have to be changed.</p></div></div>
+        <div class="step"><div><h3>Build to the approved plans</h3><p>Equipment, sinks, tanks and finishes have to match what was reviewed.</p></div></div>
+        <div class="step"><div><h3>Arrange the servicing side</h3><p>Ask the district what it requires for commissary, water, wastewater and restroom access. Those arrangements are part of the inspection even when a private kitchen supplies them.</p></div></div>
+        <div class="step"><div><h3>Pass the pre-opening inspection</h3><p>Book the inspection when the build is finished. No district publishes a statewide turnaround, so ask how far out it is scheduling before you set an opening date.</p></div></div>
+        <div class="step"><div><h3>Pay the annual permit</h3><p>In Clark County that is $335 for mobile food service or $335 for a self-service prepackaged truck. Post the permit as the district directs.</p></div></div>
+        <div class="step"><div><h3>Renew each year and before you move counties</h3><p>The permit is annual and local. A move to another county means a different district, a different schedule and a fresh application.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Nevada checklist</h2>
+      <ul class="checklist">
+        <li>Health district identified for the county where the truck will operate</li>
+        <li>Permit category confirmed: mobile food service or self-service prepackaged</li>
+        <li>Plan review packet and review fee</li>
+        <li>Unit layout matching the approved plans</li>
+        <li>Fresh water and wastewater tank details</li>
+        <li>Hand sink, warewashing and refrigeration</li>
+        <li>Commissary or servicing arrangement, as the district requires</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire extinguisher and suppression paperwork</li>
+        <li>City or county business license, where required</li>
+        <li>Annual permit fee for the category</li>
+      </ul>
+
+      <h2 id="rejected">Why Nevada applications stall</h2>
+      <ul>
+        <li><strong>Waiting for a state permit.</strong> There is no state retail food permit. The health district is the licensing office.</li>
+        <li><strong>Treating the $658 as the annual fee.</strong> It is plan review. The yearly permit is a separate line, $335 for mobile food service in Clark County.</li>
+        <li><strong>Assuming a prepackaged-only truck needs no permit.</strong> It has its own category, line 1081, at $335.</li>
+        <li><strong>Quoting Clark County across the state.</strong> Other counties use their own health district schedules, and their numbers are not this one.</li>
+        <li><strong>Building before plan review.</strong> The review approves a layout, and the inspection checks the build against it.</li>
+        <li><strong>Skipping the servicing plan.</strong> Ask the district what it wants for commissary, water and waste before the inspection, not at it.</li>
+        <li><strong>Letting the annual permit lapse.</strong> The permit is yearly.</li>
+      </ul>
+
+      <h2 id="local">Where Nevada is a district system</h2>
+      <p>Nevada has no state food truck fee, so every dollar question goes to a health district. Clark County’s Southern Nevada Health District publishes a full schedule; the state’s other counties publish theirs through their own districts, and the amounts differ. A truck that works the Las Vegas valley and a truck that works a rural county are dealing with different offices and different prices.</p>
+      <p>Ask each district four questions: which category fits this truck, what does plan review cost and require, what is the annual permit fee, and how far out is the inspection calendar. Add the city or county business license, which is separate from the health permit and set by a different office.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Clark County first year for a new mobile food service unit is the $658 plan review plus the $335 annual permit, before equipment and any servicing arrangement. A self-service prepackaged truck pays the $335 annual permit and its own review requirements. Outside Clark County, get the district’s schedule before pricing the year.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#clark"><span class="side-num">03</span>Clark County</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>District differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/arizona/">Arizona permits</a></li>
+          <li><a href="/permits/california/">California permits</a></li>
+          <li><a href="/permits/utah/">Utah permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/arizona/">Arizona</a> and <a href="/permits/california/">California</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

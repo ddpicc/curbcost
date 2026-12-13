@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Iowa Food Truck License Cost & Rules (2026)';
+const description =
+  'Iowa charges $250 a year to license a mobile food unit or pushcart, and the license runs one year from the date it is issued. DIAL issues it statewide.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Iowa' },
+];
+
+const faqs = [
+  {
+    q: 'How much is an Iowa food truck license?',
+    a: 'A mobile food unit or pushcart pays $250 for the annual license. Iowa Code section 137F.6(1)(a) sets the amount, and it is a state license, so there is no separate local food license fee on top of it.',
+  },
+  {
+    q: 'Who issues the license?',
+    a: 'The Department of Inspections, Appeals, and Licensing, through its Food Safety Bureau. DIAL is the regulatory authority for food establishments in Iowa and licenses mobile units and pushcarts directly.',
+  },
+  {
+    q: 'Is the $50 temporary event fee the same as the truck license?',
+    a: 'No. The fee section lists a $50 fee for a temporary food establishment at a single event, and a $200 annual fee for one operating multiple nonconcurrent events in a calendar year. Those are temporary licenses, separate from the $250 mobile food unit or pushcart license.',
+  },
+  {
+    q: 'When does the Iowa license expire?',
+    a: 'One year from the date it is issued. Section 137F.4 states that a license expires one year from the date of issue, and it is renewable if the renewal application is made before expiration or within sixty days after it.',
+  },
+  {
+    q: 'Does the city charge a separate food license fee?',
+    a: 'Not a state-level food license fee. Iowa’s state license is issued by DIAL, and a city may contract with DIAL to license and inspect establishments and keep the fees, so the office you deal with can be local even though the license is the state one. City vendor or business rules can still apply separately.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/iowa/', image: '/og/iowa.png', section: 'Iowa permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="iowa" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Iowa"
+    title="Iowa food truck licenses: $250 a year from DIAL"
+    lede="Iowa licenses food trucks at the state level. A mobile food unit or pushcart pays $250 for an annual license issued by the Department of Inspections, Appeals, and Licensing, and the license expires one year from the date it is issued. There is no separate local food license fee stacked on top."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual license</dt><dd>$250<small>Mobile food unit or pushcart</small></dd></dl>
+      <dl class="fact"><dt>Term</dt><dd>One year<small>From the date of issue</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>DIAL<small>Food Safety Bureau</small></dd></dl>
+      <dl class="fact"><dt>Local add-on</dt><dd>None<small>No separate local food fee</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses an Iowa food truck</h2>
+      <p>Iowa is one of the simpler states to price because the license comes from one agency and the fee is in the statute. The Department of Inspections, Appeals, and Licensing, through its Food Safety Bureau, is the regulatory authority for food establishments, and it issues the license for a mobile food unit or pushcart directly.</p>
+      <p>The amount is written into Iowa Code section 137F.6. Subsection 1(a) says the regulatory authority shall collect an annual license fee, and for a mobile food unit or pushcart it is two hundred fifty dollars. It is the state fee, and because DIAL issues the license, the operator does not also pay a county or city food license fee for the same unit.</p>
+      <p>That statewide structure is the main difference between Iowa and the states where every county prices its own permit. What stays local is where the application goes and who inspects, since a city may contract with DIAL.</p>
+      <p><SourceLink href="https://www.legis.iowa.gov/docs/ico/section/137F.6.pdf" label="Iowa Code section 137F.6, license fees" /> · <SourceLink href="https://dial.iowa.gov/licenses/food-establishments-hotels" label="DIAL food establishment licensing" /></p>
+
+      <h2 id="costs">What an Iowa food truck license costs</h2>
+      <p>One number covers the truck. The other amounts in the same subsection belong to different license types and should not be folded into the truck budget.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food unit or pushcart license</th>
+                <td data-label="Issued by">DIAL</td>
+                <td data-label="Cost" class="num">$250</td>
+                <td data-label="Notes" class="note-cell">Annual, under Iowa Code 137F.6(1)(a).</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Temporary food establishment, single event</th>
+                <td data-label="Issued by">DIAL or contracting city</td>
+                <td data-label="Cost" class="num">$50</td>
+                <td data-label="Notes" class="note-cell">Per fixed location, for one event. A separate license type.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Temporary food establishment, multiple events</th>
+                <td data-label="Issued by">DIAL or contracting city</td>
+                <td data-label="Cost" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">Per establishment, statewide, for nonconcurrent events in a calendar year.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Local food license fee</th>
+                <td data-label="Issued by">—</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">DIAL issues the state license. A city may contract with DIAL and keep the fees.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">City vendor or business license</th>
+                <td data-label="Issued by">City</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the food license and set by the city.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Iowa Code 137F.6 · read 2026-12-13</span>
+          <span>One state fee, no local food fee</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.legis.iowa.gov/docs/ico/section/137F.6.pdf" label="Iowa Code 137F.6, license fees" /></p>
+
+      <p>Read the $250 as the whole food license bill. A truck that also works festivals does not pay the $50 or $200 temporary fee instead of the $250; those lines license a temporary food establishment, which is a different thing from the mobile unit.</p>
+
+      <h2 id="not">The temporary fees, and why they are not the truck license</h2>
+      <p>Iowa’s fee section lists three food licenses close together, which is where budgets go wrong. The first is the mobile food unit or pushcart license at $250. The second is a temporary food establishment license for a single event at a fixed location, $50. The third is a temporary food establishment license for multiple nonconcurrent events during a calendar year, $200 per establishment on a statewide basis.</p>
+      <p>The temporary licenses are written for events, not for a truck that operates as a business. They do not replace the $250 unit license, and paying one does not convert a mobile food unit into a temporary establishment. An operator running a truck and also sponsoring a stand at a fair should expect them to be separate licenses with separate fees.</p>
+      <p>If the plan is a season of one-off events rather than regular service, ask DIAL which license type matches how the business actually operates.</p>
+
+      <h2 id="term">How long the license lasts</h2>
+      <p>The term is fixed by statute and it is not a calendar year. Section 137F.4 states that a license expires one year from the date of issue. A license issued in March runs to March; one issued in September runs to September. Renewal is available if the application is made before expiration or within sixty days after it.</p>
+      <p>That matters for planning: the anniversary is the issue date, not January 1. Put the date on the calendar when the license arrives.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Iowa’s order is state-led, with the possibility of a local office handling the paperwork under contract.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Confirm who handles your area</h3><p>DIAL licenses statewide, but a city may contract with DIAL to license and inspect establishments and keep the fees. Ask DIAL which office will process the application for your base.</p></div></div>
+        <div class="step"><div><h3>Request the mobile food unit application</h3><p>Ask for the license application, the plan or menu information the unit needs, and the inspection process.</p></div></div>
+        <div class="step"><div><h3>Describe the unit and its service arrangement</h3><p>Submit the layout, equipment, water and wastewater details, and where the unit is cleaned and serviced.</p></div></div>
+        <div class="step"><div><h3>Schedule the inspection</h3><p>The unit is inspected before the license is issued. No statewide turnaround is published, so ask the office how far out it is scheduling before you commit to an opening date.</p></div></div>
+        <div class="step"><div><h3>Pay the $250 and collect the license</h3><p>The annual license fee for a mobile food unit or pushcart is $250.</p></div></div>
+        <div class="step"><div><h3>Post it and note the anniversary</h3><p>The license expires one year from the date of issue. Renew before that date, or within sixty days after it, to keep operating without a gap.</p></div></div>
+        <div class="step"><div><h3>Check the city layer separately</h3><p>A city vendor permit, business license or parking rule is not the food license. Confirm those with the city where the truck will stand.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Iowa checklist</h2>
+      <ul class="checklist">
+        <li>License category confirmed as mobile food unit or pushcart</li>
+        <li>DIAL, or the city contracting with DIAL, identified for the base</li>
+        <li>Application with the unit’s layout and equipment</li>
+        <li>Fresh water and wastewater details</li>
+        <li>Hand sink, warewashing and refrigeration</li>
+        <li>Commissary or servicing arrangement</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire extinguisher and suppression paperwork</li>
+        <li>City vendor or business license, where required</li>
+        <li>$250 annual license fee</li>
+      </ul>
+
+      <h2 id="rejected">Why Iowa applications stall</h2>
+      <ul>
+        <li><strong>Buying the $50 or $200 temporary license for a truck.</strong> Those are temporary food establishment licenses. The unit license is $250.</li>
+        <li><strong>Budgeting a local food fee that does not exist.</strong> DIAL issues the state license. A city contract changes the office, not the license.</li>
+        <li><strong>Assuming a calendar-year renewal.</strong> The license expires one year from the date of issue, so the anniversary is the issue date.</li>
+        <li><strong>Missing the sixty-day renewal window.</strong> Renewal is available before expiration or within sixty days after it; a late application is a different conversation.</li>
+        <li><strong>Treating the city vendor permit as the food license.</strong> They are separate permissions from separate offices.</li>
+        <li><strong>Filing without the servicing plan.</strong> The inspection looks at how the unit is cleaned, supplied and emptied, not just the cooking line.</li>
+      </ul>
+
+      <h2 id="local">Where Iowa is a state license with local offices</h2>
+      <p>Iowa is unusual among the states covered here because the fee does not change by county. The license is state-issued at $250, so a truck based in one city and serving another does not face a new food license fee at the county line. What can change is the office that handles the paperwork, because cities may contract with DIAL to license and inspect and keep the fees.</p>
+      <p>The local questions are therefore about process, not price: which office processes the application, when the inspection can be booked, what the servicing arrangement has to show, and whether the city where the truck stands requires its own vendor or business permit.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> an Iowa first year is the $250 mobile food unit or pushcart license, the build and servicing work the inspection requires, and any city vendor or business license. The $50 and $200 temporary food establishment fees apply only if you also take out a temporary license for events.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#not"><span class="side-num">03</span>Temporary fees</a></li>
+          <li><a href="#term"><span class="side-num">04</span>License term</a></li>
+          <li><a href="#steps"><span class="side-num">05</span>Application order</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>State and city</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/permits/minnesota/">Minnesota permits</a></li>
+          <li><a href="/permits/missouri/">Missouri permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/illinois/">Illinois</a> and <a href="/permits/minnesota/">Minnesota</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

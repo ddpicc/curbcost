@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Alabama Food Truck Permit Cost & Rules (2026)';
+const description =
+  'Alabama sets no state food truck fee. County health departments issue the annual operating permit, inspect before approval and set their own charge.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Alabama' },
+];
+
+const faqs = [
+  {
+    q: 'Does Alabama issue a state food truck permit?',
+    a: 'No. The Alabama Department of Public Health writes the food establishment rules in Chapter 420-3-22, but the permit is issued by the health officer at the county level. There is no state permit to apply for and no state fee.',
+  },
+  {
+    q: 'How much does an Alabama food truck permit cost?',
+    a: 'The amount is set by the county that issues the permit, so there is no statewide figure to quote. Ask the county health department for the county where the truck will operate for its current fee schedule and what the charge covers.',
+  },
+  {
+    q: 'Can I transfer the permit if I sell the truck?',
+    a: 'No. Rule 420-3-22-.08 states that permits are not transferable with respect to person, food establishment or location. A new owner, a new business entity or a new operating address means a new permit.',
+  },
+  {
+    q: 'Do I need a separate permit for each county?',
+    a: 'The permit is tied to the establishment and its location, so a truck that operates across county lines should confirm with each county health department whether it needs its own permit there. Do this before booking events on the other side of the line.',
+  },
+  {
+    q: 'How long does an Alabama permit take?',
+    a: 'No statewide turnaround is published. The rule requires the health officer to inspect the proposed establishment, or review its inspection file, before approving the application, and counties schedule those visits themselves. Ask the county for its current queue.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/alabama/', image: '/og/alabama.png', section: 'Alabama permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="alabama" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Alabama"
+    title="Alabama food truck permits: the county issues, the county charges"
+    lede="Alabama has no state food truck permit and no state fee. The Department of Public Health writes the food establishment rules, but the permit comes from the health officer at the county level, and each county sets its own charge. The rule that matters most is simple: no valid permit, no legal operation."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>No statewide truck permit</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>County health dept.<small>The health officer for the county</small></dd></dl>
+      <dl class="fact"><dt>Fee</dt><dd>Varies<small>Set by the county</small></dd></dl>
+      <dl class="fact"><dt>Term</dt><dd>One year<small>Renewed by application each year</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits an Alabama food truck</h2>
+      <p>Alabama regulates food trucks as food establishments. The state Department of Public Health adopts the rules in Chapter 420-3-22, and the county health department applies them: it takes the application, inspects the unit, issues the permit and collects the fee. There is no state permit and no state charge in that chain, which is why no statewide dollar figure exists to quote.</p>
+      <p>The rule itself is blunt. Section 420-3-22-.08 makes it unlawful for any person to operate a food establishment in Alabama unless that person holds a valid permit issued by the Health Officer, and only people who comply with the rules are entitled to keep one. For a truck, that means the permit is not paperwork to file after opening. It is the condition of opening.</p>
+      <p>Two more sentences in the same rule shape how a truck can be bought, sold and moved. Permits are not transferable with respect to person, food establishment or location. So a permit does not travel with the truck when it changes hands, it does not cover a new business entity, and it does not follow the unit to a new address. Whoever applies is the permit holder, and the place named on the application is the permitted place.</p>
+      <p><SourceLink href="https://admincode.alaleg.gov/api/rule/420-3-22-.08" label="Alabama Rule 420-3-22-.08, compliance and enforcement" /> · <SourceLink href="https://www.alabamapublichealth.gov/foodsafety/" label="ADPH Food Safety" /></p>
+
+      <h2 id="costs">What an Alabama permit costs</h2>
+      <p>There is no state fee, and the counties do not publish a single shared schedule. The honest answer to “what does Alabama charge” is that the county answers it. What the state rule does fix is everything around the fee: who may hold the permit, what the application must contain, when it expires and how it is renewed.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State food establishment permit</th>
+                <td data-label="Issued by">ADPH</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">Chapter 420-3-22 sets no state permit fee.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">County food establishment permit</th>
+                <td data-label="Issued by">County health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">The issuing county sets the charge. Ask for its schedule.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Inspection before approval</th>
+                <td data-label="Issued by">County health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">The rule requires an inspection or file review before approval; some counties fold it into the permit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary or servicing base</th>
+                <td data-label="Issued by">Private agreement</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Mobile food unit compliance is recorded on the commissary inspection report.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Municipal privilege or business license</th>
+                <td data-label="Issued by">City or county</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the health permit and separate from the county fee.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>No state fee in Chapter 420-3-22</span>
+          <span>County sets the amount</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://admincode.alaleg.gov/api/rule/420-3-22-.08" label="Rule 420-3-22-.08, permit issuance and renewal" /></p>
+
+      <p>The table is deliberately empty of dollars. Putting a number in it would mean inventing one; no county schedule is quoted here and the state publishes none. The useful move is to call the county that will issue the permit, ask for its fee, and ask what the fee covers — the permit alone, or the permit plus the pre-opening visit.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Alabama's order is set by the rule: apply in writing, get inspected, then be approved.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Name the county you will operate in</h3><p>The permit is tied to the establishment and its location, so start with the county where the truck will actually be based and parked.</p></div></div>
+        <div class="step"><div><h3>Request the county's application and fee</h3><p>Ask what documents the application needs and whether the pre-opening inspection is included.</p></div></div>
+        <div class="step"><div><h3>File the written application</h3><p>The rule requires the application on the form prescribed by the State Health Officer, with the applicant's name and address, the location and type of establishment, and each applicant's signature.</p></div></div>
+        <div class="step"><div><h3>Prepare for the inspection</h3><p>Before approving, the health officer inspects the proposed establishment or reviews its inspection file to determine compliance. </p></div></div>
+        <div class="step"><div><h3>Pay the county and collect the permit</h3><p>The county collects its fee and issues the permit. The permit is posted in a conspicuous place in the establishment and remains the property of the health department.</p></div></div>
+        <div class="step"><div><h3>Renew before it expires</h3><p>Permits expire on the date the state, county and municipal annual privilege licenses expire, or on a date the health officer designates, and renew by written application. The rule lets an operator apply up to 150 days before expiration.</p></div></div>
+        <div class="step"><div><h3>Tell the county before you move or sell</h3><p>Because the permit cannot be transferred, a new address, a new owner or a new business entity needs its own application.</p></div></div>
+      </div>
+
+      <h2 id="rules">What the rule expects after the permit is issued</h2>
+      <p>The permit has to stay visible. The rule requires it to be posted conspicuously within the establishment and makes clear it remains health department property, revocable for violations. </p>
+      <p>Mobile units get one specific line in the enforcement section: violations on a mobile food unit are treated as a failure to follow the approved plan of operations and are noted on the commissary inspection report. That ties the truck's compliance record to the kitchen that services it, which is why the commissary arrangement belongs in the application rather than in a drawer.</p>
+      <p>Corrective timelines run from the inspection. The rule sets time limits for fixing violations and allows the health officer to suspend a permit when a rating score falls below the rule’s threshold; the permit stays suspended until the priority items are corrected and a reinspection scores high enough to restore it.</p>
+
+      <h2 id="rejected">Why Alabama applications stall</h2>
+      <ul>
+        <li><strong>Looking for a state permit.</strong> There isn’t one. Starting at the state office burns the weeks you need for the county inspection.</li>
+        <li><strong>Assuming the seller’s permit comes with the truck.</strong> The rule bars transfer by person, establishment or location. The buyer applies again.</li>
+        <li><strong>Treating one county’s fee as the state fee.</strong> No statewide schedule exists. A quote from one county tells you nothing about the next.</li>
+        <li><strong>Filing without naming the commissary.</strong> Mobile unit compliance is recorded on the commissary inspection report, so the servicing kitchen is part of the file.</li>
+        <li><strong>Opening before approval.</strong> Operating without a valid permit is unlawful under the rule, not a fixable clerical matter.</li>
+        <li><strong>Letting the permit lapse at renewal.</strong> The term ties to the privilege license cycle or a date the health officer sets, which is easy to miss if you track your opening anniversary instead.</li>
+        <li><strong>Forgetting the city layer.</strong> A municipal privilege or business license is separate from the health permit and can hold up opening day on its own.</li>
+      </ul>
+
+      <h2 id="local">Where Alabama is a county system</h2>
+      <p>Alabama has 67 counties and no statewide fee schedule for food establishment permits, so the county is the unit of everything: the application, the inspection, the charge and the renewal date. Two trucks with identical equipment can pay different amounts in neighboring counties, because the rule leaves the amount to local practice.</p>
+      <p>Ask the county five questions in one call: what is the permit fee, what does it include, what goes in the application, when will the pre-opening inspection be scheduled, and when does the permit expire. The answers decide the budget and the opening date together.</p>
+      <p>The city sits on top. A municipal privilege license or business license is a separate charge from a separate office. It is not the health permit, and it can stop a first service on its own.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> an Alabama first year is the county permit fee, any inspection charge the county bills separately, a commissary or servicing arrangement, and the city privilege or business license. No state fee applies. Because no county schedule is quoted here, get the county's own number before pricing the season.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#rules"><span class="side-num">04</span>After the permit</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/georgia/">Georgia permits</a></li>
+          <li><a href="/permits/tennessee/">Tennessee permits</a></li>
+          <li><a href="/permits/louisiana/">Louisiana permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/georgia/">Georgia</a> and <a href="/permits/tennessee/">Tennessee</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>
