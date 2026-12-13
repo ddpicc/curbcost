@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Oklahoma Food Truck Permit Cost (2026): $425 First Year';
+const description =
+  'In 2026 Oklahoma licenses food trucks as food service: $425 initial, $335 renewal, $375 late renewal, plus a $425 plan review where plans are required.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Oklahoma' },
+];
+
+const faqs = [
+  {
+    q: 'How much is an Oklahoma food truck permit?',
+    a: 'A food truck is licensed in the food service category: $425 for the initial license, $335 to renew, and $375 for a late renewal. Where plan review is required, the plan review application fee is another $425.',
+  },
+  {
+    q: 'Is there a special food truck category in Oklahoma?',
+    a: 'No. Mobile food establishments are licensed in the food service category, so a truck pays the same state rate as a restaurant under that category. There is no separate food truck tier to look for.',
+  },
+  {
+    q: 'How long is an Oklahoma food license valid?',
+    a: 'One year from the date it is issued, under 63 O.S. 1-1118.B. That is the term of the license, not how long the application takes to process — the state publishes no processing time, so ask the issuing office about scheduling.',
+  },
+  {
+    q: 'Who issues the license, the state or the county?',
+    a: 'Either the Oklahoma State Department of Health or the county health department. A license issued by a city-county health department must be recognized by other local authorities, so it travels further than a single-city permit would.',
+  },
+  {
+    q: 'Does Oklahoma City require anything extra?',
+    a: 'Yes. Oklahoma City requires its own city food service license in addition to the state license. The city sets that fee itself, so confirm the current amount with the city before you budget for it.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/oklahoma/', image: '/og/oklahoma.png', section: 'Oklahoma permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="oklahoma" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Oklahoma"
+    title="Oklahoma food truck permits: the food service license, priced in full"
+    lede="Oklahoma has no food truck category. A mobile food establishment is licensed in the food service category, which means the rate sheet is the restaurant rate sheet: $425 to start, $335 to renew, $375 if you renew late, and $425 for plan review where plans are required."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Initial license</dt><dd>$425<small>Food service category</small></dd></dl>
+      <dl class="fact"><dt>Renewal</dt><dd>$335<small>Annual</small></dd></dl>
+      <dl class="fact"><dt>Late renewal</dt><dd>$375<small>After the license lapses</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$425<small>Where plans are required</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses an Oklahoma food truck</h2>
+      <p>Oklahoma does not write a food truck rule. Mobile food establishments are licensed inside the food service category, and that single decision explains the state’s fee structure: a truck pays what a restaurant pays under the same category, with no truck-specific discount and no truck-specific tier to hunt for.</p>
+      <p>The license comes from the Oklahoma State Department of Health or from a county health department. There is also a recognition rule worth knowing before you plan a route: a license issued by a city-county health department must be recognized by other local authorities, so one of those permits is not confined to the city that printed it.</p>
+      <p>Oklahoma City is a separate matter. The city requires its own food service license on top of the state license, priced by the city rather than by the state. A truck planning to work Oklahoma City should budget two licenses, not one, and should get the city figure directly from the city.</p>
+      <p><SourceLink href="https://oklahoma.gov/health/services/licensing-inspections/consumer-health-service/licensure/food.html" label="OSDH Consumer Health Service, food licensure" /> · <SourceLink href="https://oklahoma.gov/content/dam/ok/en/health/health2/aem-documents/protective-health/consumer-health-services/food-service/manufactured-food/oac-310-250-unofficial-version.pdf" label="OAC 310:250, food service establishments" /></p>
+
+      <h2 id="costs">What the license costs</h2>
+      <p>Four numbers cover the state layer. Two of them are the same amount for different things, which is why the table is worth reading line by line rather than skimmed.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Food service license, initial</th>
+                <td data-label="Issued by">OSDH or county health department</td>
+                <td data-label="Cost" class="num">$425</td>
+                <td data-label="Notes" class="note-cell">The rate a food truck pays, since trucks sit in the food service category.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Renewal</th>
+                <td data-label="Issued by">OSDH or county health department</td>
+                <td data-label="Cost" class="num">$335</td>
+                <td data-label="Notes" class="note-cell">Cheaper than the first year, if it is paid on time.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Late renewal</th>
+                <td data-label="Issued by">OSDH or county health department</td>
+                <td data-label="Cost" class="num">$375</td>
+                <td data-label="Notes" class="note-cell">Applies once the license has lapsed. Still below the initial fee.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review application</th>
+                <td data-label="Issued by">OSDH</td>
+                <td data-label="Cost" class="num">$425</td>
+                <td data-label="Notes" class="note-cell">A separate charge where plans are required, on top of the license fee.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Oklahoma City food service license</th>
+                <td data-label="Issued by">City of Oklahoma City</td>
+                <td data-label="Cost" class="num">City rate</td>
+                <td data-label="Notes" class="note-cell">A second license, required in addition to the state license.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>OAC 310:250 fee schedule · read 2026-12-10</span>
+          <span>License term: one year from issuance</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://oklahoma.gov/content/dam/ok/en/health/health2/aem-documents/protective-health/consumer-health-services/food-service/manufactured-food/oac-310-250-unofficial-version.pdf" label="OAC 310:250 food service fee schedule" /></p>
+
+      <p>The plan review line is the one that catches a first-time applicant. Where plans are required, the review carries its own $425 application fee, and it is not a credit against the license fee — it is a second charge for a second piece of work. Ask when you file whether your unit needs plan review, because the answer changes your first-year total by a third.</p>
+      <p>The license runs for one year from the date it is issued, under 63 O.S. 1-1118.B. That is a validity period, not a processing time: the anniversary that matters is the issue date on your certificate, and Oklahoma publishes no turnaround for the application itself.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Oklahoma’s order is straightforward, but the choice of issuing office at the start decides how far the license travels.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Choose the issuing office</h3><p>OSDH or the county health department. A city-county health department license must be recognized by other local authorities, which matters if you plan to work beyond one city.</p></div></div>
+        <div class="step"><div><h3>Ask whether plan review applies</h3><p>If it does, a $425 plan review application fee is charged in addition to the license fee. Confirm before you budget the total.</p></div></div>
+        <div class="step"><div><h3>Submit the food service application</h3><p>The truck is licensed in the food service category. Submit the unit layout, equipment, water and wastewater capacity, menu and commissary arrangement.</p></div></div>
+        <div class="step"><div><h3>Complete plan review, if required</h3><p>Plans are checked against the unit before the licensing inspection. Corrections at this stage are cheaper than corrections after the build.</p></div></div>
+        <div class="step"><div><h3>Schedule the inspection and pay $425</h3><p>The license is issued for one year from the issue date. No processing time is published, so ask the office how far ahead it is scheduling.</p></div></div>
+        <div class="step"><div><h3>Add the Oklahoma City license if you will work there</h3><p>The city requires its own food service license. Confirm the city’s current fee and application directly with the city.</p></div></div>
+        <div class="step"><div><h3>Renew at $335, on time</h3><p>Renewing before the anniversary costs $335. Letting it lapse moves the fee to $375 and puts you out of compliance in between.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Oklahoma checklist</h2>
+      <ul class="checklist">
+        <li>Food service license application</li>
+        <li>Plan review application and $425, where plans are required</li>
+        <li>Menu and preparation methods</li>
+        <li>Unit layout with equipment and sinks identified</li>
+        <li>Fresh water and wastewater tank capacities</li>
+        <li>Hand sink, warewashing, refrigeration and hot holding</li>
+        <li>Commissary agreement and address</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>Oklahoma City food service license, if operating in the city</li>
+        <li>Calendar reminder set before the issue-date anniversary</li>
+      </ul>
+
+      <h2 id="rejected">Why Oklahoma applications stall</h2>
+      <ul>
+        <li><strong>Hunting for a food truck tier.</strong> There is none. The food service category is the rate, and asking for a truck rate wastes a call.</li>
+        <li><strong>Missing the plan review fee.</strong> $425 for plan review is separate from the $425 license. A budget built on one number is short by half.</li>
+        <li><strong>Letting the license lapse.</strong> The license expires one year from its issue date. A late renewal costs $375 instead of $335, and trading without a current license is a bigger problem than the difference.</li>
+        <li><strong>Assuming the state license covers Oklahoma City.</strong> The city requires its own food service license. Budget two licenses if the city is on your route.</li>
+        <li><strong>Planning around an assumed turnaround.</strong> Oklahoma publishes no processing time. Ask the issuing office when it is scheduling inspections before you book your first event.</li>
+        <li><strong>A commissary that is a home kitchen.</strong> The servicing kitchen has to be a permitted, non-residential facility, and the agreement belongs in the application file.</li>
+      </ul>
+
+      <h2 id="local">State, county and city licenses</h2>
+      <p>Oklahoma has three layers, and only the first two are priced on the state schedule. OSDH licenses food service establishments statewide; county health departments license and inspect locally on the same category and the same fees. A city-county health department operates as a single authority for its area, and its license must be recognized by other local authorities — the reason a truck based in one of those areas can travel more freely than a truck holding a city-only permit.</p>
+      <p>The third layer is municipal. Oklahoma City’s own food service license is the clearest example: a second license, a second fee, and a separate application, required even though the state license is already in hand. Any city can add business licensing, zoning, parking or vendor rules on top, and those never appear on the state fee schedule.</p>
+      <p>The practical approach is to price the state license first, then ask two questions before committing to a route: does my issuing office’s license travel, and which cities on the route require their own license? Those two answers move the budget more than the difference between $425 and $335.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a first-year Oklahoma truck with plan review pays $425 for the license and $425 for the review. From year two the recurring cost is $335, provided the renewal is paid before the issue-date anniversary.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>State, county, city</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/texas/">Texas permits</a></li>
+          <li><a href="/permits/missouri/">Missouri permits</a></li>
+          <li><a href="/permits/colorado/">Colorado permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/texas/">Texas</a> and <a href="/permits/missouri/">Missouri</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

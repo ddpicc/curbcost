@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Utah Food Truck Permit Cost (2026): County Fees';
+const description =
+  'Utah sets no state food truck fee in 2026. Salt Lake County charges $350 for Tier 1 or $500 for Tier 2, plus $755 for plan review of a new unit.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Utah' },
+];
+
+const faqs = [
+  {
+    q: 'Does Utah have a state food truck license?',
+    a: 'No. Utah sets no state fee for mobile food units. Each local health department permits trucks, and each one sets its own fee and its own permit term, so the price depends on the county rather than the state.',
+  },
+  {
+    q: 'How much is a Salt Lake County food truck permit?',
+    a: 'The county’s fee schedule lists a Food Truck Tier 1 permit at $350 and Tier 2 at $500. A plan review for a mobile cart, truck or trailer is $755. Confirm with the health department which tier your unit falls into before you pay.',
+  },
+  {
+    q: 'What has to be in place before the Utah permit is issued?',
+    a: 'In Salt Lake County, a commissary agreement, a restroom agreement and a city business license are required before the mobile food permit is issued. Missing any one of them holds the permit even when the truck itself passes inspection.',
+  },
+  {
+    q: 'How often does a Utah food truck permit renew?',
+    a: 'It varies. Because each local health department sets its own permit term, there is no single statewide renewal cycle. Ask the department issuing your permit when it expires and what the renewal costs.',
+  },
+  {
+    q: 'How long does a Utah permit take?',
+    a: 'No statewide turnaround is published, and local departments do not publish one either. Ask the health department you are applying to how far ahead it is scheduling plan reviews and inspections before you commit to an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/utah/', image: '/og/utah.png', section: 'Utah permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="utah" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Utah"
+    title="Utah food truck permits: priced by the county, not the state"
+    lede="Utah charges nothing at the state level for a mobile food unit. Each local health department permits trucks and sets its own fee and term. Salt Lake County publishes two tiers, $350 and $500, plus $755 for plan review, and it wants a commissary agreement, a restroom agreement and a city business license before the permit is issued."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>Local health departments permit</small></dd></dl>
+      <dl class="fact"><dt>Salt Lake Tier 1</dt><dd>$350<small>County food truck permit</small></dd></dl>
+      <dl class="fact"><dt>Salt Lake Tier 2</dt><dd>$500<small>County food truck permit</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$755<small>Cart, truck or trailer</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Utah food truck</h2>
+      <p>Utah runs mobile food permitting entirely through its local health departments. There is no state-issued food truck permit and no state fee, which means the phrase “Utah food truck permit cost” has no single answer — the honest one is that it depends on the county whose health department permits you.</p>
+      <p>What the state does not set, the counties do: the fee, the permit term and the renewal cycle. That is a bigger difference than it sounds, because it means two Utah trucks with identical builds can pay different amounts and renew on different schedules depending on where they are based.</p>
+      <p>Salt Lake County publishes its numbers, which makes it the useful reference point. Its fee schedule lists a Food Truck Tier 1 permit at $350 and a Tier 2 permit at $500, with a plan review for a mobile cart, truck or trailer at $755. Neighbouring counties set their own figures, and those figures are not in the Salt Lake schedule.</p>
+      <p><SourceLink href="https://www.saltlakecounty.gov/health/food-protection/permits/mobile/" label="Salt Lake County Health Department, mobile food permits" /> · <SourceLink href="https://www.saltlakecounty.gov/globalassets/1-site-files/health/home/fees.pdf?ver=2" label="Salt Lake County health fee schedule" /></p>
+
+      <h2 id="costs">What the permit costs</h2>
+      <p>The county schedule separates the permit from the plan review, and both are real costs in the first year. Renewal is a local decision, so treat the term as something to confirm rather than assume.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Set by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State mobile food fee</th>
+                <td data-label="Set by">—</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">No state-issued truck permit and no state fee.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Salt Lake County Food Truck Tier 1</th>
+                <td data-label="Set by">Salt Lake County Health Department</td>
+                <td data-label="Cost" class="num">$350</td>
+                <td data-label="Notes" class="note-cell">County permit. Confirm which tier your unit falls into.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Salt Lake County Food Truck Tier 2</th>
+                <td data-label="Set by">Salt Lake County Health Department</td>
+                <td data-label="Cost" class="num">$500</td>
+                <td data-label="Notes" class="note-cell">The higher of the two published truck tiers.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review, cart, truck or trailer</th>
+                <td data-label="Set by">Salt Lake County Health Department</td>
+                <td data-label="Cost" class="num">$755</td>
+                <td data-label="Notes" class="note-cell">A separate charge from the permit itself.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Renewal</th>
+                <td data-label="Set by">Local health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Each department sets its own term and renewal charge.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Salt Lake County fee schedule · read 2026-12-10</span>
+          <span>Other counties price separately</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.saltlakecounty.gov/globalassets/1-site-files/health/home/fees.pdf?ver=2" label="Salt Lake County health fee schedule, plan review and mobile permits" /></p>
+
+      <p>A first-year budget in Salt Lake County therefore has two lines, not one: the tier fee of $350 or $500, and $755 for plan review. That plan review is not a deposit against the permit and it is not optional for a unit that needs it — it is the county checking the build before the truck is licensed to sell.</p>
+      <p>Which tier applies is a question for the county, not something to infer from the truck’s size or menu. The schedule publishes two truck tiers and does not price them identically, so the tier decision moves the first-year fee by a wide margin. Ask before you send payment.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Utah’s paperwork runs in an order, and the county is explicit that some of it has to exist before the permit does. Start with the agreements, not the truck.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Get the city business license</h3><p>A city business license is required before the mobile food permit is issued. It is a separate application to a separate office, so start it early.</p></div></div>
+        <div class="step"><div><h3>Sign a commissary agreement</h3><p>The permitted kitchen where the unit is cleaned, serviced and restocked. A home kitchen is not a commissary, and the agreement is a condition of the permit.</p></div></div>
+        <div class="step"><div><h3>Sign a restroom agreement</h3><p>Access to restrooms for staff is a separate requirement from the commissary agreement, and it is also checked before issuance.</p></div></div>
+        <div class="step"><div><h3>Submit the plan review, $755</h3><p>Plans for a mobile cart, truck or trailer are reviewed before licensing. Corrections at this stage are far cheaper than after the build.</p></div></div>
+        <div class="step"><div><h3>Apply for the tier permit, $350 or $500</h3><p>Confirm the tier with the health department, then file. The permit fee is separate from the plan review fee.</p></div></div>
+        <div class="step"><div><h3>Schedule the inspection</h3><p>The unit is checked against the approved plans. No turnaround is published, so ask the department how far ahead it is scheduling.</p></div></div>
+        <div class="step"><div><h3>Confirm the renewal term</h3><p>The term is set locally. Note the expiry date on the permit and the renewal charge, because neither follows a state rule.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Utah checklist</h2>
+      <ul class="checklist">
+        <li>City business license, before the health permit</li>
+        <li>Commissary agreement with a permitted kitchen</li>
+        <li>Restroom agreement for staff</li>
+        <li>Plan review application and $755, cart, truck or trailer</li>
+        <li>Confirmed tier: Tier 1 at $350 or Tier 2 at $500 in Salt Lake County</li>
+        <li>Menu and preparation methods</li>
+        <li>Unit layout with equipment and sinks identified</li>
+        <li>Fresh water and wastewater tank capacities</li>
+        <li>Hand sink, warewashing, refrigeration and hot holding</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+      </ul>
+
+      <h2 id="rejected">Why Utah applications stall</h2>
+      <ul>
+        <li><strong>Filing before the agreements exist.</strong> The commissary agreement and the restroom agreement are conditions of the permit, not follow-up paperwork. A complete truck with no agreements does not get issued.</li>
+        <li><strong>Skipping the city business license.</strong> It is required before the health permit, and it comes from a different office with its own queue.</li>
+        <li><strong>Budgeting one fee instead of two.</strong> Plan review at $755 is charged separately from the $350 or $500 permit. A first-year budget built on the permit alone is short.</li>
+        <li><strong>Assuming the tier.</strong> The county publishes two truck tiers. Guessing wrong means paying the difference later, and possibly a second review.</li>
+        <li><strong>Assuming a renewal cycle.</strong> The term is set locally and can differ from the county next door. Read the expiry date on your own permit.</li>
+        <li><strong>Planning around an unpublished schedule.</strong> No department publishes a turnaround. Ask how far out inspections are booked before you set an opening date.</li>
+      </ul>
+
+      <h2 id="local">Why the county line matters so much</h2>
+      <p>In a state with no fee, the county is the entire policy. Salt Lake County’s published schedule gives a truck two tiers and a plan review charge; another county may publish a single rate, a different term, or a different view of what plan review covers. None of those numbers transfer.</p>
+      <p>The agreements travel differently again. A commissary in one county may not satisfy the health department in another, and a city business license is issued by a city, not a county. A truck that works a route across two counties should expect to confirm the permit, the commissary arrangement and the municipal licensing separately for each.</p>
+      <p>That is the practical shape of Utah: a cheap state layer at zero, and a local layer that decides everything that costs money. The two-tier Salt Lake schedule is a useful anchor, but it is an anchor for one county.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a first-year Salt Lake County truck should plan on $755 in plan review plus $350 or $500 for the permit, before the commissary membership, the restroom arrangement and the city business license. The renewal is a local figure — ask for it when the permit is issued.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/colorado/">Colorado permits</a></li>
+          <li><a href="/permits/arizona/">Arizona permits</a></li>
+          <li><a href="/permits/washington/">Washington permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/colorado/">Colorado</a> and <a href="/permits/arizona/">Arizona</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

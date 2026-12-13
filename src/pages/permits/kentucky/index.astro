@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Kentucky Food Truck Permit Cost (2026): $200 a Year';
+const description =
+  'Kentucky charges $200 a year in 2026 for a statewide mobile food unit permit filed with the local health department. Two cheaper permits are not tiers.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Kentucky' },
+];
+
+const faqs = [
+  {
+    q: 'How much is a Kentucky food truck permit?',
+    a: 'A statewide mobile food unit permit costs $200 a year. 902 KAR 45:110 says an application for a permit to operate a statewide mobile food unit shall be accompanied by an annual fee of $200, and the application is filed through the local health department.',
+  },
+  {
+    q: 'Is a Kentucky permit good statewide or only in one county?',
+    a: 'Statewide. The permit is named for the whole state, which is the practical advantage of Kentucky: one application, one annual fee, rather than a registration in every county where you sell.',
+  },
+  {
+    q: 'What are the $60 and $125 permits in the same regulation?',
+    a: 'They are different permit types, not cheaper tiers of the $200 one. A mobile retail food store, which sells only prepackaged food, is $60 a year. A mobile restricted food concession is $125 a year. A truck that cooks and sells prepared food is in the $200 mobile food unit category.',
+  },
+  {
+    q: 'Where do I apply for a Kentucky mobile food unit permit?',
+    a: 'Through the local health department for the area where the unit is based. The state Department for Public Health writes the rule, but the application and the fee are handled locally, and the completed permit is what makes the unit legal anywhere in Kentucky.',
+  },
+  {
+    q: 'How long does a Kentucky permit take?',
+    a: 'No statewide turnaround is published. Each local health department runs its own intake, plan review and inspection, so ask the office you are applying through how far ahead it is scheduling before you commit to an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/kentucky/', image: '/og/kentucky.png', section: 'Kentucky permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="kentucky" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Kentucky"
+    title="Kentucky food truck permits: $200, and it covers the state"
+    lede="Kentucky publishes one number for a cooking food truck: $200 a year for a statewide mobile food unit permit. The application goes through your local health department, and the permit it produces is valid across the state rather than one county at a time."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Statewide permit</dt><dd>$200<small>Annual, per unit</small></dd></dl>
+      <dl class="fact"><dt>Coverage</dt><dd>Statewide<small>One permit, not one per county</small></dd></dl>
+      <dl class="fact"><dt>Retail food store</dt><dd>$60<small>Prepackaged food only</small></dd></dl>
+      <dl class="fact"><dt>Restricted concession</dt><dd>$125<small>Separate permit type</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Kentucky food truck</h2>
+      <p>Kentucky licenses mobile food units at the state level, and the rule is short enough to quote. 902 KAR 45:110 states: “An application for a permit to operate a statewide mobile food unit shall be accompanied by an annual fee of $200.” That sentence is the whole fee structure for a truck that cooks.</p>
+      <p>The application is filed through the local health department for the area where the unit is based. The state Department for Public Health, through its Food Safety Branch, writes the rule; the local office takes the paperwork and the money and inspects the unit. The permit that comes back is statewide, which is the part worth planning around.</p>
+      <p>Statewide means what it says. A Kentucky mobile food unit permit is not tied to the county that processed it, so a truck permitted in one part of the state can work events in another without buying a second permit. That is unusual among the states that publish a flat fee, and it changes the math for anyone planning a route across several markets.</p>
+      <p><SourceLink href="https://apps.legislature.ky.gov/law/kar/902/045/110.pdf" label="902 KAR 45:110, mobile food units" /> · <SourceLink href="https://www.chfs.ky.gov/agencies/dph/dphps/fsb/Pages/retailfoodprogram.aspx" label="Kentucky Food Safety Branch, retail food program" /></p>
+
+      <h2 id="costs">What the permit costs</h2>
+      <p>One regulation covers three mobile categories, and reading them as tiers is the mistake that costs people the most time. They are separate permit types, each matched to what the unit is allowed to sell.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Permit type</th>
+                <th scope="col">Fits</th>
+                <th scope="col" class="num">Annual fee</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Statewide mobile food unit</th>
+                <td data-label="Fits">A truck that cooks and sells prepared food</td>
+                <td data-label="Annual fee" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">The category a standard food truck falls into. Valid statewide.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile retail food store</th>
+                <td data-label="Fits">Prepackaged food only</td>
+                <td data-label="Annual fee" class="num">$60</td>
+                <td data-label="Notes" class="note-cell">A separate permit type. Not available to a unit that prepares food on board.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile restricted food concession</th>
+                <td data-label="Fits">A narrower concession category</td>
+                <td data-label="Annual fee" class="num">$125</td>
+                <td data-label="Notes" class="note-cell">Also separate. Ask the local health department whether your menu fits it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>902 KAR 45:110 · read 2026-12-10</span>
+          <span>Three permit types, not three price tiers</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://apps.legislature.ky.gov/law/kar/902/045/110.pdf" label="902 KAR 45:110 annual fees" /></p>
+
+      <p>The $60 line is the easiest to misread. A mobile retail food store sells prepackaged food — sealed bags, cans, bottled drinks — and that is a different business from a truck with a grill. If you cook on board, the $60 category does not apply to you, no matter how small the menu.</p>
+      <p>The $125 restricted concession sits between the two. It is written as its own category rather than a discount on the $200 permit, and the honest way to use it is to describe your menu to the local health department and ask which category the inspector will place you in. Guessing low and being reclassified costs more than the difference.</p>
+      <p>None of these figures includes a commissary, a city business license, or fire inspection. They are the state permit only, which is what makes Kentucky easy to budget at the state layer and less predictable at the city layer.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The order matters less than the office. Kentucky’s application is local even though the permit is statewide, so the first call goes to the health department that covers your base.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Identify your local health department</h3><p>It is the office for the county where the unit is based, not necessarily the county where you sell most often. Confirm it handles mobile food unit applications.</p></div></div>
+        <div class="step"><div><h3>Confirm your category before you pay</h3><p>Describe the menu plainly: cooked on board, assembled on board, or prepackaged only. That answer decides whether you file at $200, $125 or $60.</p></div></div>
+        <div class="step"><div><h3>Submit the application with the $200 fee</h3><p>The regulation ties the fee to the application, so the check goes in with the paperwork rather than after the inspection.</p></div></div>
+        <div class="step"><div><h3>Provide unit plans and commissary details</h3><p>Equipment layout, hand sink, warewashing, refrigeration and hot holding, plus the commissary where the unit is serviced. A home kitchen does not qualify.</p></div></div>
+        <div class="step"><div><h3>Schedule the inspection</h3><p>The local office inspects the unit against the plans. No statewide turnaround is published; ask the office how far out it is booking.</p></div></div>
+        <div class="step"><div><h3>Operate statewide, renew annually</h3><p>With the permit issued, the unit can work anywhere in Kentucky. The $200 fee repeats every year.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Kentucky checklist</h2>
+      <ul class="checklist">
+        <li>Mobile food unit application, from the local health department</li>
+        <li>$200 annual fee, submitted with the application</li>
+        <li>Menu that matches the category you are filing under</li>
+        <li>Unit layout with equipment and sinks identified</li>
+        <li>Fresh water and wastewater tank capacities</li>
+        <li>Hand sink, warewashing, refrigeration and hot holding</li>
+        <li>Commissary agreement and address</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>City business license, where the city requires one</li>
+      </ul>
+
+      <h2 id="rejected">Why Kentucky applications stall</h2>
+      <ul>
+        <li><strong>Filing at $60 with a cooking menu.</strong> The retail food store permit is for prepackaged food. A grill on board puts you in the $200 category.</li>
+        <li><strong>Reading the three fees as tiers.</strong> They are separate permit types. A reclassification after inspection means paying again and waiting again.</li>
+        <li><strong>Buying a permit per county.</strong> Not required. The permit is statewide, and paying twice is money spent on nothing.</li>
+        <li><strong>A commissary that is a home kitchen.</strong> The unit has to be serviced somewhere that is not a residence, and the agreement is part of the file.</li>
+        <li><strong>Planning around an unpublished turnaround.</strong> No statewide processing time exists. Ask the local office when it is scheduling inspections and work backwards from that.</li>
+        <li><strong>Forgetting the city layer.</strong> The state permit covers food safety. Business licensing, parking and private-property rules are still local decisions.</li>
+      </ul>
+
+      <h2 id="local">Where Kentucky stops being uniform</h2>
+      <p>The permit is statewide, but the offices that issue it are not identical. Local health departments set their own intake habits — what they want attached, whether they want plans before or after the fee, how they schedule inspections — and those differences show up as delay rather than as cost.</p>
+      <p>City rules are the other variable. A Kentucky city can require a business license, restrict where a truck may park, or require permission from a property owner before you sell in a lot. None of that is covered by the $200 permit, and none of it is decided at the state level.</p>
+      <p>The practical reading: Kentucky is cheap and simple at the state layer and unpredictable at the municipal layer. Budget the $200 with confidence, then spend an afternoon on the city you plan to work in before you sign a commissary agreement there.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Kentucky truck pays $200 once a year for statewide coverage. The comparison that matters is not the fee but the coverage — in states that register per county, the same route would mean several fees and several inspections.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Local differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/tennessee/">Tennessee permits</a></li>
+          <li><a href="/permits/ohio/">Ohio permits</a></li>
+          <li><a href="/permits/indiana/">Indiana permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/tennessee/">Tennessee</a> and <a href="/permits/ohio/">Ohio</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

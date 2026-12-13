@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'South Carolina Food Truck Permit Cost 2026: $100–$450';
+const description =
+  'South Carolina charges $100 to $450 in 2026 for one SCDA retail food permit, set by the previous year’s gross food sales. New units start at $100.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'South Carolina' },
+];
+
+const faqs = [
+  {
+    q: 'Who issues a South Carolina food truck permit?',
+    a: 'The South Carolina Department of Agriculture, through its Retail Food Safety and Compliance office. This is a state permit, not a county one, which is different from most states on this site, where the county health department does the licensing.',
+  },
+  {
+    q: 'How much does a South Carolina food truck permit cost?',
+    a: 'Between $100 and $450 a year, depending on your gross food sales for the previous calendar year. The fee moves in eight brackets: $100 up to $250,000 in sales, rising to $450 above $1,750,000. A new business with no prior year starts at $100.',
+  },
+  {
+    q: 'Do I need a second permit for my commissary?',
+    a: 'No. A mobile food establishment is permitted as one retail food establishment that includes its associated commissary and mobile unit. The permit covers the truck and the commissary it is tied to, rather than charging for two separate establishments.',
+  },
+  {
+    q: 'What sales figure does South Carolina use to set the fee?',
+    a: 'Gross food sales for the previous calendar year. That means your second year is priced on your first year’s numbers, so a strong first year moves you up a bracket at renewal. A business with no prior year starts in the $100 bracket.',
+  },
+  {
+    q: 'How long does a South Carolina permit take?',
+    a: 'The department publishes no turnaround time. Applications are handled by SCDA rather than a county office, so ask Retail Food Safety and Compliance how far ahead it is scheduling inspections before you set an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({
+    headline: title,
+    description,
+    path: '/permits/south-carolina/',
+    image: '/og/south-carolina.png',
+    section: 'South Carolina permits',
+  }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="south-carolina" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · South Carolina"
+    title="South Carolina food truck permits: one state permit, priced on sales"
+    lede="South Carolina is the exception among southern states: the Department of Agriculture issues the permit, not the county, and the annual fee is set by your gross food sales from the previous calendar year, from $100 to $450."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual fee</dt><dd>$100–$450<small>Eight brackets</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>SCDA<small>State agriculture, not county</small></dd></dl>
+      <dl class="fact"><dt>New business</dt><dd>$100<small>No prior sales year</small></dd></dl>
+      <dl class="fact"><dt>Permits per truck</dt><dd>One<small>Covers truck and commissary</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a South Carolina food truck</h2>
+      <p>South Carolina breaks the pattern most states follow. The permit does not come from a county health department. It comes from the South Carolina Department of Agriculture, through its Retail Food Safety and Compliance office, and it is a single statewide retail food establishment permit.</p>
+      <p>The important structural detail is what that one permit covers. A mobile food establishment is permitted as one retail food establishment that includes its associated commissary and mobile unit. The truck and the commissary it is tied to are not two establishments and not two fees. If you have been budgeting a separate commissary permit on top of the truck permit, the state’s own fee document does not support that.</p>
+      <p>Because the licensor is a state agency, there is no county-by-county patchwork to navigate. The application, the fee and the inspection all run through SCDA, which makes South Carolina easier to plan than a home-rule state where three counties quote three prices.</p>
+      <p><SourceLink href="https://agriculture.sc.gov/permits-and-inspections/retail-food-safety/" label="SCDA Retail Food Safety and Compliance" /></p>
+
+      <h2 id="costs">What the permit costs</h2>
+      <p>The fee is not a flat rate. It is set by gross food sales for the previous calendar year, in eight brackets. A truck doing modest volume pays $100 a year; a truck doing more than $1,750,000 pays $450.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Gross food sales, prior calendar year</th>
+                <th scope="col" class="num">Annual fee</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Up to $250,000</th>
+                <td data-label="Annual fee" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">Also the starting bracket for a new business with no prior year.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">$250,000–$500,000</th>
+                <td data-label="Annual fee" class="num">$150</td>
+                <td data-label="Notes" class="note-cell">Second bracket.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">$500,000–$750,000</th>
+                <td data-label="Annual fee" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">Third bracket.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">$750,000–$1,000,000</th>
+                <td data-label="Annual fee" class="num">$250</td>
+                <td data-label="Notes" class="note-cell">Fourth bracket.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">$1,000,000–$1,250,000</th>
+                <td data-label="Annual fee" class="num">$300</td>
+                <td data-label="Notes" class="note-cell">Fifth bracket.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">$1,250,000–$1,500,000</th>
+                <td data-label="Annual fee" class="num">$350</td>
+                <td data-label="Notes" class="note-cell">Sixth bracket.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">$1,500,000–$1,750,000</th>
+                <td data-label="Annual fee" class="num">$400</td>
+                <td data-label="Notes" class="note-cell">Seventh bracket.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Above $1,750,000</th>
+                <td data-label="Annual fee" class="num">$450</td>
+                <td data-label="Notes" class="note-cell">Top bracket.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>SCDA annual inspection fees · read 2026-12-10</span>
+          <span>One permit covers truck and commissary</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://agriculture.sc.gov/wp-content/uploads/2025/02/AnnualInspectionFees2025.pdf" label="SCDA annual inspection fee schedule" /></p>
+
+      <p>Two consequences follow from a sales-based fee. The first is that your first year is priced without a sales history, so a new unit starts at $100. The second is that your second year is priced on your first year, which means a good opening year can move you up a bracket at renewal. Budget the renewal at the next bracket up rather than at the rate you paid to open.</p>
+      <p>The range is also narrower than it looks. Between a slow truck and a high-volume one the difference is $350 a year, which is small next to a build, a commissary membership or a city vending permit. South Carolina’s fee is not the line item that decides whether a truck opens.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Because one agency handles the whole state, the sequence is shorter than in a county-licensed state — but the paperwork is broader, since the permit covers the commissary as well as the truck.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Confirm SCDA is your licensor</h3><p>For a mobile food establishment in South Carolina, it is. Retail Food Safety and Compliance handles the retail food permit; the county health department is not the issuer here.</p></div></div>
+        <div class="step"><div><h3>Work out your bracket</h3><p>Use gross food sales for the previous calendar year. A new business with no prior year starts in the $100 bracket.</p></div></div>
+        <div class="step"><div><h3>List the commissary with the truck</h3><p>The permit is one retail food establishment covering the mobile unit and its associated commissary. Give both addresses in the same application.</p></div></div>
+        <div class="step"><div><h3>Submit plans and menu</h3><p>Unit layout, equipment, water and wastewater capacity, and the menu you intend to sell. The commissary arrangement is part of the file.</p></div></div>
+        <div class="step"><div><h3>Schedule the inspection</h3><p>SCDA inspects against the submitted plans. No turnaround time is published, so ask the office how far ahead it is booking.</p></div></div>
+        <div class="step"><div><h3>Pay the bracket fee and renew annually</h3><p>The fee is annual and recalculated each year from the prior year’s sales, so keep the number you report consistent with your records.</p></div></div>
+      </div>
+
+      <h2 id="checklist">South Carolina checklist</h2>
+      <ul class="checklist">
+        <li>Retail food establishment application, filed with SCDA</li>
+        <li>Gross food sales figure for the prior calendar year, or a new-business declaration</li>
+        <li>Commissary name and address, listed with the mobile unit</li>
+        <li>Menu and preparation methods</li>
+        <li>Unit layout with equipment and sinks identified</li>
+        <li>Fresh water and wastewater tank capacities</li>
+        <li>Hand sink, warewashing, refrigeration and hot holding</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire extinguisher and hood suppression tags</li>
+        <li>City business license and vendor permit, where required</li>
+      </ul>
+
+      <h2 id="rejected">Why South Carolina applications stall</h2>
+      <ul>
+        <li><strong>Filing with the county.</strong> SCDA issues this permit. A county health department application is the wrong door and costs a cycle.</li>
+        <li><strong>Budgeting a second permit for the commissary.</strong> The permit covers the truck and its associated commissary as one establishment. Paying twice is paying for nothing.</li>
+        <li><strong>Reporting the wrong sales year.</strong> The bracket uses the previous calendar year, not the current one and not a projection. A new business declares that it has no prior year and starts at $100.</li>
+        <li><strong>Forgetting the bracket creep at renewal.</strong> A strong first year raises the second-year fee. Plan the renewal at the next bracket, not at the opening rate.</li>
+        <li><strong>A commissary that is not a real servicing kitchen.</strong> The commissary is inside the permit, so a weak arrangement is a problem with the application, not just with the truck.</li>
+        <li><strong>Assuming a published turnaround.</strong> None is published. Ask SCDA how far out it is scheduling before you fix an opening date.</li>
+      </ul>
+
+      <h2 id="local">Where South Carolina is still local</h2>
+      <p>The food permit is state-issued, but that is one layer. City and county governments still decide business licensing, zoning, parking and where a truck may trade on public or private property, and none of those decisions appear on the SCDA fee schedule.</p>
+      <p>That distinction is worth keeping straight when you compare states. South Carolina looks cheap on the state layer and can still be expensive in a particular city, where a business license, a vendor permit and a prime-location arrangement all sit on top of the $100 to $450 permit.</p>
+      <p>For a truck working several South Carolina markets, the permit is the one thing that does not multiply. One SCDA permit covers the unit and its commissary statewide; the city layers are where a multi-market route starts to cost real money.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> open at $100, then budget the renewal one bracket higher. A truck that has a good first year will not pay the opening rate again, and the jump is easy to miss when the first invoice is the only one you planned for.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#steps"><span class="side-num">03</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">04</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">05</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">06</span>Local differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/georgia/">Georgia permits</a></li>
+          <li><a href="/permits/north-carolina/">North Carolina permits</a></li>
+          <li><a href="/permits/tennessee/">Tennessee permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/georgia/">Georgia</a> and <a href="/permits/north-carolina/">North Carolina</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

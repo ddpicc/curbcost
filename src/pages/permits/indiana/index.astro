@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Indiana Food Truck Permit Cost & Rules (2026)';
+const description =
+  'Indiana sets no state food truck fee. Counties register mobile units and IC 16-42-5.1-4 caps the annual fee at $200. Brown County charges $140 for 2026.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Indiana' },
+];
+
+const faqs = [
+  {
+    q: 'Does Indiana issue a state food truck license?',
+    a: 'Not today. Indiana has no state-issued mobile food permit and no state fee. A mobile retail food establishment registers with the local health department in each county where it operates, and renews that registration every year.',
+  },
+  {
+    q: 'How much does an Indiana food truck permit cost?',
+    a: 'It depends on the county. IC 16-42-5.1-4 caps the local annual fee at $200, but counties may charge less. Brown County, for example, charges $140 for calendar year 2026. Ask the county health department where you plan to operate for its current fee.',
+  },
+  {
+    q: 'What changes on January 1, 2027?',
+    a: 'The section of IC 16-42-5.1-4 that caps the local annual fee at $200 is repealed effective January 1, 2027. The state has not published the rate for the statewide license that follows, so no reliable number exists yet. From that date, confirm with the Indiana Department of Health which fee applies to your unit before you budget for it.',
+  },
+  {
+    q: 'Do I need a permit in every Indiana county I serve?',
+    a: 'Yes. Registration happens in each county where the unit operates, not once for the state. A truck that works two counties maintains two registrations, and each one renews annually with the county that issued it.',
+  },
+  {
+    q: 'Is the Indiana fee pro-rated if I start in the middle of the year?',
+    a: 'Do not assume it is. Brown County charges $140 for the 2026 calendar year with no monthly pro-rating, so a unit registered in the fall pays the same amount as one registered in January. Other counties set their own practice inside the cap, so ask before you write the check.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/indiana/', image: '/og/indiana.png', section: 'Indiana permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="indiana" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Indiana"
+    title="Indiana food truck permits: no state fee, a $200 county cap"
+    lede="Indiana does not license food trucks at the state level, and it does not charge a state fee. A mobile retail food establishment registers with the local health department in each county where it operates. IC 16-42-5.1-4 caps that county fee at $200 a year, and Brown County charges $140 for 2026."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>State fee</dt><dd>None<small>No statewide truck license</small></dd></dl>
+      <dl class="fact"><dt>County fee cap</dt><dd>$200<small>Annual, under IC 16-42-5.1-4</small></dd></dl>
+      <dl class="fact"><dt>Brown County 2026</dt><dd>$140<small>Per year, no pro-rating</small></dd></dl>
+      <dl class="fact"><dt>From Jan 1, 2027</dt><dd>Confirm<small>Cap section repealed</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses an Indiana food truck</h2>
+      <p>Indiana runs retail food permitting through its counties. There is no state permit to buy and no state fee, so the question is which county office registers your unit, and what it charges this year.</p>
+      <p>The unit itself is a mobile retail food establishment. It registers with the local health department in each county where it operates, and that registration renews annually. The word to hold on to is each: a truck based in one county but selling in three needs a registration in each of the three, and each one is renewed with the office that issued it. A single county registration is not a travel pass.</p>
+      <p>The fee is set locally, but it is not open-ended. IC 16-42-5.1-4 caps the annual local fee at $200, which is why Indiana is one of the cheaper states for a first permit even though no state number exists to quote. Counties can charge below the cap, and at least one does: Brown County prices its 2026 mobile retail food license at $140 a year.</p>
+      <p><SourceLink href="https://www.in.gov/health/food-protection/" label="Indiana Department of Health, Food Protection Division" /> · <SourceLink href="https://www.in.gov/localhealth/browncounty/files/Mobile-Retail-Food-Ap-License-Ap-2026.pdf" label="Brown County 2026 mobile retail food application" /></p>
+
+      <h2 id="costs">What the permit costs</h2>
+      <p>Two numbers cover Indiana: the statutory ceiling and the county’s own rate. Everything else is a matter of which county you call.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Set by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">State mobile food permit</th>
+                <td data-label="Set by">—</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">No statewide truck license and no state fee.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">County annual registration, ceiling</th>
+                <td data-label="Set by">Local health department</td>
+                <td data-label="Cost" class="num">Up to $200</td>
+                <td data-label="Notes" class="note-cell">Annual cap in IC 16-42-5.1-4. A county may charge less.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Brown County, calendar year 2026</th>
+                <td data-label="Set by">Brown County Health Department</td>
+                <td data-label="Cost" class="num">$140</td>
+                <td data-label="Notes" class="note-cell">Annual, with no pro-rating for a part year.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">From January 1, 2027</th>
+                <td data-label="Set by">Indiana Department of Health</td>
+                <td data-label="Cost" class="num">Confirm</td>
+                <td data-label="Notes" class="note-cell">The $200 cap section is repealed. No state rate published yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Brown County form · read 2026-12-10</span>
+          <span>Counties price inside the cap</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.in.gov/localhealth/browncounty/files/Mobile-Retail-Food-Ap-License-Ap-2026.pdf" label="Brown County mobile retail food license application, 2026" /></p>
+
+      <p>Read the $140 as a real example, not as a statewide rate. It shows the cap doing its job: the county priced below $200 and published the number on its own form. The ceiling tells you the most a county can charge this year; only the county tells you what it does charge.</p>
+      <p>Budget for the year, not the season: Brown County’s $140 carries no pro-rating, so an October registration costs the same as a January one.</p>
+
+      <h2 id="change">The 2027 change, in plain terms</h2>
+      <p>IC 16-42-5.1-4 as it stands caps the local annual fee at $200. That cap section is repealed effective January 1, 2027. The rate for the statewide license that follows it has not been published.</p>
+      <p>This guide will not guess at that number. A truck registered for 2026 pays under the current county system, with the cap in force. From January 1, 2027, the fee question goes to the Indiana Department of Health directly — ask before you renew or register in the new year.</p>
+      <div class="note mt-3">
+        <p><strong>Do not budget 2027 from this page.</strong> There is no published statewide rate to use. The only responsible step is a call or email to IDOH’s Food Protection Division confirming the fee that will apply to your unit from January 1, 2027.</p>
+      </div>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Indiana’s process is local, so the sequence starts with a map rather than a form. Work out where the truck will actually sell before you file anywhere.</p>
+      <div class="steps">
+        <div class="step"><div><h3>List every county you will operate in</h3><p>Registration is per county. Include the county where the commissary sits and any county where you plan regular stops, not just your home base.</p></div></div>
+        <div class="step"><div><h3>Call the county health department</h3><p>Ask for the mobile retail food application, the current annual fee, and whether the county pro-rates a part year. Fees sit at or below the $200 cap.</p></div></div>
+        <div class="step"><div><h3>Submit the application and unit details</h3><p>Expect to describe the unit, its equipment, its water and wastewater tanks, and the menu. Counties ask for the layout so the inspector knows what to check.</p></div></div>
+        <div class="step"><div><h3>Name your commissary</h3><p>Where the unit is cleaned, serviced and restocked has to be identified. A home kitchen is not a commissary, and the agreement is usually requested with the application.</p></div></div>
+        <div class="step"><div><h3>Schedule the inspection</h3><p>The county inspects the unit against what you submitted before the registration is issued. No statewide turnaround is published, so ask the county how far out it is scheduling when you file.</p></div></div>
+        <div class="step"><div><h3>Pay and register, then repeat per county</h3><p>The fee is paid to the county that registers you. A second county means a second application, a second fee, and its own inspection.</p></div></div>
+        <div class="step"><div><h3>Renew annually with each county</h3><p>Registrations renew every year with the issuing county. Renewal is also where the 2027 fee change will surface first.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Indiana checklist</h2>
+      <ul class="checklist">
+        <li>List of every county where the unit will operate</li>
+        <li>County mobile retail food application, one per county</li>
+        <li>Menu, limited to what the unit can prepare and hold</li>
+        <li>Unit layout showing equipment, sinks and tanks</li>
+        <li>Fresh water and wastewater tank capacities</li>
+        <li>Hand sink, warewashing and refrigeration</li>
+        <li>Commissary agreement, with the address</li>
+        <li>Vehicle registration and insurance</li>
+        <li>Fire extinguisher and hood suppression paperwork</li>
+        <li>Municipal business license or vendor permit, where required</li>
+        <li>Payment for each county’s annual fee</li>
+      </ul>
+
+      <h2 id="rejected">Why Indiana applications stall</h2>
+      <ul>
+        <li><strong>Registering in one county and selling in another.</strong> The registration follows the county, so selling outside it without registering there is a structural gap.</li>
+        <li><strong>Waiting for a state license that does not exist yet.</strong> There is no state food truck permit to apply for in 2026. The county is the agency.</li>
+        <li><strong>Assuming the $200 cap survives into 2027.</strong> It does not. Registrations made or renewed after January 1, 2027 need the fee confirmed with IDOH.</li>
+        <li><strong>Expecting a part-year discount.</strong> Brown County charges the full $140 with no pro-rating. Ask each county its practice rather than assuming a shorter year costs less.</li>
+        <li><strong>A commissary that is a home kitchen.</strong> The plan has to name a real servicing kitchen. A residential kitchen fails that test.</li>
+        <li><strong>Filing at the last minute.</strong> Counties schedule their own inspections and publish no turnaround. Ask about the current queue when you file and build your opening date around the answer.</li>
+      </ul>
+
+      <h2 id="local">How much county rules differ</h2>
+      <p>Inside a $200 cap, counties still differ in the parts that cost you time: the application form, what they want attached, how they handle a unit that registers mid-year, and how far ahead they book inspections. The fee is the easy part to compare; the process is not.</p>
+      <p>Start with the counties, not the state. A truck working a two-county radius should call both health departments back to back, ask the same four questions — form, fee, pro-rating, inspection queue — and budget the higher fee plus a second inspection.</p>
+      <p>City rules sit outside the health registration: business licensing, zoning, parking and private-property permission are decided by the municipality or the property owner, not the county.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> budget the county fee per county, not once. Two counties means two annual fees at or below $200 each, two inspections and two renewals.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#change"><span class="side-num">03</span>The 2027 change</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>County differences</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/ohio/">Ohio permits</a></li>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/permits/kentucky/">Kentucky permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/ohio/">Ohio</a> and <a href="/permits/kentucky/">Kentucky</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>
