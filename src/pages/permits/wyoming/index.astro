@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Wyoming Food Truck License Cost & Rules (2026)';
+const description =
+  'Wyoming charges $200 for a food license, $100 to renew it each year, and $50 for a temporary food license. Either the state agency or county issues it.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Wyoming' },
+];
+
+const faqs = [
+  {
+    q: 'How much is a Wyoming food truck license?',
+    a: 'The food license is $200. The annual renewal is $100, and a temporary food establishment license is $50. The amounts are set in W.S. 35-7-124, and the fee is the same whether the Wyoming Department of Agriculture or a county health department issues the license.',
+  },
+  {
+    q: 'Who issues a Wyoming food license?',
+    a: 'Either the Wyoming Department of Agriculture or the local health department. The statute names both, and sets one fee schedule for both.',
+  },
+  {
+    q: 'How long does the license last?',
+    a: 'A license expires one year after the date of issuance unless suspended or revoked. It may be renewed each year upon application to the department of agriculture or the local health department.',
+  },
+  {
+    q: 'Can the license be transferred if I sell the truck?',
+    a: 'No. The statute says the license is not transferable and must be prominently displayed in the establishment. A new owner applies for a new license.',
+  },
+  {
+    q: 'How long does a Wyoming license take?',
+    a: 'No turnaround is published. The issuing agency must determine that the establishment complies before approving the application, so confirm current scheduling with the Wyoming Department of Agriculture or the county health department.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/wyoming/', image: '/og/wyoming.png', section: 'Wyoming permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="wyoming" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Wyoming"
+    title="Wyoming food licenses: $200 to start, $100 a year to renew"
+    lede="Wyoming licenses food trucks as food establishments under state statute. A food license is $200, the annual renewal is $100, and a temporary food establishment license is $50. The Wyoming Department of Agriculture or a county health department issues the license, and the fee is the same either way."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Food license</dt><dd>$200<small>New license</small></dd></dl>
+      <dl class="fact"><dt>Annual renewal</dt><dd>$100<small>Each year</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>WDA or county<small>Same fee either way</small></dd></dl>
+      <dl class="fact"><dt>Temporary license</dt><dd>$50<small>Temporary food establishment</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Wyoming food truck</h2>
+      <p>Wyoming licenses a food truck as a food establishment under state statute. W.S. 35-7-124 says any person processing, distributing, storing or preparing food for sale must obtain a license from the Wyoming Department of Agriculture or a local health department. The license is not transferable, is renewed annually, and must be prominently displayed in the establishment.</p>
+      <p>The statute also fixes the fees, so neither agency charges a different amount for the same license. A food license is $200, the annual renewal is $100, and a temporary food establishment license is $50. The director sets license categories and fees by rule, but the statute names these three amounts directly, and the fee is the same whether the Department of Agriculture or the county health department issues it.</p>
+      <p>Before approving an application, the department of agriculture or the local health department must determine that the establishment complies with the act and the regulations under it. A written application is made on a form approved by the department of agriculture and provided by either the department or the local health department, and it is signed by the applicant.</p>
+      <p><SourceLink href="https://wyoleg.gov/statutes/compress/title35.pdf" label="Wyoming Statutes, W.S. 35-7-124 (Title 35 PDF)" /> · <SourceLink href="https://wyomingagriculture.org/" label="Wyoming Department of Agriculture" /></p>
+
+      <h2 id="costs">What a Wyoming food license costs</h2>
+      <p>The statute lists three food license amounts, and only the first is the license a year-round truck operates under.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Food license (new)</th>
+                <td data-label="Issued by">Wyoming Department of Agriculture or county health dept.</td>
+                <td data-label="Cost" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">W.S. 35-7-124(b)(i). Same fee from either agency.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Annual renewal</th>
+                <td data-label="Issued by">Wyoming Department of Agriculture or county health dept.</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">W.S. 35-7-124(b)(ii). Due each year on application.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Temporary food establishment license</th>
+                <td data-label="Issued by">Wyoming Department of Agriculture or county health dept.</td>
+                <td data-label="Cost" class="num">$50</td>
+                <td data-label="Notes" class="note-cell">W.S. 35-7-124(b)(iii). For temporary food events.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Nonprofit temporary food event</th>
+                <td data-label="Issued by">Issuing agency</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">License requirements and fees waived for temporary food events operated by nonprofit organizations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Local add-on</th>
+                <td data-label="Issued by">—</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">The fee is the same whether the state agency or the county health department issues the license.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">City business license</th>
+                <td data-label="Issued by">City or town</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the food license and set locally.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>W.S. 35-7-124 · read 2026-12-13</span>
+          <span>Same fee from state or county</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://wyoleg.gov/statutes/compress/title35.pdf" label="W.S. 35-7-124, license required and fee schedule" /></p>
+
+      <p>The $200 line is the license a food truck operates under. The $100 line is the annual renewal, not the price of a new license. The $50 line is a temporary food establishment license, which covers temporary food events rather than a year-round truck; a truck that also works events should ask the issuing agency whether it needs that temporary license in addition.</p>
+      <p>The nonprofit waiver is narrow. The statute waives license requirements and fees for temporary food events operated by nonprofit organizations. It does not exempt a for-profit food truck.</p>
+
+      <h2 id="term">Term, transfer and posting</h2>
+      <p>A license expires one year after the date of issuance unless suspended or revoked. It may be renewed each year upon application to the department of agriculture or the local health department. The term runs from the issue date, not from the end of the calendar year.</p>
+      <p>The license is not transferable and must be prominently displayed in the establishment. For a truck, that means the license stays with the licensed operator, and the display rule follows the unit to service.</p>
+      <p>Enforcement can be immediate if the operation becomes unsafe. Under W.S. 35-7-125, a regulatory authority may summarily suspend a license if it determines that an imminent health hazard exists, including fire, flood, extended interruption of electrical or water service, or sewage backup, by written notice without a prior hearing.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Wyoming runs a short, statute-defined application, with the agency’s compliance review standing between the form and the license.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Choose the issuing agency</h3><p>The Wyoming Department of Agriculture or the local health department. The fee is the same either way.</p></div></div>
+        <div class="step"><div><h3>Get the application form</h3><p>Written application is made on a form approved by the department of agriculture and provided by the department or the local health department.</p></div></div>
+        <div class="step"><div><h3>Complete and sign the application</h3><p>The statute requires the applicant’s signature. Describe the food operation and the unit as it will actually run.</p></div></div>
+        <div class="step"><div><h3>Ask what supporting material is needed</h3><p>Confirm with the issuing agency what documents or inspection it requires before it can determine compliance.</p></div></div>
+        <div class="step"><div><h3>Pay the $200 food license fee</h3><p>The new food license is set at $200 by statute, whether the state agency or the county health department issues it.</p></div></div>
+        <div class="step"><div><h3>Confirm the compliance review and scheduling</h3><p>Before approving, the agency must determine that the establishment complies with the act and its regulations. No turnaround is published; ask how far out it is scheduling.</p></div></div>
+        <div class="step"><div><h3>Display the license and renew each year</h3><p>Prominently display it in the establishment. Renewal is $100 a year, and the license expires one year after the date of issuance unless suspended or revoked.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Wyoming checklist</h2>
+      <ul class="checklist">
+        <li>Written application on the department-approved form, signed by the applicant</li>
+        <li>Applicant and business details for the license</li>
+        <li>Description of the food operation</li>
+        <li>Supporting documents or inspection the issuing agency requires for its compliance review</li>
+        <li>$200 food license fee</li>
+        <li>Display copy for the establishment</li>
+        <li>Renewal date noted: one year from the date of issuance</li>
+        <li>$100 annual renewal budgeted</li>
+        <li>City or town business license, where required</li>
+      </ul>
+
+      <h2 id="rejected">Why Wyoming applications stall</h2>
+      <ul>
+        <li><strong>Treating $100 as the new-license fee.</strong> The food license is $200; $100 is the annual renewal.</li>
+        <li><strong>Buying the $50 temporary license for a year-round truck.</strong> It is a temporary food establishment license, not the annual food license.</li>
+        <li><strong>Assuming the license transfers with the truck.</strong> The statute says it is not transferable. A buyer applies again.</li>
+        <li><strong>Assuming the county charges differently from the state.</strong> The fee is the same whether the Department of Agriculture or the county health department issues it.</li>
+        <li><strong>Letting the license lapse at the anniversary date.</strong> It expires one year after the date of issuance, not at calendar year end.</li>
+        <li><strong>Not displaying the license.</strong> The statute requires it to be prominently displayed in the establishment.</li>
+        <li><strong>Claiming the nonprofit waiver for a commercial truck.</strong> It covers temporary food events operated by nonprofit organizations only.</li>
+      </ul>
+
+      <h2 id="local">Where Wyoming splits licensing between state and county</h2>
+      <p>Wyoming gives operators two doors to the same license. The Department of Agriculture issues food licenses, and so does a local health department where one exists; the statute sets one fee schedule for both, so the price is identical. A local board of health also has the duty to issue licenses and conduct inspections under the food safety program.</p>
+      <p>What differs is the office you deal with and its inspection calendar. Ask the issuing agency which office licenses a truck based in the county, what the application needs besides the signed form, what inspection or documents it requires before approving, when it is scheduling, and what date the license will expire. No turnaround is published, so confirm current scheduling directly.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Wyoming first year is the $200 food license, the build and any equipment the agency requires, and any city business license. Each annual renewal is $100. A $50 temporary food establishment license is separate and applies only if you also run temporary events.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#term"><span class="side-num">03</span>Term and transfer</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>State and county</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/colorado/">Colorado permits</a></li>
+          <li><a href="/permits/utah/">Utah permits</a></li>
+          <li><a href="/permits/new-mexico/">New Mexico permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/colorado/">Colorado</a> and <a href="/permits/utah/">Utah</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

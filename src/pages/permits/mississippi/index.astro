@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Mississippi Food Truck Permit Cost & Rules (2026)';
+const description =
+  'Mississippi prices its annual food permit by risk category, from $40 to $264.50, and plan review is $224.25 paid online before review begins.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Mississippi' },
+];
+
+const faqs = [
+  {
+    q: 'How much is a Mississippi food truck permit?',
+    a: 'The annual food permit is priced by the risk category assigned during plan review: Risk 1 is $40, Risk 2 is $132.25, Risk 3 is $198 and Risk 4 is $264.50. The department does not publish a separate truck rate, so the category is decided from the operation, not the vehicle.',
+  },
+  {
+    q: 'Is plan review required, and what does it cost?',
+    a: 'Yes. Plan review is $224.25 and must be paid online before the review will begin. A complete retail submission includes the food permit application, floor plan, menu and a copy of the Food Manager’s certificate.',
+  },
+  {
+    q: 'Do county health offices charge a separate fee?',
+    a: 'No. Permit payments go through MSDH’s online system, and county health offices no longer accept checks or cash. There is a small processing fee for online payment.',
+  },
+  {
+    q: 'Why is $40 not the price for every truck?',
+    a: 'Because $40 is the lowest tier, Risk 1. The cost of an annual food permit is determined by the risk level assigned to the facility during plan review and is evaluated yearly at the time of inspection.',
+  },
+  {
+    q: 'How long does the Mississippi permit take?',
+    a: 'MSDH says review of a completed application may take up to 30 days, which is the review window rather than a permit date. Confirm the issuing agency’s current scheduling before you set an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/mississippi/', image: '/og/mississippi.png', section: 'Mississippi permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="mississippi" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Mississippi"
+    title="Mississippi food permits: priced by risk, paid online"
+    lede="Mississippi licenses a food truck through the state health department as a retail food facility. The annual food permit is priced by the risk category assigned during plan review, from Risk 1 at $40 to Risk 4 at $264.50, and plan review itself is $224.25, paid online before review begins. County health offices add no separate local permit fee."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual permit</dt><dd>$40–$264.50<small>Risk 1 to Risk 4</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$224.25<small>Paid online before review begins</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>MSDH<small>Division of Food Protection</small></dd></dl>
+      <dl class="fact"><dt>Local add-on</dt><dd>None<small>Payments run through MSDH online</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits a Mississippi food truck</h2>
+      <p>Mississippi licenses food trucks through the state health department. The Division of Food Protection at the Mississippi State Department of Health processes food facility permits electronically, and a mobile unit operating as a retail food establishment goes through the same application and plan review as any other retail facility.</p>
+      <p>The division’s food permit page does not publish a separate mobile food unit category or a truck-specific rate. What it publishes is a permit priced by risk: the annual fee is set by the risk level assigned to the facility during plan review, and evaluated again at each yearly inspection. The current tiers are Risk 1 at $40, Risk 2 at $132.25, Risk 3 at $198 and Risk 4 at $264.50.</p>
+      <p>One note about the fee table below: its amount is the lowest tier, $40, the Risk 1 rate, not a truck rate. A unit that prepares and holds time- and temperature-controlled food should expect its category to be decided at plan review and budget for the higher tiers until MSDH confirms it.</p>
+      <p>County health offices add no separate local fee. Payments run through the MSDH online system; county offices no longer accept checks or cash, and there is a small processing fee for online payment.</p>
+      <p><SourceLink href="https://msdh.ms.gov/safe-food-water-and-housing/food-safety/food-permits" label="MSDH Food Permits" /> · <SourceLink href="https://msdh.ms.gov/" label="Mississippi State Department of Health" /></p>
+
+      <h2 id="costs">What a Mississippi food permit costs</h2>
+      <p>The schedule has one annual permit with four risk tiers and a separate plan review fee. The risk level is assigned during plan review, not chosen by the applicant.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Annual food permit, Risk 1</th>
+                <td data-label="Issued by">MSDH Division of Food Protection</td>
+                <td data-label="Cost" class="num">$40</td>
+                <td data-label="Notes" class="note-cell">Lowest tier. Risk level is assigned during plan review.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Annual food permit, Risk 2</th>
+                <td data-label="Issued by">MSDH Division of Food Protection</td>
+                <td data-label="Cost" class="num">$132.25</td>
+                <td data-label="Notes" class="note-cell">Annual, evaluated at each yearly inspection.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Annual food permit, Risk 3</th>
+                <td data-label="Issued by">MSDH Division of Food Protection</td>
+                <td data-label="Cost" class="num">$198</td>
+                <td data-label="Notes" class="note-cell">Annual, evaluated at each yearly inspection.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Annual food permit, Risk 4</th>
+                <td data-label="Issued by">MSDH Division of Food Protection</td>
+                <td data-label="Cost" class="num">$264.50</td>
+                <td data-label="Notes" class="note-cell">Highest tier. Annual, evaluated at each yearly inspection.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review</th>
+                <td data-label="Issued by">MSDH Division of Food Protection</td>
+                <td data-label="Cost" class="num">$224.25</td>
+                <td data-label="Notes" class="note-cell">Must be paid online before the plan review will begin.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Re-inspection requested after corrections</th>
+                <td data-label="Issued by">MSDH Division of Food Protection</td>
+                <td data-label="Cost" class="num">$165</td>
+                <td data-label="Notes" class="note-cell">Owner-requested after a regular inspection, when corrections may improve the grade.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">County health office local permit fee</th>
+                <td data-label="Issued by">—</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">Payments go through the MSDH online system.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>MSDH Food Permits page · read 2026-12-13</span>
+          <span>Annual permit, priced by risk category</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://msdh.ms.gov/safe-food-water-and-housing/food-safety/food-permits" label="MSDH Food Permits page, fees and risk levels" /></p>
+
+      <p>Read the four risk lines as one schedule. The tier is assigned during plan review from the proposed operation and re-checked at the yearly inspection; $40 is the lowest tier.</p>
+      <p>The $224.25 plan review fee is separate from the annual permit and due before review begins. The $165 line is a re-inspection the owner requests after a regular inspection, once corrections may improve the grade; it is neither the annual permit nor the plan review fee.</p>
+
+      <h2 id="process">Plan review, payment and the review window</h2>
+      <p>MSDH runs the permit in a fixed order with two payment gates. Start by emailing for a plan review packet: retail facilities write to food@msdh.ms.gov. Then submit a complete food permit application and plan review with the retail documents listed: floor plan, menu and a copy of the Food Manager’s certificate. Where they apply, add the HACCP plan for a risk category 3 or 4 facility, private water source approval, and on-site wastewater approval.</p>
+      <p>MSDH asks applicants to allow 48 hours for acknowledgment of receipt. It then states that review of a completed application may take up to 30 days: that is the review window, not a promise of a permit date, so confirm current scheduling with the division before setting an opening date.</p>
+      <p>Once the plan review package arrives, MSDH emails a link to pay the $224.25 plan review fee; it must be paid online before review begins. After the application is reviewed and approved, the permit fee is invoiced by email and must be paid online before an inspection can take place. The invoice carries a Permit ID number to enter exactly as it appears.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Request the plan review packet</h3><p>Retail facilities email food@msdh.ms.gov for the packet and the Food Permit Application.</p></div></div>
+        <div class="step"><div><h3>Submit the application and plan review</h3><p>Put the facility name on the subject line and on every document. Include floor plan, menu and a copy of the Food Manager’s certificate.</p></div></div>
+        <div class="step"><div><h3>Add the supporting approvals</h3><p>A HACCP plan is listed as applicable for risk category 3 or 4. Private water source and on-site wastewater approvals are added where they apply.</p></div></div>
+        <div class="step"><div><h3>Pay the plan review fee</h3><p>The fee is $224.25, paid online through the link MSDH emails; review does not begin until it is paid.</p></div></div>
+        <div class="step"><div><h3>Pay the permit fee</h3><p>Once the application is reviewed and approved, MSDH emails the permit invoice. Pay online with the Permit ID number exactly as shown; the permit must be paid before an inspection can take place.</p></div></div>
+        <div class="step"><div><h3>Arrange the inspection</h3><p>Confirm the division’s current scheduling before fixing an opening date.</p></div></div>
+        <div class="step"><div><h3>Renew annually</h3><p>The permit is annual, and the risk level is evaluated again at the yearly inspection.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Mississippi checklist</h2>
+      <ul class="checklist">
+        <li>Food permit application</li>
+        <li>Floor plan of the unit</li>
+        <li>Menu</li>
+        <li>Copy of the Food Manager’s certificate</li>
+        <li>HACCP plan where risk category 3 or 4 applies</li>
+        <li>Private water source approval, where applicable</li>
+        <li>On-site wastewater system approval, where applicable</li>
+        <li>Facility ID for online plan review payment</li>
+        <li>Permit ID number for online permit payment</li>
+        <li>Budget for the $224.25 plan review and the annual permit at the assigned risk tier</li>
+      </ul>
+
+      <h2 id="rejected">Why Mississippi applications stall</h2>
+      <ul>
+        <li><strong>Assuming a truck pays $40.</strong> That is Risk 1, the lowest tier. The tier is assigned during plan review, and the highest tier is $264.50.</li>
+        <li><strong>Sending the application without the plan review package.</strong> The department starts with a plan review packet and a complete application.</li>
+        <li><strong>Waiting for plan review before paying.</strong> The $224.25 fee is paid online first; review begins only after payment.</li>
+        <li><strong>Planning to pay a county office.</strong> Payments go through MSDH’s online system; county offices no longer accept checks or cash, and there is a small online processing fee.</li>
+        <li><strong>Booking an inspection before the permit is paid.</strong> MSDH states permits must be paid online before an inspection can take place.</li>
+        <li><strong>Assuming the risk tier is fixed forever.</strong> The risk level is evaluated again at each yearly inspection.</li>
+        <li><strong>Overlooking the re-inspection fee.</strong> A re-inspection requested by the owner after corrections is $165.</li>
+      </ul>
+
+      <h2 id="local">Where Mississippi is a state agency with no county fee</h2>
+      <p>Mississippi is a state-agency system with no county pricing layer. The Division of Food Protection takes applications and payments centrally, and county health offices add no separate local fee. What changes the bill is the risk category assigned to the unit.</p>
+      <p>Ask the division four questions: which risk category is proposed, what documents plan review needs, whether a HACCP plan applies, and what the current inspection schedule is. The published page gives a review window, not an issuance date, so confirm the issuing agency’s current scheduling directly.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Mississippi first year is the $224.25 plan review, the annual permit at whichever risk tier plan review assigns ($40, $132.25, $198 or $264.50), a small online payment processing fee, and the build work. An owner-requested re-inspection after corrections adds $165.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#process"><span class="side-num">03</span>Plan review</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>State and county</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/louisiana/">Louisiana permits</a></li>
+          <li><a href="/permits/arkansas/">Arkansas permits</a></li>
+          <li><a href="/permits/tennessee/">Tennessee permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/louisiana/">Louisiana</a> and <a href="/permits/tennessee/">Tennessee</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

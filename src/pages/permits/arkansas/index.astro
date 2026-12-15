@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Arkansas Food Truck Permit Cost & Rules (2026)';
+const description =
+  'Arkansas charges $35 a year for the food establishment permit a food truck operates under, plus plan review at 1% of mechanical cost, $50 to $500.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Arkansas' },
+];
+
+const faqs = [
+  {
+    q: 'How much is an Arkansas food truck permit?',
+    a: 'A mobile food unit operates under the annual food establishment permit, which costs $35 a year. County health units are Arkansas Department of Health offices and add no separate local permit fee, so $35 is the whole state permit bill.',
+  },
+  {
+    q: 'Is there a plan review fee for a new food truck?',
+    a: 'Yes, for a new or remodeled unit. Retail food plan review is charged at 1% of total mechanical cost, with a minimum of $50 and a maximum of $500. It is a one-time project fee, separate from the $35 annual permit.',
+  },
+  {
+    q: 'Who issues the Arkansas food establishment permit?',
+    a: 'The Arkansas Department of Health, Environmental Health Protection Branch, Food Protection, administers the permit. County health units are local offices of the same department rather than separate licensing authorities.',
+  },
+  {
+    q: 'Can a small food truck pay no permit fee?',
+    a: 'Establishments in category FS115 with annual gross income of $150,000 or less, as determined by the Arkansas Department of Finance and Administration, pay no permit fee. Ask the local health unit whether the unit is classified FS115 before you count on the exemption.',
+  },
+  {
+    q: 'How long does an Arkansas permit take?',
+    a: 'No statewide turnaround is published, so confirm the issuing agency’s current scheduling with the local health unit before you set an opening date.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/arkansas/', image: '/og/arkansas.png', section: 'Arkansas permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="arkansas" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Arkansas"
+    title="Arkansas food truck permits: $35 a year, with plan review on top"
+    lede="Arkansas licenses a food truck under the state’s annual food establishment permit, which costs $35. A new or remodeled unit also goes through retail food plan review, charged at 1% of mechanical cost with a $50 minimum and a $500 maximum. County health units are Department of Health offices and add no separate local permit fee."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual permit</dt><dd>$35<small>Food establishment permit</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>1%<small>Of mechanical cost, $50 to $500</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>ADH<small>Environmental Health Protection</small></dd></dl>
+      <dl class="fact"><dt>Local add-on</dt><dd>None<small>County health units are ADH offices</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits an Arkansas food truck</h2>
+      <p>Arkansas licenses a food truck as a food establishment. The Department of Health’s Environmental Health Protection Branch, Food Protection, administers the state permit, and a mobile food unit operates under the annual food establishment permit. That permit costs $35 a year.</p>
+      <p>The same fee schedule sets the terms that go with it. Permits issued under the Food Establishment Permit Act are non-transferable, renewed annually, and expire one year after issuance or at a time the Department of Health specifies. The $35 covers one operator, one establishment and one year; a new owner or business entity starts over.</p>
+      <p>The county layer is administrative, not a second charge. County health units are Department of Health offices, and the fee schedule adds no separate local permit fee on top of the state permit. A city business license may still be required, but that is a municipal document, not the health permit.</p>
+      <p><SourceLink href="https://healthy.arkansas.gov/wp-content/uploads/FoodProtectionServicesFeeSchedule.pdf" label="ADH Food Protection Services fee schedule" /> · <SourceLink href="https://healthy.arkansas.gov/" label="Arkansas Department of Health" /></p>
+
+      <h2 id="costs">What an Arkansas food truck permit costs</h2>
+      <p>Two charges matter to a truck: the annual permit and, for a new or remodeled build, plan review.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Food establishment permit (annual)</th>
+                <td data-label="Issued by">Arkansas Department of Health</td>
+                <td data-label="Cost" class="num">$35</td>
+                <td data-label="Notes" class="note-cell">The annual permit a mobile food unit is licensed under.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Retail food plan review, new or remodeled</th>
+                <td data-label="Issued by">Arkansas Department of Health</td>
+                <td data-label="Cost" class="num">1% of mechanical cost</td>
+                <td data-label="Notes" class="note-cell">Minimum $50, maximum $500. One-time project fee.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">County health unit permit fee</th>
+                <td data-label="Issued by">County health unit (ADH office)</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">No separate local permit fee is added.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">FS115 establishment, gross income $150,000 or less</th>
+                <td data-label="Issued by">Arkansas Department of Health</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">Permit fee exemption; gross income determined by the Department of Finance and Administration.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">City business license</th>
+                <td data-label="Issued by">City</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the health permit and set by the city.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>ADH Food Protection Services fee schedule · read 2026-12-13</span>
+          <span>Annual permit; county adds nothing</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://healthy.arkansas.gov/wp-content/uploads/FoodProtectionServicesFeeSchedule.pdf" label="ADH Food Protection Services fee schedule" /></p>
+
+      <p>The $35 line is the operating permit. Plan review is a project fee, not an annual one: 1% of total mechanical cost, with a $50 minimum and a $500 maximum. If 1% falls below $50 the minimum applies; if it would run past $500 the cap applies.</p>
+      <p>One exemption is worth checking before paying. Establishments in category FS115 with annual gross income of $150,000 or less, as determined by the Arkansas Department of Finance and Administration, pay no permit fee. It depends on the category assigned and on a gross-income figure, not on vehicle type, so ask the local health unit whether the unit is FS115.</p>
+
+      <h2 id="review">The plan review fee, and who pays it</h2>
+      <p>Retail food plan review is the step that catches new builds. It applies when the unit is new or remodeled and is charged at 1% of total mechanical cost, minimum $50 and maximum $500. Because the mechanical cost figure sets the fee, ask the local health unit what documentation it wants with the plans and which figure it treats as total mechanical cost before submitting.</p>
+      <p>With a floor and a ceiling, the review charge stays between $50 and $500 whatever the build. Budget it as a one-time cost of the build, separate from the $35 annual permit that follows.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>Arkansas runs the permit through the state program with county health units as the local office.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Confirm the permit category</h3><p>Call the county health unit, an ADH office, and confirm the unit is licensed under the food establishment permit at $35 a year.</p></div></div>
+        <div class="step"><div><h3>Check whether plan review applies</h3><p>A new or remodeled unit goes through retail food plan review. An existing, unchanged unit should confirm whether any review is needed.</p></div></div>
+        <div class="step"><div><h3>Submit plans with the mechanical cost</h3><p>Plan review is charged at 1% of total mechanical cost, with a $50 minimum and a $500 maximum. Provide the cost figure the unit is built from.</p></div></div>
+        <div class="step"><div><h3>Ask about the FS115 exemption</h3><p>If the operation is small, ask whether it is classified FS115 and whether its gross income, as determined by the Department of Finance and Administration, is $150,000 or less, which would waive the permit fee.</p></div></div>
+        <div class="step"><div><h3>Pay the annual permit fee</h3><p>The food establishment permit is $35 a year. A county health unit adds no separate local permit fee.</p></div></div>
+        <div class="step"><div><h3>Confirm the inspection schedule</h3><p>No statewide turnaround is published. Ask the issuing agency for its current scheduling before you commit to an opening date.</p></div></div>
+        <div class="step"><div><h3>Note the expiry date and renew</h3><p>Permits are renewed annually and expire one year after issuance or at a time the Department of Health specifies. They are not transferable, so a sale or a change of entity means a new application.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Arkansas checklist</h2>
+      <ul class="checklist">
+        <li>Food establishment permit application for the unit</li>
+        <li>Plan review submission if the unit is new or remodeled</li>
+        <li>Total mechanical cost figure for the build</li>
+        <li>Menu and description of the food operation</li>
+        <li>Unit layout and equipment list</li>
+        <li>Water, wastewater and hand-washing details the local health unit asks for</li>
+        <li>FS115 gross-income documentation if claiming the fee exemption</li>
+        <li>$35 annual permit fee</li>
+        <li>Plan review fee: 1% of mechanical cost, $50 to $500</li>
+        <li>City business license, where the city requires one</li>
+      </ul>
+
+      <h2 id="rejected">Why Arkansas applications stall</h2>
+      <ul>
+        <li><strong>Budgeting only the $35.</strong> A new or remodeled unit also owes plan review at 1% of mechanical cost, at least $50 and at most $500.</li>
+        <li><strong>Assuming the permit transfers with the truck.</strong> The fee schedule makes the permit non-transferable. A buyer files again.</li>
+        <li><strong>Claiming the FS115 exemption without confirming it.</strong> The waiver depends on the category and on gross income determined by the Department of Finance and Administration.</li>
+        <li><strong>Waiting for a county bill that is not coming.</strong> County health units are ADH offices and add no separate local permit fee.</li>
+        <li><strong>Using a temporary food establishment permit as the annual license.</strong> Temporary permits are treated separately in the fee schedule and are not the annual food establishment permit.</li>
+        <li><strong>Building before plan review.</strong> A remodel that skips review can have to be redone to match what the department approves.</li>
+        <li><strong>Missing the expiry date.</strong> It expires one year after issuance or at a time the department sets, not necessarily at calendar year end.</li>
+      </ul>
+
+      <h2 id="local">Where Arkansas is a state permit with county offices</h2>
+      <p>Arkansas is simpler to price than states where every county sets its own fee: the permit is a state food establishment permit at $35 a year, and the county health unit is a local office of the same Department of Health. That is why the schedule adds no separate local permit fee.</p>
+      <p>What still varies by place is the city layer and the paperwork. Ask the local health unit five questions: is the unit licensed as a food establishment, does this build need retail food plan review, what documents does plan review take, what is the current inspection schedule, and what expiry date will be printed on the permit. If the operation is small, add a sixth: is it FS115, and does the $150,000 gross-income exemption apply. Inspection timing is not published statewide, so confirm the issuing agency’s current scheduling directly.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> an Arkansas first year is the $35 annual food establishment permit, the plan review fee of 1% of mechanical cost (minimum $50, maximum $500) for a new or remodeled unit, any city business license, and the build work itself. An FS115 establishment under the gross-income limit pays no permit fee.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#review"><span class="side-num">03</span>Plan review</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>State and county</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/missouri/">Missouri permits</a></li>
+          <li><a href="/permits/oklahoma/">Oklahoma permits</a></li>
+          <li><a href="/permits/louisiana/">Louisiana permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/missouri/">Missouri</a> and <a href="/permits/oklahoma/">Oklahoma</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

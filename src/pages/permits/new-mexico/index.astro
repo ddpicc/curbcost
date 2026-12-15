@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'New Mexico Food Truck Permit Cost & Rules (2026)';
+const description =
+  'New Mexico charges $200 a year for a mobile food establishment permit, the same as a food establishment, with a $25 late fee after it expires.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'New Mexico' },
+];
+
+const faqs = [
+  {
+    q: 'How much is a New Mexico food truck permit?',
+    a: 'A mobile food establishment pays $200 a year. The same rate applies to food establishments, servicing areas and food processing plants under 7.6.2.8 NMAC. Renewal is due by the last day of the anniversary month of the original issue date.',
+  },
+  {
+    q: 'Who issues a New Mexico mobile food permit?',
+    a: 'The New Mexico Environment Department’s Environmental Health Bureau is the regulatory authority statewide. It administers the retail food program under 7.6.2 NMAC, which adopts the Food Code.',
+  },
+  {
+    q: 'What happens if the permit is late?',
+    a: 'A permit not renewed on or before its expiration date is assessed a $25 late fee, regardless of whether a permit fee is required. If the permit and any applicable re-inspection penalty fees are not paid within 30 days after expiration, a new permit is required.',
+  },
+  {
+    q: 'When does the $100 re-inspection penalty apply?',
+    a: 'It is assessed when the authority schedules a re-inspection after an inspection reveals a violation, or repeat violation, of priority items of the Food Code. It is not charged on every inspection.',
+  },
+  {
+    q: 'Is a pushcart licensed the same way as a trailer?',
+    a: 'A pushcart is within the rule’s definition of mobile food establishment and pays the same $200 permit. A non-self-contained mobile unit or pushcart must operate from a New Mexico based servicing area under a written agreement; a self-contained unit does not.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/new-mexico/', image: '/og/new-mexico.png', section: 'New Mexico permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="new-mexico" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · New Mexico"
+    title="New Mexico mobile food permits: $200 a year, one state authority"
+    lede="New Mexico licenses mobile food establishments directly through the state Environment Department’s Environmental Health Bureau. The annual permit is $200, the same rate as a food establishment, servicing area or food processing plant, and it expires on the last day of the anniversary month of the original issue date. A $25 late fee applies after that."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual permit</dt><dd>$200<small>Mobile food establishments</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>NMED<small>Environmental Health Bureau</small></dd></dl>
+      <dl class="fact"><dt>Late fee</dt><dd>$25<small>If not renewed by expiration</small></dd></dl>
+      <dl class="fact"><dt>Re-inspection penalty</dt><dd>$100<small>When NMED schedules one</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits a New Mexico food truck</h2>
+      <p>New Mexico regulates food trucks at the state level. The Environment Department’s Environmental Health Bureau is the regulatory authority statewide under 7.6.2 NMAC, which adopts the Food Code. Its fee section, 7.6.2.8 NMAC (Food Code 8-303.15), sets a $200 annual permit for food establishments, mobile food establishments, servicing areas and food processing plants.</p>
+      <p>The rule defines a mobile food establishment broadly: self-contained units, non-self-contained units, pushcarts and mobile support units. A self-contained unit does not need a servicing area. A non-self-contained unit or pushcart must operate from a New Mexico based servicing area, with a written agreement covering the days and hours of use, support services, and a copy of the servicing area’s permit.</p>
+      <p>No establishment or servicing area may operate without a valid permit, and each is separately permitted. One exception matters: a food establishment used as a servicing area needs no separate permit. </p>
+      <p><SourceLink href="https://www.srca.nm.gov/wp-content/uploads/attachments/7.6.2.pdf" label="7.6.2 NMAC, New Mexico food service regulations" /> · <SourceLink href="https://www.env.nm.gov/" label="New Mexico Environment Department" /></p>
+
+      <h2 id="costs">What a New Mexico permit costs</h2>
+      <p>One annual permit covers the truck; the other amounts belong to other establishment types or to late and penalty situations.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile food establishment permit</th>
+                <td data-label="Issued by">NMED Environmental Health Bureau</td>
+                <td data-label="Cost" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">Annual. Same rate as other establishment types.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Servicing area permit</th>
+                <td data-label="Issued by">NMED Environmental Health Bureau</td>
+                <td data-label="Cost" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">Annual.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Late fee</th>
+                <td data-label="Issued by">NMED Environmental Health Bureau</td>
+                <td data-label="Cost" class="num">$25</td>
+                <td data-label="Notes" class="note-cell">Added if the permit is not renewed on or before its expiration date.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Re-inspection penalty</th>
+                <td data-label="Issued by">NMED Environmental Health Bureau</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">When NMED schedules a re-inspection after a priority or repeat violation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Home-based food processing</th>
+                <td data-label="Issued by">NMED Environmental Health Bureau</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">Separate category, not a mobile food establishment.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Temporary food establishment</th>
+                <td data-label="Issued by">NMED Environmental Health Bureau</td>
+                <td data-label="Cost" class="num">$25</td>
+                <td data-label="Notes" class="note-cell">Per single event or celebration. A separate permit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Food served at no charge</th>
+                <td data-label="Issued by">NMED Environmental Health Bureau</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">Waived for establishments providing food to consumers at no charge.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>7.6.2.8 NMAC, Food Code 8-303.15 · read 2026-12-13</span>
+          <span>One $200 annual permit for mobile units</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.srca.nm.gov/wp-content/uploads/attachments/7.6.2.pdf" label="7.6.2 NMAC, permit fees and expiration dates" /></p>
+
+      <p>The $200 line is the truck’s operating permit. A truck does not pay the $100 home-based rate or the $25 per-event temporary rate; those license different operations. A unit setting up outside its permitted enclosure at a single event may need an additional temporary food establishment permit.</p>
+      <p>The waiver for food served at no charge covers free service, not a truck that sells.</p>
+
+      <h2 id="term">Expiry, late fee and the re-inspection penalty</h2>
+      <p>The permit expires on the last day of the anniversary month of the original issue date. A permit first issued in March expires on the last day of March, not December 31.</p>
+      <p>Renewal uses the authority’s form with the required fee before the expiration date. A permit not renewed on or before that date is assessed a $25 late fee, regardless of whether a permit fee is required. No discount or refund is made for partial years or for suspension or revocation.</p>
+      <p>The $100 re-inspection penalty is separate. It is assessed when the authority schedules a re-inspection after an inspection reveals a violation, or repeat violation, of priority items of the Food Code. If a permit is not renewed and applicable penalty fees are not paid within 30 days after expiration, a new permit is required.</p>
+
+      <h2 id="steps">The application sequence</h2>
+      <p>The rule sets the order and two advance-filing deadlines; both are filing rules, not processing-time promises.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Classify the unit</h3><p>Decide whether it is a self-contained unit or a non-self-contained unit or pushcart. The second group must operate from a New Mexico based servicing area.</p></div></div>
+        <div class="step"><div><h3>Prepare plans for review</h3><p>The rule requires plans submitted for review and approval at least 30 calendar days before construction, conversion or certain remodeling. Ask the NMED field office what a mobile unit submission needs.</p></div></div>
+        <div class="step"><div><h3>Submit the permit application</h3><p>The rule asks for the application at least 30 calendar days before the planned opening date. That is advance filing, not an approval time; confirm scheduling with the field office.</p></div></div>
+        <div class="step"><div><h3>Complete the application contents</h3><p>Include the applicant’s details and signature, the establishment’s name and location, ownership type, whether the unit is mobile, the type of food preparation, and the person directly responsible.</p></div></div>
+        <div class="step"><div><h3>Attach the servicing agreement if required</h3><p>A non-self-contained unit or pushcart files an agreement with the servicing area: days and hours of use, support services provided, and a copy of the servicing area’s permit.</p></div></div>
+        <div class="step"><div><h3>Pay the $200 when approval to open is granted</h3><p>The rule says applicable permit fees are paid when approval to open is granted.</p></div></div>
+        <div class="step"><div><h3>Confirm the inspection and jurisdiction notice</h3><p>Ask the field office for current inspection scheduling. A self-contained unit must notify the office of jurisdiction at least 24 hours before operating outside the permitting office’s area.</p></div></div>
+      </div>
+
+      <h2 id="checklist">New Mexico checklist</h2>
+      <ul class="checklist">
+        <li>Permit application with applicant name, address, phone and signature</li>
+        <li>Establishment name, address and location</li>
+        <li>Statement of ownership type</li>
+        <li>Statement of operation: mobile, food preparation type, prepackaged only</li>
+        <li>Name, title, address and phone of the person directly responsible</li>
+        <li>Plans if building, converting or remodeling</li>
+        <li>Servicing area agreement for a non-self-contained unit or pushcart</li>
+        <li>Potable water source, solid and liquid waste disposal method, and unit identifying system</li>
+        <li>Electrical and fuel capacity details</li>
+        <li>$200 permit fee, payable when approval to open is granted</li>
+      </ul>
+
+      <h2 id="rejected">Why New Mexico applications stall</h2>
+      <ul>
+        <li><strong>Filing late.</strong> The rule asks for the application 30 calendar days before opening and plans 30 days before construction; these are advance deadlines, not an approval period.</li>
+        <li><strong>Treating a pushcart or non-self-contained trailer as self-contained.</strong> It must operate from a New Mexico based servicing area under a written agreement.</li>
+        <li><strong>Missing the anniversary-month expiry.</strong> The permit ends on the last day of the month of original issue, and a $25 late fee follows a late renewal.</li>
+        <li><strong>Letting a priority violation become a scheduled re-inspection.</strong> A re-inspection scheduled by NMED carries the $100 penalty.</li>
+        <li><strong>Mixing up fees.</strong> The $100 home-based rate and the $25 per-event temporary fee are not the mobile food establishment permit, which is $200.</li>
+        <li><strong>Operating in another jurisdiction without notice.</strong> A self-contained unit must notify the NMED office of jurisdiction at least 24 hours in advance.</li>
+        <li><strong>Assuming the free-food waiver covers sales.</strong> It applies to food served at no charge, not paid service.</li>
+      </ul>
+
+      <h2 id="local">Where New Mexico is one statewide authority</h2>
+      <p>Unlike states where counties price their own permits, New Mexico has a single regulatory authority: NMED’s Environmental Health Bureau, applying one fee schedule under 7.6.2 NMAC. The permit is $200 whether the operation is a food establishment, a mobile food establishment, a servicing area or a food processing plant.</p>
+      <p>The local variable is the field office that handles the application and the inspection calendar. Ask how the unit is classified, whether plans are required, what servicing agreement is needed, when the inspection can be booked, and what anniversary month will appear on the permit. A self-contained unit operating outside its permitting office’s area must give 24 hours’ notice, and operations must stay within the permitted unit’s enclosure except where approved at an event with a temporary permit.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a New Mexico first year is the $200 permit, the plans work required before construction, any servicing area arrangement, and the build. Renewal is due by the last day of the anniversary month; a $25 late fee applies after that, and an NMED-scheduled re-inspection after a priority violation carries a $100 penalty.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#term"><span class="side-num">03</span>Term and penalties</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>Statewide authority</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/arizona/">Arizona permits</a></li>
+          <li><a href="/permits/colorado/">Colorado permits</a></li>
+          <li><a href="/permits/texas/">Texas permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/arizona/">Arizona</a>, <a href="/permits/colorado/">Colorado</a> and <a href="/permits/wyoming/">Wyoming</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>
