@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'New Hampshire Food Truck License Cost & Rules (2026)';
+const description =
+  'New Hampshire’s state cook unit license is $225, pushcart and prepackaged units $150, and plan review is $75 per application. Manchester bills its own.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'New Hampshire' },
+];
+
+const faqs = [
+  {
+    q: 'How much does a New Hampshire food truck license cost?',
+    a: 'A food truck that cooks takes the state 16D3 cook unit license at $225 a year from the DHHS Food Protection Section. A 16F2 push cart or other mobile unit serving packaged and non-TCS foods only is $150, and 16F1 home delivery of prepackaged or frozen food is $150. Plan review is a separate $75 per application.',
+  },
+  {
+    q: 'Does the state license every New Hampshire food truck?',
+    a: 'No. DHHS licenses food establishments statewide except those in one of the self-inspecting communities. For 2026 the fifteen are Bedford, Berlin, Claremont (health officer vacant), Concord, Derry, Dover, Exeter, Keene, Manchester, Merrimack, Nashua, Plaistow, Portsmouth, Rochester and Salem. Those communities license the establishments in their own boundaries.',
+  },
+  {
+    q: 'What does a Manchester food truck pay?',
+    a: 'Manchester Health Department issues its own Mobile Food Service Permit. A Mobile Food Unit (food truck or trailer) is Class II-M, and the city’s fee line for Class II-M canteen and mobile food vendor commissary reads $365.00. A pushcart is Class III-M at $220.00. Licenses are valid for one year and a $25 late fee applies to renewal.',
+  },
+  {
+    q: 'Is plan review included in the New Hampshire license fee?',
+    a: 'No. Under rule He-P 2304.12(e), adopted 2/21/24, DHHS charges $75 per plan review application, separate from the annual license fee. Pushcarts are exempt.',
+  },
+  {
+    q: 'How long does a New Hampshire food truck license take?',
+    a: 'Neither DHHS nor the Manchester Health Department publishes an issuance time. Ask the office issuing your license for current scheduling.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/new-hampshire/', image: '/og/new-hampshire.png', section: 'New Hampshire permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="new-hampshire" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · New Hampshire"
+    title="New Hampshire food truck licenses: $225 a year, except in 15 self-inspecting places"
+    lede="New Hampshire’s DHHS Food Protection Section licenses food establishments statewide, and a food truck that cooks takes the 16D3 cook unit license at $225 a year. Pushcarts and other units serving only packaged or non-TCS foods take 16F2 at $150. Plan review is a separate $75 per application. The exception is the fifteen self-inspecting communities, including Manchester, which license mobile units inside their own boundaries and set their own fees."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Cook unit license</dt><dd>$225<small>Class 16D3, annual</small></dd></dl>
+      <dl class="fact"><dt>Pushcart or prepackaged unit</dt><dd>$150<small>Classes 16F2 and 16F1</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$75<small>Per application; pushcarts exempt</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>NH DHHS<small>Except 15 self-inspecting communities</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a New Hampshire food truck</h2>
+      <p>The New Hampshire Department of Health and Human Services, Division of Public Health Services, Food Protection Section licenses food establishments statewide, except establishments in one of the self-inspecting communities.</p>
+      <p>The annual license class for a cooking truck is 16D3, the “Cook unit,” which the department describes as an “Enclosed vehicle-mounted food establishment that prepares cooks, holds and serves food.” It costs $225. Other mobile classes: 16F2 covers push carts and other mobile food units serving packaged foods and non-TCS foods only, $150; 16F1 covers home delivery of prepackaged or frozen food, $150; 16D6 covers servicing areas, the storage or warewashing space that supports a mobile unit with no food preparation, $225.</p>
+      <p>Fifteen communities inspect food establishments themselves in 2026: Bedford, Berlin, Claremont (health officer position vacant), Concord, Derry, Dover, Exeter, Keene, Manchester, Merrimack, Nashua, Plaistow, Portsmouth, Rochester and Salem. A unit operating in one of them is licensed by that health department, not by the state.</p>
+      <p><SourceLink href="https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/media/media_document/fp-feeschedule.pdf" label="NH DHHS Food Protection Section fee schedule (PDF)" /> · <SourceLink href="https://www.dhhs.nh.gov/programs-services/environmental-health-and-you/food-protection/food-establishments" label="NH DHHS Food Protection Section, food establishments" /></p>
+
+      <h2 id="costs">What New Hampshire mobile food licenses cost</h2>
+      <p>State fees are set by license class; plan review is separate. City figures are Manchester’s own.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">16D3 Cook unit</th>
+                <td data-label="Issued by">NH DHHS</td>
+                <td data-label="Cost" class="num">$225</td>
+                <td data-label="Notes" class="note-cell">Annual. Enclosed vehicle-mounted unit that prepares, cooks, holds and serves food.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">16F2 Push cart and other mobile units</th>
+                <td data-label="Issued by">NH DHHS</td>
+                <td data-label="Cost" class="num">$150</td>
+                <td data-label="Notes" class="note-cell">Packaged foods and non-TCS foods only.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">16F1 Home delivery</th>
+                <td data-label="Issued by">NH DHHS</td>
+                <td data-label="Cost" class="num">$150</td>
+                <td data-label="Notes" class="note-cell">Prepackaged or frozen food.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">16D6 Servicing areas</th>
+                <td data-label="Issued by">NH DHHS</td>
+                <td data-label="Cost" class="num">$225</td>
+                <td data-label="Notes" class="note-cell">Storage or warewashing space supporting a mobile unit; no food preparation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review (He-P 2304.12(e))</th>
+                <td data-label="Issued by">NH DHHS</td>
+                <td data-label="Cost" class="num">$75</td>
+                <td data-label="Notes" class="note-cell">Per plan review application; pushcarts exempt. Separate from the license.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Self-inspecting community license</th>
+                <td data-label="Issued by">Local health department</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">15 communities license establishments in their own boundaries.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile Food Unit (food truck or trailer), Class II-M — Manchester</th>
+                <td data-label="Issued by">Manchester Health Dept.</td>
+                <td data-label="Cost" class="num">$365</td>
+                <td data-label="Notes" class="note-cell">City fee line: “Class II-M Canteen and Mobile Food Vendor Commissary.”</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Pushcart, Class III-M — Manchester</th>
+                <td data-label="Issued by">Manchester Health Dept.</td>
+                <td data-label="Cost" class="num">$220</td>
+                <td data-label="Notes" class="note-cell">Prepackaged and unwrapped non-TCS foods only.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Renewal late fee — Manchester</th>
+                <td data-label="Issued by">Manchester Health Dept.</td>
+                <td data-label="Cost" class="num">$25</td>
+                <td data-label="Notes" class="note-cell">For a renewal received late.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>NH DHHS Food Protection Section fee schedule (September 2026) · read 2026-12-15</span>
+          <span>Annual state license fees; Manchester rows from the city</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/media/media_document/fp-feeschedule.pdf" label="NH DHHS Food Protection Section fee schedule (PDF)" /> · <SourceLink href="https://www.manchesternh.gov/Departments/Health/Environmental-Health/Food-Protection/Mobile-Food-Units" label="Manchester Health Department, Mobile Food Units" /></p>
+
+      <p>The $225 cook unit license is the one a cooking truck needs; the $150 classes are for packaged and non-TCS foods only or home delivery. Plan review at $75 per application is not part of the annual license.</p>
+
+      <h2 id="manchester">Inside a self-inspecting city: Manchester</h2>
+      <p>Manchester Health Department issues its own Mobile Food Service Permit to units operating anywhere in Manchester. It labels a food truck or trailer Class II-M: a fully enclosed vehicle or trailer that can cook, cool, hot-hold and serve a variety of foods as approved. The city’s fee line reads “Class II-M Canteen and Mobile Food Vendor Commissary: $365.00.”</p>
+      <p>A pushcart is Class III-M at $220, for prepackaged and unwrapped non-TCS foods only. The pushcart rules are narrow: frankfurters (hot dogs) are the only approved food item to cook; fully cooked ready-to-eat foods such as packaged snacks and canned or bottled drinks may be served; no raw animal products may be handled or cooked on a pushcart.</p>
+      <p>The city’s order: submit the unit’s floor plans or layout and the mobile plan review application together; the Health Department reviews the plans; complete construction and city sign-offs from the Fire Department, the City Clerk, Parks and Recreation if operating on city property or parks, and the Environmental Protection Division for wastewater disposal; then schedule the final health inspection with the unit fully set up. If it passes, the Food Service License is issued, and the license number must appear on at least two sides of the unit. Licenses are valid for one year and must be renewed annually, with a $25 late fee on renewal. No issuance time is published; ask the department for current scheduling.</p>
+      <p><SourceLink href="https://www.manchesternh.gov/Departments/Health/Environmental-Health/Food-Protection/Mobile-Food-Units" label="Manchester Health Department, Mobile Food Units (food truck, trailer, pushcart)" /></p>
+
+      <h2 id="steps">The application sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Decide whether the state or a city licenses you</h3><p>DHHS licenses statewide except in the 15 self-inspecting communities. Manchester and the others issue their own.</p></div></div>
+        <div class="step"><div><h3>Identify the class</h3><p>16D3 cook unit $225 for an enclosed unit that prepares, cooks, holds and serves food. 16F2 push cart or mobile unit $150 for packaged and non-TCS foods only; 16F1 home delivery $150.</p></div></div>
+        <div class="step"><div><h3>Plan review is separate</h3><p>$75 per plan review application under He-P 2304.12(e), not part of the annual fee; pushcarts are exempt.</p></div></div>
+        <div class="step"><div><h3>Add a servicing area if you run one</h3><p>16D6 is $225 for storage or warewashing space supporting a mobile unit, with no food preparation.</p></div></div>
+        <div class="step"><div><h3>Pay the annual fee</h3><p>$225 for the 16D3 cook unit.</p></div></div>
+        <div class="step"><div><h3>Ask for current scheduling</h3><p>No issuance time is published. Ask DHHS or your city health department where your application stands.</p></div></div>
+        <div class="step"><div><h3>In Manchester, follow the city’s order</h3><p>Plans and plan review together, city sign-offs, final health inspection. Class II-M $365; Class III-M pushcart $220; $25 late renewal fee.</p></div></div>
+      </div>
+
+      <h2 id="checklist">New Hampshire checklist</h2>
+      <ul class="checklist">
+        <li>Who licenses you: NH DHHS, or your city or town if it is one of the 15 self-inspecting communities</li>
+        <li>Class 16D3 cook unit, $225 a year</li>
+        <li>Plan review $75 per application; pushcarts exempt</li>
+        <li>16F2 or 16F1 at $150 if the unit serves only packaged or non-TCS foods, or delivers prepackaged or frozen food</li>
+        <li>16D6 servicing area $225 if you run a supporting storage or warewashing space</li>
+        <li>In Manchester: Class II-M $365, or Class III-M pushcart $220</li>
+        <li>Current scheduling confirmed with the licensing office</li>
+        <li>In Manchester: city sign-offs; license number on two sides of the unit</li>
+      </ul>
+
+      <h2 id="rejected">Why New Hampshire applications stall</h2>
+      <ul>
+        <li><strong>Assuming DHHS licenses every unit.</strong> Fifteen self-inspecting communities license food establishments themselves; Manchester issues its own mobile permit.</li>
+        <li><strong>Expecting a pushcart to use the cook unit class.</strong> 16F2 covers push carts and other mobile units serving packaged and non-TCS foods only, at $150; a cook unit is $225.</li>
+        <li><strong>Forgetting the $75 plan review fee.</strong> It is charged per application and is not the annual license; pushcarts are exempt.</li>
+        <li><strong>Cooking raw food on a Manchester pushcart.</strong> Frankfurters are the only approved item to cook, and no raw animal products may be handled or cooked.</li>
+        <li><strong>Expecting a published timeline.</strong> No issuance time is published; ask the office for current scheduling.</li>
+        <li><strong>Letting a Manchester renewal slide.</strong> The city charges a $25 late fee on renewal.</li>
+      </ul>
+
+      <h2 id="local">Where local licensing applies: the 15 self-inspecting communities</h2>
+      <p>New Hampshire is state-licensed except in the self-inspecting communities, which license establishments in their own boundaries. For 2026 they are Bedford, Berlin, Claremont (health officer vacant), Concord, Derry, Dover, Exeter, Keene, Manchester, Merrimack, Nashua, Plaistow, Portsmouth, Rochester and Salem. Their fees vary and are not set by the state schedule.</p>
+      <p>Manchester publishes its own mobile fees in the form used here: $365 for a Class II-M unit and $220 for a Class III-M pushcart, with a $25 late renewal fee. A unit that plans to operate in several places should ask each self-inspecting community what it requires and confirm current scheduling.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a New Hampshire cooking truck outside the self-inspecting communities pays $225 a year for the 16D3 cook unit license, plus the separate $75 plan review fee per application; pushcarts are exempt from plan review. Inside Manchester the city’s Class II-M permit is $365 a year, or $220 for a Class III-M pushcart, with a $25 late renewal fee.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#manchester"><span class="side-num">03</span>Manchester</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>Self-inspecting places</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/maine/">Maine permits</a></li>
+          <li><a href="/permits/massachusetts/">Massachusetts permits</a></li>
+          <li><a href="/permits/connecticut/">Connecticut permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/maine/">Maine</a> and <a href="/permits/massachusetts/">Massachusetts</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

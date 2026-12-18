@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Delaware Food Truck Permit Cost & Rules (2026)';
+const description =
+  'Delaware charges $100 a year for a Mobile Food Unit permit, with plan review from $50 to $250 by square footage and re-inspection fees from $50 to $150.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Delaware' },
+];
+
+const faqs = [
+  {
+    q: 'How much does a Delaware food truck permit cost?',
+    a: 'The state Mobile Food Unit permit is $100 a year and is non-refundable. Plan review is charged on top, by the unit’s square footage: $50 for 1,000 square feet or less, $100 for 1,001–5,000, $150 for 5,001–10,000, $200 for 10,001–15,000 and $250 for 15,001 or more.',
+  },
+  {
+    q: 'Does a Delaware food truck need a county health permit?',
+    a: 'No. The Office of Food Protection in the Division of Public Health issues the Mobile Food Unit permit at state level. Its New Castle, Kent and Sussex environmental health offices are field offices of the same state office, not separate county licensing authorities.',
+  },
+  {
+    q: 'Which Delaware food trucks do not need an operating permit?',
+    a: 'A Mobile Food Unit that serves only packaged, non-time/temperature control for safety foods needs no Food Establishment operating permit. Any unit that cooks or handles TCS foods needs the $100 annual permit.',
+  },
+  {
+    q: 'What is a Servicing Area Agreement in Delaware?',
+    a: 'It is a written letter of agreement with the permit holder of a fixed-location Food Establishment that has a valid operating permit from the Division of Public Health, allowing the mobile unit to use its facilities as an operating base. The Division may waive it if the unit has adequate on-board facilities for food preparation, refrigerated and dry storage, and cleaning and sanitizing utensils and cookware.',
+  },
+  {
+    q: 'How long does a Delaware Mobile Food Unit permit take?',
+    a: 'No issuance time is published. The handbook says plans will be reviewed within thirty working days in the order they are received, but that is the plan-review window, not a promise of when the permit issues. A pre-operational inspection must be passed before the permit is issued; ask the Office of Food Protection for current scheduling.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/delaware/', image: '/og/delaware.png', section: 'Delaware permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="delaware" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Delaware"
+    title="Delaware food truck permits: $100 a year, with plan review priced by square footage"
+    lede="Delaware’s Division of Public Health, Office of Food Protection issues a state Mobile Food Unit permit for $100 a year. The fee is non-refundable and the permit runs one year from the date of issuance. A new, converted or remodeled unit also pays plan review, from $50 for 1,000 square feet or less up to $250 for 15,001 square feet or more, and re-inspections within a year cost $50, $100 or $150. There is no county food permit."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual permit</dt><dd>$100<small>Mobile Food Unit; non-refundable</small></dd></dl>
+      <dl class="fact"><dt>Plan review</dt><dd>$50–$250<small>By unit square footage</small></dd></dl>
+      <dl class="fact"><dt>Re-inspection</dt><dd>$50–$150<small>Second, third and later in a year</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>DHSS<small>Office of Food Protection, statewide</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The permit</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who permits a Delaware food truck</h2>
+      <p>The Delaware Health and Social Services (DHSS), Division of Public Health, Office of Food Protection issues a state annual Mobile Food Unit permit. No county health department issues a food permit: DPH’s New Castle, Kent and Sussex environmental health offices are its field offices.</p>
+      <p>The office’s handbook says: “Food establishments are charged an annual, non-refundable fee, as follows: Mobile Food Unit $100.00.” A permit remains valid for one year from the date of issuance. It is not transferable from person to person or from location to location, the operator rather than the facility is the permit holder, and it must be posted conspicuously. Nonprofit organizations are exempt from the fees.</p>
+      <p>State code sets the same fees: 16 Del. C. §122(3)u.3 lists the annual amounts, and §134 covers re-inspection fees.</p>
+      <p><SourceLink href="https://delcode.delaware.gov/title16/c001/sc02/index.html" label="16 Del. C. §122 and §134, fees" /> · <SourceLink href="https://dhss.delaware.gov/wp-content/uploads/sites/12/dph/pdf/mfuplanreview.pdf" label="DHSS Plan Review and Approval for Mobile Food Units (PDF)" /> · <SourceLink href="https://dhss.delaware.gov/dph/homepage/about/sections/hsp/licenses-and-permits/food-protection/" label="DHSS Office of Food Protection" /></p>
+
+      <h2 id="costs">What a Delaware Mobile Food Unit permit costs</h2>
+      <p>The annual permit and plan review are separate charges. Plan review is priced by the unit’s total square footage.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Mobile Food Unit permit</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">Annual, non-refundable. Valid one year from the date of issuance.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review — 1,000 sq ft or less</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$50</td>
+                <td data-label="Notes" class="note-cell">New, converted or remodeled unit. Due at submission; non-refundable.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review — 1,001–5,000 sq ft</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">By total square footage.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review — 5,001–10,000 sq ft</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$150</td>
+                <td data-label="Notes" class="note-cell">By total square footage.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review — 10,001–15,000 sq ft</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$200</td>
+                <td data-label="Notes" class="note-cell">By total square footage.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Plan review — 15,001 sq ft or more</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$250</td>
+                <td data-label="Notes" class="note-cell">By total square footage.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Re-inspection — second in a year</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$50</td>
+                <td data-label="Notes" class="note-cell">Reinspection in any given year.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Re-inspection — third in a year</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">Reinspection in any given year.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Re-inspection — each subsequent in a year</th>
+                <td data-label="Issued by">DHSS</td>
+                <td data-label="Cost" class="num">$150</td>
+                <td data-label="Notes" class="note-cell">Every later reinspection that year.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Unit serving only prepackaged non-TCS foods</th>
+                <td data-label="Issued by">—</td>
+                <td data-label="Cost" class="num">None</td>
+                <td data-label="Notes" class="note-cell">No Food Establishment operating permit required.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Nonprofit organizations</th>
+                <td data-label="Issued by">—</td>
+                <td data-label="Cost" class="num">Exempt</td>
+                <td data-label="Notes" class="note-cell">From the fees under 16 Del. C. §122(3)u.5.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">General business license</th>
+                <td data-label="Issued by">Delaware Division of Revenue</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Separate from the food permit.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>DHSS Plan Review and Approval for Mobile Food Units (Rev. 9/2023) · 16 Del. C. §122, §134 · read 2026-12-15</span>
+          <span>Annual permit, plan review and re-inspection fees</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://dhss.delaware.gov/wp-content/uploads/sites/12/dph/pdf/mfuplanreview.pdf" label="DHSS Plan Review and Approval for Mobile Food Units (PDF)" /> · <SourceLink href="https://delcode.delaware.gov/title16/c001/sc02/index.html" label="16 Del. C. §122(3)u, fee schedule" /></p>
+
+      <p>The plan review fee is due when plans are submitted and is non-refundable. It is charged for a new, converted or remodeled unit. The re-inspection fees apply to the second, third and each later re-inspection within a year; a unit that serves only packaged non-TCS foods needs no operating permit at all.</p>
+
+      <h2 id="servicing">Servicing Area Agreement and on-board facilities</h2>
+      <p>A mobile unit generally has to use the facilities of a permitted food establishment as its servicing area: the operating base where the unit returns regularly for cleaning, utensil washing, wastewater disposal, refilling water tanks and ice bins, and replenishing supplies, food and utensils. The handbook requires a written letter of agreement with the permit holder of that Food Establishment, unless DPH approves otherwise. To serve as an operating base, the servicing area must be a fixed-location Food Establishment with a valid operating permit issued by the Division of Public Health.</p>
+      <p>The servicing area needs overhead protection unless only water and sewage are serviced through a closed system. DPH may waive the Servicing Area Agreement if the unit is equipped with adequate on-board facilities for food preparation, refrigerated and dry product storage, and cleaning and sanitizing utensils and cookware. On plan review, the Division may also modify or waive other requirements.</p>
+      <p><SourceLink href="https://dhss.delaware.gov/wp-content/uploads/sites/12/dph/pdf/mfuplanreview.pdf" label="DHSS Plan Review and Approval for Mobile Food Units (PDF), Servicing Area Agreement" /></p>
+
+      <h2 id="steps">The plan review and permitting sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Check whether you need a permit</h3><p>A unit serving only packaged non-TCS foods needs no operating permit. A unit that cooks or handles TCS foods needs the $100 annual permit.</p></div></div>
+        <div class="step"><div><h3>Confirm your servicing arrangement</h3><p>A written Servicing Area Agreement with a permitted fixed-location Food Establishment, or ask DPH about a waiver if the unit has adequate on-board facilities.</p></div></div>
+        <div class="step"><div><h3>Assemble the plan review submission</h3><p>Application, servicing area agreement, menu, equipment schedule with manufacturers and model numbers, three copies of plans drawn to scale at 1/4 inch = 1 foot, finish schedule, and ventilation and lighting detail.</p></div></div>
+        <div class="step"><div><h3>Pay the plan review fee</h3><p>$50 up to 1,000 square feet, $100, $150, $200, or $250 from 15,001 square feet. Non-refundable, due at submission to Plan Review, Office of Food Protection, 43 South DuPont Highway, Suite C, Dover, DE 19901.</p></div></div>
+        <div class="step"><div><h3>Wait for plan review</h3><p>The handbook says plans will be reviewed within thirty working days in the order received. That is the plan-review window, not a promise of when the permit issues. No construction or alteration before the Approval to Construct letter.</p></div></div>
+        <div class="step"><div><h3>Pass the pre-operational inspection</h3><p>Required before the operating permit is issued and before operations start. No issuance time is published; ask the Office of Food Protection for current scheduling.</p></div></div>
+        <div class="step"><div><h3>Pay $100 and post the permit</h3><p>The fee is due on invoice. The permit is valid one year from the date of issuance, must be posted conspicuously, and is not transferable.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Delaware checklist</h2>
+      <ul class="checklist">
+        <li>Cooking or TCS foods: annual Mobile Food Unit permit, $100, non-refundable</li>
+        <li>Only prepackaged non-TCS foods: no operating permit required</li>
+        <li>Plan review fee by square footage, $50 up to $250; non-refundable</li>
+        <li>Written Servicing Area Agreement, or an approved waiver for adequate on-board facilities</li>
+        <li>Plans to scale, equipment schedule, finish schedule, ventilation and lighting detail</li>
+        <li>Approval to Construct before any construction or alteration</li>
+        <li>Pre-operational inspection passed before the permit issues</li>
+        <li>Re-inspection: second $50, third $100, each later $150 in the same year</li>
+        <li>Permit posted; valid one year from issuance; not transferable</li>
+        <li>Delaware Division of Revenue general business license, separate</li>
+      </ul>
+
+      <h2 id="rejected">Why Delaware applications stall</h2>
+      <ul>
+        <li><strong>Budgeting $100 as the only cost.</strong> Plan review by square footage, $50 to $250, is charged on top and is non-refundable.</li>
+        <li><strong>Looking for a county permit.</strong> The New Castle, Kent and Sussex environmental health offices are field offices of the one state office.</li>
+        <li><strong>Starting construction before approval.</strong> No construction or alteration may begin before the Approval to Construct letter.</li>
+        <li><strong>Skipping the Servicing Area Agreement.</strong> It is required unless DPH waives it for adequate on-board facilities.</li>
+        <li><strong>Reading thirty working days as permit time.</strong> That is the handbook’s plan-review window; no issuance time is published, so ask for current scheduling.</li>
+        <li><strong>Assuming the permit transfers.</strong> It is not transferable from person to person or from location to location.</li>
+      </ul>
+
+      <h2 id="local">Where local fees come in: one state permit, plus a business license</h2>
+      <p>Delaware issues the food permit at state level only, so the fee does not change by county. What sits outside the food permit is the Delaware Division of Revenue general business license, which is handled separately and whose cost varies. Nonprofit organizations are exempt from the food fees listed here.</p>
+      <p>No issuance time is published for the permit or the pre-operational inspection; ask the Office of Food Protection for current scheduling before you set an opening date.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Delaware cooking truck’s first year is $100 for the annual Mobile Food Unit permit plus plan review by square footage — $50 for a unit of 1,000 square feet or less, rising to $250 at 15,001 square feet or more — plus the build and the separate Division of Revenue business license. Each year’s permit is $100; re-inspections within a year are $50, $100 and $150.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who permits</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#servicing"><span class="side-num">03</span>Servicing area</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>Local and other fees</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/pennsylvania/">Pennsylvania permits</a></li>
+          <li><a href="/permits/new-jersey/">New Jersey permits</a></li>
+          <li><a href="/permits/maryland/">Maryland permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/pennsylvania/">Pennsylvania</a> and <a href="/permits/new-jersey/">New Jersey</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

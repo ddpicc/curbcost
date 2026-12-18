@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Maine Food Truck License Cost & Rules (2026)';
+const description =
+  'Maine licenses a cooking food truck as Eating Place - Mobile for $270 a year. Late renewal is $25 or $125; a $100 Mobile Base Kitchen license may apply.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Maine' },
+];
+
+const faqs = [
+  {
+    q: 'How much does a Maine food truck license cost?',
+    a: 'A mobile unit that cooks holds an Eating Place - Mobile license at $270 a year from the Maine CDC Health Inspection Program. A Mobile Stick Built license is also $270. A Mobile Base Kitchen license is $100 and is additional, required only when the operator does not have an approved, licensed commercial kitchen.',
+  },
+  {
+    q: 'Who can get the $100 municipal food license in Maine?',
+    a: 'Table 2 of the fee schedule, Delegated Municipality Licenses, sets Eating Place - Mobile at $100. The Mobile Guidance limits that rate to a business located in Portland, South Portland or Lewiston and operating only in that city. A unit that operates in locations throughout the state needs the $270 state license.',
+  },
+  {
+    q: 'Do I need a Mobile Base Kitchen license in Maine?',
+    a: 'It is an additional license, required only when the operator does not have an approved, licensed commercial kitchen, and it costs $100. It does not replace the Eating Place - Mobile license for the unit itself.',
+  },
+  {
+    q: 'What does a late renewal cost in Maine?',
+    a: 'Late renewal is $25 if paid within 30 days of expiration and $125 at 30 days or more. An additional inspection is $100.',
+  },
+  {
+    q: 'Can I take my Maine license to another town?',
+    a: 'The state license covers your unit, but the Health Inspection Program’s mobile guidance says each town or city where you operate may have its own licensing fee and requirements. Check with every municipality where you plan to set up.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/maine/', image: '/og/maine.png', section: 'Maine permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="maine" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Maine"
+    title="Maine food truck licenses: $270 a year, and who the $100 rate is for"
+    lede="Maine licenses a mobile food truck through the Health Inspection Program at Maine CDC. A unit that cooks holds an Eating Place - Mobile license for $270 a year. The fee schedule also prints a $100 municipal rate for the same class, but only a business located in Portland, South Portland or Lewiston and operating only in that city can use it. A unit that works around the state pays the $270 state fee."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual license</dt><dd>$270<small>Eating Place - Mobile</small></dd></dl>
+      <dl class="fact"><dt>Municipal license</dt><dd>$100<small>Portland, South Portland or Lewiston only</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>Maine CDC<small>Health Inspection Program</small></dd></dl>
+      <dl class="fact"><dt>Late renewal</dt><dd>$25 / $125<small>Within 30 days / 30 days or more</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Maine food truck</h2>
+      <p>Maine licenses food businesses through the Department of Health and Human Services, Maine CDC, Health Inspection Program. A mobile unit that cooks holds an “Eating Place - Mobile” license, $270 a year.</p>
+      <p>The same fee schedule lists other mobile categories. A Mobile Stick Built license is $270. A Temporary license is $130 for 1–4 days or $205 for 5–14 days, and a Commissary license is $300. A Mobile Base Kitchen license is $100, and the program’s mobile guidance describes it as an additional license required only when the operator does not have an approved, licensed commercial kitchen.</p>
+      <p>A late renewal is $25 within 30 days of expiration and $125 at 30 days or more, and an additional inspection is $100. No issuance time is published; ask the Health Inspection Program for current scheduling.</p>
+      <p><SourceLink href="https://www.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/Fee%20Schedule.pdf" label="Maine CDC Health Inspection Program fee schedule (PDF)" /> · <SourceLink href="https://www.maine.gov/dhhs/mecdc/services/business-services/health-inspections" label="Maine CDC Health Inspection Program" /></p>
+
+      <h2 id="costs">What a Maine mobile food license costs</h2>
+      <p>All figures come from the Health Inspection Program’s fee schedule, which separates state licenses from delegated municipal licenses.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Eating Place - Mobile</th>
+                <td data-label="Issued by">Maine CDC</td>
+                <td data-label="Cost" class="num">$270</td>
+                <td data-label="Notes" class="note-cell">Annual state license for a cooking mobile unit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile Base Kitchen</th>
+                <td data-label="Issued by">Maine CDC</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">Additional license, only without an approved, licensed commercial kitchen.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Mobile Stick Built</th>
+                <td data-label="Issued by">Maine CDC</td>
+                <td data-label="Cost" class="num">$270</td>
+                <td data-label="Notes" class="note-cell">Listed on the same schedule.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Temporary</th>
+                <td data-label="Issued by">Maine CDC</td>
+                <td data-label="Cost" class="num">$130 / $205</td>
+                <td data-label="Notes" class="note-cell">1–4 days / 5–14 days.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Commissary</th>
+                <td data-label="Issued by">Maine CDC</td>
+                <td data-label="Cost" class="num">$300</td>
+                <td data-label="Notes" class="note-cell">Listed on the same schedule.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Late renewal</th>
+                <td data-label="Issued by">Maine CDC</td>
+                <td data-label="Cost" class="num">$25 / $125</td>
+                <td data-label="Notes" class="note-cell">Within 30 days of expiration / 30 days or more.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Additional inspection</th>
+                <td data-label="Issued by">Maine CDC</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">Per additional inspection.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Eating Place - Mobile, delegated municipality (Table 2)</th>
+                <td data-label="Issued by">Delegated city</td>
+                <td data-label="Cost" class="num">$100</td>
+                <td data-label="Notes" class="note-cell">Only for a business located in and operating only in Portland, South Portland or Lewiston.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">City or town licensing fee where you operate</th>
+                <td data-label="Issued by">Municipality</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Each municipality where you operate may have its own fee and requirements.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>Maine CDC Health Inspection Program fee schedule (Revised 6/10/24) · read 2026-12-15</span>
+          <span>Annual, temporary and late fees</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://www.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/Fee%20Schedule.pdf" label="Maine CDC fee schedule, Eating Place - Mobile and Table 2 rows" /></p>
+
+      <p>The $270 Eating Place - Mobile line is the license a cooking truck normally carries. Mobile Base Kitchen is not a cheaper substitute: it is an additional license, required only when the operator does not have an approved, licensed commercial kitchen.</p>
+
+      <h2 id="city">The $100 municipal license, and who can use it</h2>
+      <p>Table 2 of the fee schedule, Delegated Municipality Licenses, sets Eating Place - Mobile and other mobile categories at $100. That figure is easy to misread as a cheaper alternative to the $270 state license. The program’s Mobile Guidance limits it: only a business located in Portland, South Portland or Lewiston, and operating only in that city, may take a municipal license. A unit that operates in locations throughout the state needs the $270 state license.</p>
+      <p>Towns and cities may also charge on their own account. The guidance says each town or city where you operate may have its own licensing fee and requirements. Those amounts are not printed on the state schedule, so they are Varies here; confirm with the municipality before scheduling a stop there.</p>
+      <p><SourceLink href="https://www.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/Fee%20Schedule.pdf" label="Maine CDC fee schedule, Table 2 Delegated Municipality Licenses" /> · <SourceLink href="https://www.maine.gov/dhhs/mecdc/services/business-services/health-inspections" label="Maine CDC Health Inspection Program" /></p>
+
+      <h2 id="steps">The application sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Confirm the license class</h3><p>A cooking unit is Eating Place - Mobile at $270 a year. Ask the program if your menu fits another class.</p></div></div>
+        <div class="step"><div><h3>Check the base kitchen question</h3><p>Apply for the $100 Mobile Base Kitchen license only if you do not have an approved, licensed commercial kitchen.</p></div></div>
+        <div class="step"><div><h3>Apply to the Health Inspection Program</h3><p>Maine CDC licenses and inspects mobile units. No issuance time is published; ask the program for current scheduling.</p></div></div>
+        <div class="step"><div><h3>Pay the annual fee</h3><p>$270 for Eating Place - Mobile, plus $100 if a Mobile Base Kitchen license applies.</p></div></div>
+        <div class="step"><div><h3>Keep up with inspections</h3><p>An additional inspection is $100.</p></div></div>
+        <div class="step"><div><h3>Renew on time</h3><p>Late renewal is $25 within 30 days of expiration and $125 at 30 days or more.</p></div></div>
+        <div class="step"><div><h3>Check every city you plan to work</h3><p>Municipal licensing fees and requirements vary. The $100 municipal rate is only for Portland, South Portland or Lewiston businesses operating only there.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Maine checklist</h2>
+      <ul class="checklist">
+        <li>Class confirmed: Eating Place - Mobile, $270 a year</li>
+        <li>Mobile Base Kitchen $100 only if you lack an approved, licensed commercial kitchen</li>
+        <li>Application with the Maine CDC Health Inspection Program</li>
+        <li>Annual fee $270; Temporary $130 or $205 if that class fits instead</li>
+        <li>Additional inspection $100</li>
+        <li>Renew before expiry: $25 late within 30 days, $125 at 30 days or more</li>
+        <li>Municipal license $100 only for Portland, South Portland or Lewiston businesses operating only there</li>
+        <li>Each city’s own fee: Varies</li>
+        <li>Current scheduling confirmed with the program</li>
+      </ul>
+
+      <h2 id="rejected">Why Maine applications stall</h2>
+      <ul>
+        <li><strong>Budgeting $100 for a statewide truck.</strong> The municipal rate applies only to a business located in and operating only in Portland, South Portland or Lewiston.</li>
+        <li><strong>Buying Mobile Base Kitchen as the main license.</strong> It is additional, and only when there is no approved, licensed commercial kitchen.</li>
+        <li><strong>Using Temporary as the annual license.</strong> It is priced at $130 for 1–4 days or $205 for 5–14 days.</li>
+        <li><strong>Assuming one city’s approval covers the state.</strong> A unit operating throughout Maine needs the $270 state license.</li>
+        <li><strong>Letting the license lapse.</strong> Late renewal is $25 within 30 days and $125 at 30 days or more.</li>
+        <li><strong>Forgetting the $100 additional inspection.</strong> Budget it alongside the annual fee.</li>
+      </ul>
+
+      <h2 id="local">Where local fees come in: Maine municipalities</h2>
+      <p>The state schedule is the Health Inspection Program’s, but its delegated municipality table shows the one route to a $100 mobile license: a business located in Portland, South Portland or Lewiston that operates only in that city. Everyone else pays the $270 state license, and each town or city where you operate may still have its own licensing fee and requirements.</p>
+      <p>No single city’s own price list was verified for this guide, so those amounts are Varies. Check with each municipality where you plan to set up, and ask the Health Inspection Program for current scheduling on the state license.</p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Maine cooking truck’s first year is $270 for Eating Place - Mobile, plus $100 for a Mobile Base Kitchen license if you do not have an approved, licensed commercial kitchen; renewal is $270 a year. A business located in and operating only in Portland, South Portland or Lewiston can use the $100 municipal license instead. Budget for each city’s own fees and for $25 or $125 if renewal is late.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#city"><span class="side-num">03</span>The $100 city license</a></li>
+          <li><a href="#steps"><span class="side-num">04</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">05</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">06</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">07</span>Local fees</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/massachusetts/">Massachusetts permits</a></li>
+          <li><a href="/permits/new-hampshire/">New Hampshire permits</a></li>
+          <li><a href="/permits/connecticut/">Connecticut permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/massachusetts/">Massachusetts</a> and <a href="/permits/new-hampshire/">New Hampshire</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>

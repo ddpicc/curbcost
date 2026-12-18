@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SourceLink from '../../../components/SourceLink.astro';
+import FAQ from '../../../components/FAQ.astro';
+import { articleLd, breadcrumbLd } from '../../../lib/seo';
+
+const title = 'Wisconsin Food Truck Permit Cost & Rules (2026)';
+const description =
+  'Wisconsin licenses a cooking food truck at $230 or more a year across four tiers, adds a pre-inspection fee for a new license, and expires every June 30.';
+
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/food-truck-permit-cost/', label: 'Permit costs' },
+  { label: 'Wisconsin' },
+];
+
+const faqs = [
+  {
+    q: 'How much does a Wisconsin food truck license cost?',
+    a: 'A truck that cooks is at least the Simple tier of the Serving Meals, Mobile license, which is $230 a year. The four annual tiers are Prepackaged $105, Simple $230, Moderate $330 and Complex $540. A new license also pays a pre-inspection fee of $130, $320, $470 or $770 by tier.',
+  },
+  {
+    q: 'Why is $105 not the price for a food truck that cooks?',
+    a: 'Because $105 is the Prepackaged tier, which does not cook. Any unit that prepares food on board falls at least in the Simple tier at $230. The schedule does not say which cooking operations make a unit Simple, Moderate or Complex; DATCP decides the tier.',
+  },
+  {
+    q: 'What is the $749 license surcharge on the Wisconsin schedule?',
+    a: 'Each row of the fee schedule prints a $749 license surcharge and an $85 late fee. The schedule does not state when the surcharge is triggered, so ask the issuing office whether it applies to your license rather than assuming it will or will not appear.',
+  },
+  {
+    q: 'Does a Wisconsin food truck need a service base license too?',
+    a: 'DATCP’s requirements for mobile food establishments say a mobile unit is required to hold two licenses: a service base license and the mobile unit license. If the service base is in a different jurisdiction from the unit, apply for the base license in that jurisdiction first.',
+  },
+  {
+    q: 'Does a Wisconsin license work in another county?',
+    a: 'Yes. DATCP says these licenses are transferable from one location to another, so a license from one county can operate in another without additional state licensing. Local jurisdictions still reserve the right to inspect your unit and charge an inspection fee.',
+  },
+];
+
+const jsonLd = [
+  articleLd({ headline: title, description, path: '/permits/wisconsin/', image: '/og/wisconsin.png', section: 'Wisconsin permits' }),
+  breadcrumbLd(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} ogSlug="wisconsin" jsonLd={jsonLd} ogType="article">
+  <PageHero
+    eyebrow="State guide · Wisconsin"
+    title="Wisconsin food truck licenses: four tiers, and a June 30 expiry"
+    lede="Wisconsin licenses a food truck as a mobile retail food establishment under a Serving Meals, Mobile license from the Department of Agriculture, Trade and Consumer Protection or a local health department acting as its Agent. The license comes in four tiers: Prepackaged $105, Simple $230, Moderate $330 and Complex $540 a year. A new license also pays a pre-inspection fee of $130, $320, $470 or $770. The lowest tier does not cook, so a cooking truck pays at least the Simple tier."
+    crumbs={crumbs}
+  >
+    <div class="facts facts--4 mt-3">
+      <dl class="fact"><dt>Annual license</dt><dd>$105–$540<small>Prepackaged to Complex</small></dd></dl>
+      <dl class="fact"><dt>Cooking truck from</dt><dd>$230<small>Simple tier; DATCP sets the tier</small></dd></dl>
+      <dl class="fact"><dt>Issued by</dt><dd>DATCP or Agent<small>Division of Food and Recreational Safety</small></dd></dl>
+      <dl class="fact"><dt>Expires</dt><dd>June 30<small>Renewed annually</small></dd></dl>
+    </div>
+  </PageHero>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <p class="eyebrow">The license</p>
+      <h2 id="permit" style="margin-top: 0.9rem;">Who licenses a Wisconsin food truck</h2>
+      <p>Wisconsin licenses a food truck as a mobile retail food establishment. The certificate for a unit serving meals is the “Serving Meals, Mobile” license, issued by the Department of Agriculture, Trade and Consumer Protection (DATCP) or a local health department acting as DATCP’s Agent.</p>
+      <p>The schedule prices it in four tiers: Prepackaged, Simple, Moderate and Complex. Prepackaged is the lowest and does not cook; a truck that cooks falls at least in Simple. The schedule does not say which cooking operations make a unit Simple, Moderate or Complex; DATCP decides the tier.</p>
+      <p>The license expires every June 30 and is transferable across Wisconsin: DATCP says a Sheboygan County license can operate in Marathon County without additional licensing there. Local jurisdictions still reserve the right to inspect your unit and charge an inspection fee.</p>
+      <p><SourceLink href="https://datcp.wi.gov/Documents/FoodRetailFeeSchedule.pdf" label="DATCP retail food license fee schedule (PDF)" /> · <SourceLink href="https://datcp.wi.gov/Pages/Programs_Services/MobileTempRestaurants.aspx" label="DATCP Mobile and Transient Retail Food Establishments" /></p>
+
+      <h2 id="costs">What a Wisconsin mobile food license costs</h2>
+      <p>The annual fee is set by tier; a new license adds the pre-inspection fee printed beside it.</p>
+      <div class="table-card mt-3">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table">
+          <table class="data-table data-table--stack" style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Issued by</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="state-cell">Serving Meals, Mobile — Prepackaged</th>
+                <td data-label="Issued by">DATCP or Agent</td>
+                <td data-label="Cost" class="num">$105 / $130</td>
+                <td data-label="Notes" class="note-cell">Annual / new-license pre-inspection. Lowest tier; does not cook.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Serving Meals, Mobile — Simple</th>
+                <td data-label="Issued by">DATCP or Agent</td>
+                <td data-label="Cost" class="num">$230 / $320</td>
+                <td data-label="Notes" class="note-cell">Annual / pre-inspection. Lowest tier a cooking truck can fall in.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Serving Meals, Mobile — Moderate</th>
+                <td data-label="Issued by">DATCP or Agent</td>
+                <td data-label="Cost" class="num">$330 / $470</td>
+                <td data-label="Notes" class="note-cell">Annual / pre-inspection. Tier set by DATCP.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Serving Meals, Mobile — Complex</th>
+                <td data-label="Issued by">DATCP or Agent</td>
+                <td data-label="Cost" class="num">$540 / $770</td>
+                <td data-label="Notes" class="note-cell">Annual / pre-inspection. Tier set by DATCP.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">License surcharge and late fee (printed on each row)</th>
+                <td data-label="Issued by">DATCP or Agent</td>
+                <td data-label="Cost" class="num">$749 / $85</td>
+                <td data-label="Notes" class="note-cell">Schedule does not state when the surcharge applies.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Re-inspection</th>
+                <td data-label="Issued by">DATCP or Agent</td>
+                <td data-label="Cost" class="num">$98 / $240 / $353 / $578</td>
+                <td data-label="Notes" class="note-cell">By tier: Prepackaged / Simple / Moderate / Complex.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Second re-inspection</th>
+                <td data-label="Issued by">DATCP or Agent</td>
+                <td data-label="Cost" class="num">$130 / $320 / $470 / $770</td>
+                <td data-label="Notes" class="note-cell">Same four tiers in the same order.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="state-cell">Local inspection fee</th>
+                <td data-label="Issued by">Local jurisdiction</td>
+                <td data-label="Cost" class="num">Varies</td>
+                <td data-label="Notes" class="note-cell">Local jurisdictions may inspect your unit and charge a fee.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">
+          <span>DATCP license fee schedule (Rev. 02/2022) · read 2026-12-15</span>
+          <span>Annual license / new-license pre-inspection</span>
+        </div>
+      </div>
+
+      <p class="mt-2"><SourceLink href="https://datcp.wi.gov/Documents/FoodRetailFeeSchedule.pdf" label="DATCP FoodRetailFeeSchedule.pdf, Serving Meals, Mobile rows" /></p>
+
+      <p>The $105 line is the Prepackaged tier, which does not cook; a truck that prepares food on board starts at Simple, $230 a year.</p>
+      <p>Every row also prints a $749 license surcharge and an $85 late fee. The schedule does not state when the surcharge is triggered; ask the issuing office whether it applies.</p>
+
+      <h2 id="certs">Certificates on the schedule that are not the truck license</h2>
+      <p>Two nearby certificates are not the truck license. “Serving Meals, Transient” covers a fixed location for no more than 14 consecutive days or an occasional sales promotion: $45 Prepackaged, $65 Prepackaged W&amp;M, $75 Non-TCS and $170 TCS. It is not a mobile tier and does not exempt an operator from mobile licensure.</p>
+      <p>“Not Serving Meals, Mobile” is a separate retail certificate: $685 Complex, $265 Moderate, $190 Simple (TCS), $60 Simple (Non-TCS) and $45 Prepackaged. It is not the certificate for a truck serving meals.</p>
+      <p>DATCP’s requirements sheet also says a mobile establishment holds two licenses, a service base license and the unit license. If the base is in a different jurisdiction, apply for the base license there first; the schedule has its own “Serving Meals, Mobile Base” rows.</p>
+      <p><SourceLink href="https://datcp.wi.gov/Pages/Programs_Services/MobileTempRestaurants.aspx" label="DATCP Mobile and Transient Retail Food Establishments" /> · <SourceLink href="https://datcp.wi.gov/Documents/mobilesplanreview.pdf" label="DATCP Requirements for Mobile Food Establishments (PDF)" /></p>
+
+      <h2 id="setup">Plan review, pre-inspection and unit requirements</h2>
+      <p>Before a mobile license is issued, the regulatory authority performs a plan review. A submission usually includes plans or drawings, the menu, proposed equipment, water and wastewater tank capacity, and the licensed base location and amenities. A mobile establishment not licensed the previous year must be inspected before opening.</p>
+      <p>DATCP’s requirements also cover return to the service base at least every 24 hours unless a special event offers services; ANSI/NSF-certified, permanently installed equipment; a stand-alone hands-free handwash sink with hot water, soap and single-use toweling; a three-compartment warewashing sink unless the unit sells only prepackaged food or washes at its base; a Certified Food Protection Manager; and a toilet facility for all operating hours. Handwashing tanks are at least 5 gallons for pushcarts, 10 gallons for beverage or reheat-only units and 40 gallons where food is prepared or utensils washed, with wastewater capacity 15% larger.</p>
+      <p><SourceLink href="https://datcp.wi.gov/Documents/mobilesplanreview.pdf" label="DATCP Requirements for Mobile Food Establishments (PDF)" /></p>
+
+      <h2 id="steps">The application sequence</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Find your issuing office</h3><p>DATCP or an Agent health department, depending on whether your base sits in an Agent’s jurisdiction.</p></div></div>
+        <div class="step"><div><h3>Confirm the tier</h3><p>Ask whether the menu is Simple, Moderate or Complex. A cooking truck cannot use the $105 Prepackaged rate.</p></div></div>
+        <div class="step"><div><h3>Line up the service base</h3><p>A mobile establishment holds a base license and a unit license. If the base is elsewhere, apply there first.</p></div></div>
+        <div class="step"><div><h3>Submit the plan review</h3><p>Plans, menu, equipment, tank capacity, and the base location and amenities.</p></div></div>
+        <div class="step"><div><h3>Pay the fees</h3><p>For Simple, $230 a year plus $320 pre-inspection for a new license. Ask about the $749 surcharge and $85 late fee.</p></div></div>
+        <div class="step"><div><h3>Pass the pre-opening inspection</h3><p>Units not licensed the previous year are inspected before opening. No turnaround is published; ask the office for current scheduling.</p></div></div>
+        <div class="step"><div><h3>Renew by June 30</h3><p>The license expires every June 30. Local jurisdictions may still inspect and charge a fee.</p></div></div>
+      </div>
+
+      <h2 id="checklist">Wisconsin checklist</h2>
+      <ul class="checklist">
+        <li>Tier confirmed: Simple or higher for a cooking unit</li>
+        <li>Annual fee: $230 Simple, $330 Moderate or $540 Complex</li>
+        <li>Pre-inspection fee: $320, $470 or $770</li>
+        <li>Service base license, first if in another jurisdiction</li>
+        <li>Plan review: plans, menu, equipment, tank capacity, base details</li>
+        <li>ANSI/NSF-certified equipment and a stand-alone hands-free handwash sink</li>
+        <li>Three-compartment warewashing; wastewater tank at least 15% larger</li>
+        <li>Certified Food Protection Manager and a toilet facility</li>
+        <li>$749 surcharge (if it applies), $85 late fee and local inspection fees</li>
+      </ul>
+
+      <h2 id="rejected">Why Wisconsin applications stall</h2>
+      <ul>
+        <li><strong>Budgeting $105 for a truck that cooks.</strong> Prepackaged does not cook; a cooking truck starts at Simple, $230.</li>
+        <li><strong>Assuming the tier is yours to pick.</strong> DATCP decides it, and the schedule does not map menus onto the tiers.</li>
+        <li><strong>Treating the $749 surcharge as certain or avoidable.</strong> The schedule does not state when it applies.</li>
+        <li><strong>Using a Transient certificate as the annual license.</strong> It covers no more than 14 consecutive days and does not replace mobile licensure.</li>
+        <li><strong>Forgetting the service base license.</strong> DATCP says a mobile establishment holds two licenses.</li>
+        <li><strong>Skipping plan review or the pre-opening inspection.</strong> Review comes first, and units not licensed the previous year are inspected before opening.</li>
+        <li><strong>Missing June 30.</strong> The license expires on that date each year, and each row prints the $85 late fee.</li>
+      </ul>
+
+      <h2 id="local">Where Wisconsin adds local fees: Agent health departments</h2>
+      <p>Whether DATCP or an Agent health department issues the license, the state schedule applies, and local jurisdictions still reserve the right to inspect your unit for a fee.</p>
+      <p>Public Health Madison &amp; Dane County publishes its own schedule, effective May 4, 2026, covering mobiles. For Retail Food Establishment Serving Meals, $0–$10,000 gross annual sales, Simple tier, it lists a local annual fee of $266.76 and a new-license total of $861.46, made up of that fee, a State annual fee of $32.20 and a pre-inspection/plan review fee of $562.50. It is one Agent’s schedule, not the statewide rate; ask which schedule governs your unit.</p>
+      <p><SourceLink href="https://www.publichealthmdc.com/documents/food_license_fees.pdf" label="Public Health Madison &amp; Dane County Food License Fees (PDF, effective May 4, 2026)" /></p>
+
+      <div class="note mt-3">
+        <p><strong>Budget note:</strong> a Wisconsin cooking truck’s first year is the annual fee for its tier ($230 Simple at the lowest), the pre-inspection fee ($320 Simple), the service base license if required, and the build. Renewal is the annual tier fee by June 30. Each row prints a $749 surcharge and an $85 late fee; the schedule does not explain the surcharge, so confirm both.</p>
+      </div>
+    </article>
+
+    <aside class="article-side">
+      <div class="side-card">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#permit"><span class="side-num">01</span>Who licenses</a></li>
+          <li><a href="#costs"><span class="side-num">02</span>Costs</a></li>
+          <li><a href="#certs"><span class="side-num">03</span>Other certificates</a></li>
+          <li><a href="#setup"><span class="side-num">04</span>Plan review and unit</a></li>
+          <li><a href="#steps"><span class="side-num">05</span>Application order</a></li>
+          <li><a href="#checklist"><span class="side-num">06</span>Checklist</a></li>
+          <li><a href="#rejected"><span class="side-num">07</span>Stall reasons</a></li>
+          <li><a href="#local"><span class="side-num">08</span>Local fees</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>Other guides</h2>
+        <ul>
+          <li><a href="/permits/minnesota/">Minnesota permits</a></li>
+          <li><a href="/permits/iowa/">Iowa permits</a></li>
+          <li><a href="/permits/illinois/">Illinois permits</a></li>
+          <li><a href="/food-truck-permit-cost/">All state fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <FAQ items={faqs} />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="small muted">Next: compare <a href="/food-truck-permit-cost/">permit costs across states</a>, estimate your <a href="/#calculator">startup budget</a>, or read the <a href="/permits/minnesota/">Minnesota</a> and <a href="/permits/iowa/">Iowa</a> guides.</p>
+    </div>
+  </section>
+</BaseLayout>
